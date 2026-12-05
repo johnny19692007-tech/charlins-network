@@ -39,6 +39,7 @@ def search_catalog(keyword):
         _catalog = _get("/products")
     kw = keyword.lower()
     hits = [p for p in _catalog if not p.get("is_discontinued")
+            and "embroider" not in (p["title"] + p.get("type_name", "") + str(p.get("techniques", ""))).lower()
             and (kw in p["title"].lower() or kw in p.get("type_name", "").lower())]
     return [{"product_id": p["id"], "title": p["title"], "type": p.get("type_name")} for p in hits[:25]]
 

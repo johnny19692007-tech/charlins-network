@@ -6,7 +6,8 @@ from network import assets, config, images, llm, printful
 SYSTEM = """You pick the best real product from the Printful catalog for a design.
 Use the tools to search the catalog and look at variants. Prefer good quality at a sensible
 cost, in stock, a color that makes the brand colors pop. For apparel pick a sensible single
-size (L) unless the brief says otherwise; quantity comes from the brief."""
+size (L) unless the brief says otherwise; quantity comes from the brief.
+Only printed products (DTG, sublimation, UV, sticker print) — never embroidered ones."""
 
 TOOLS = [
     {"name": "search_catalog", "description": "Search Printful catalog by keyword",

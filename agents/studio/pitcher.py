@@ -8,8 +8,15 @@ C = {"black": "#111111", "yellow": "#F7C600", "green": "#0E8A3A", "red": "#D7261
 def _money(costs):
     if not costs:
         return "Price shows once Printful is connected"
-    return (f"Product ${costs.get('subtotal')} + shipping ${costs.get('shipping')} + tax ${costs.get('tax', 0)}"
+    return (f"Product ${costs.get('subtotal')} + shipping ${float(costs.get('shipping') or 0):.2f} + tax ${costs.get('tax', 0)}"
             f" = <b>${costs.get('total')}</b>")
+
+
+def _unit(prod):
+    try:
+        return f" &nbsp;(${float(prod['costs']['total']) / int(prod['quantity']):.2f} each)"
+    except Exception:
+        return ""
 
 
 def render(pitches, note=None):
@@ -31,7 +38,7 @@ def render(pitches, note=None):
     <p><b>Why:</b> {html.escape(p['why'])}</p>
     <p><b>Needed by:</b> {p.get('needed_by') or 'flexible'} &nbsp; <b>Qty:</b> {prod.get('quantity')}</p>
     <p><b>Product:</b> {html.escape(str(prod.get('product_name')))} — {html.escape(str(prod.get('variant_name')))}</p>
-    <p><b>Cost:</b> {_money(prod.get('costs'))}</p>
+    <p><b>Cost:</b> {_money(prod.get('costs'))}{_unit(prod)}</p>
     <p style="color:#555;font-size:13px">Brand critic: {p['critic'].get('score')}/10 — {html.escape(p['critic'].get('strengths', ''))}</p>
     {button}
   </div>
