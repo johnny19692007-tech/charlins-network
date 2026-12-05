@@ -42,6 +42,29 @@ def add_lessons(new):
         LESSONS.write_text("\n".join(lines[-MAX_LESSONS:]) + "\n")
 
 
+OBJECTIVE = config.DATA / "studio" / "objective.yaml"
+
+
+def objective():
+    """Active one-off goal for this run, if any (e.g. 'Monday: 10 shirts + hats, all 8/10+')."""
+    import yaml
+    if not OBJECTIVE.exists():
+        return None
+    o = yaml.safe_load(OBJECTIVE.read_text()) or {}
+    if not o.get("active"):
+        return None
+    if o.get("run_on_or_after") and date.today() < date.fromisoformat(str(o["run_on_or_after"])):
+        return None
+    return o
+
+
+def finish_objective(result):
+    import yaml
+    o = yaml.safe_load(OBJECTIVE.read_text()) or {}
+    o.update({"active": False, "completed": date.today().isoformat(), "result": result})
+    OBJECTIVE.write_text(yaml.safe_dump(o, sort_keys=False))
+
+
 def log(title, msg):
     """Parallel workers print with a tag so the run log stays readable."""
     with _lock:
@@ -53,9 +76,15 @@ def log(title, msg):
 MAX_LINE = 28
 
 
-def check_briefs(briefs, n):
+def check_briefs(briefs, n, allowed=None):
     """Deterministic gate on the Director's briefs. Returns a list of problems (empty = pass)."""
     errs = []
+    if allowed:
+        for b in briefs:
+            ps = str(b.get("product_search", "")).lower()
+            if b.get("fulfillment") != "pod" or not any(a in ps for a in allowed):
+                errs.append(f"'{b.get('title')}': this run's objective only allows {', '.join(allowed)} "
+                            f"(got product_search '{ps}', fulfillment '{b.get('fulfillment')}')")
     if len(briefs) != n:
         errs.append(f"expected exactly {n} briefs, got {len(briefs)}")
     titles = set()

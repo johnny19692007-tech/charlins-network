@@ -41,9 +41,23 @@ def research(company):
         return {}
 
 
-def plan(company, memory_summary, requests, n, notes):
+def plan(company, memory_summary, requests, n, notes, objective=None, avoid=None):
     system = team.skill("brief")
+    obj = ""
+    if objective:
+        obj = f"""
+THIS RUN'S OBJECTIVE FROM JOHN (overrides your usual mix — follow it exactly):
+{objective.get('focus')}
+Every design must be good enough to score {objective.get('min_score', 7)}/10 with a tough brand critic, so
+keep each design simple, bold and clearly on-brand.
+"""
+    if avoid:
+        obj += f"""
+ALREADY DONE OR FAILED THIS RUN — make {n} NEW, different briefs (learn from the failures):
+{json.dumps(avoid, indent=1)}
+"""
     base = f"""Today is {date.today().isoformat()}.
+{obj}
 
 COMPANY FILE:
 {json.dumps(company, indent=1, default=str)}
@@ -62,7 +76,7 @@ Produce exactly {n} product briefs as JSON:
     prompt, briefs = base, []
     for attempt in range(3):
         briefs = llm.ask_json(system, prompt, model=team.DIRECTOR, max_tokens=6000)["briefs"]
-        errs = team.check_briefs(briefs, n)
+        errs = team.check_briefs(briefs, n, (objective or {}).get("allowed_products"))
         print(f"[director] briefs check {'PASS' if not errs else 'FAIL: ' + '; '.join(errs)}")
         if not errs:
             break

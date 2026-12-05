@@ -46,7 +46,7 @@ def sync_order_status(memory):
     memory.save()
 
 
-def build_one(brief, company, rejected):
+def build_one(brief, company, rejected, min_score=7, revisions=None):
     """One product through the worker pipeline. Runs in parallel with the other products.
     product worker → CHECK → design worker → Brand Critic CHECK (send back up to 2x) → production."""
     t = brief["title"]
@@ -54,9 +54,9 @@ def build_one(brief, company, rejected):
     selection, product_issues = producer.select_checked(brief)      # real product first...
     aspect = selection["aspect"]
     notes, png, review, sent_back = None, None, {}, []
-    for attempt in range(MAX_REVISIONS + 1):                          # ...then design to its exact shape
+    for attempt in range((revisions or MAX_REVISIONS) + 1):          # ...then design to its exact shape
         png, spec = designer.make(brief, company, notes, aspect)
-        review = critic.review(png, brief, company, spec)
+        review = critic.review(png, brief, company, spec, min_score)
         team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'}")
         if review.get("approve"):
             break
@@ -85,18 +85,37 @@ def pitch_cycle(only_requests=False):
     req_view = [{"id": r["id"], "text": r["payload"]["text"]} for r in reqs]
     n = max(len(reqs), 1) if only_requests else max(config.PITCHES_PER_DIGEST, len(reqs))
 
-    notes = {} if only_requests else director.research(company)          # Haiku research worker
-    briefs = director.plan(company, memory.summary(), req_view, n, notes)  # Opus plans → check gate
+    obj = None if only_requests else team.objective()
+    if obj:
+        n = int(obj.get("pitches", n))
+        print(f"[director] objective active: {n} pitches, min score {obj.get('min_score')}")
+    min_score = int((obj or {}).get("min_score", 7))
+    revisions = 3 if obj else MAX_REVISIONS
 
-    rejected, results = [], []
-    with ThreadPoolExecutor(max_workers=3) as pool:                       # workers in parallel
-        futures = {pool.submit(build_one, b, company, rejected): b for b in briefs}
-        for f in as_completed(futures):
-            try:
-                if f.result():
-                    results.append(f.result())
-            except Exception:
-                traceback.print_exc()  # one failed product shouldn't kill the digest
+    notes = {} if only_requests else director.research(company)          # Haiku research worker
+    rejected, results, avoid = [], [], []
+    for rnd in range(3 if obj else 1):                                    # objective: replace failures
+        need = n - len(results)
+        if need <= 0:
+            break
+        briefs = director.plan(company, memory.summary(), req_view if rnd == 0 else [], need, notes,
+                               obj, avoid)                                # Opus plans → check gate
+        with ThreadPoolExecutor(max_workers=3) as pool:                   # workers in parallel
+            futures = {pool.submit(build_one, b, company, rejected, min_score, revisions): b for b in briefs}
+            for f in as_completed(futures):
+                b = futures[f]
+                try:
+                    r = f.result()
+                except Exception as e:
+                    traceback.print_exc()  # one failed product shouldn't kill the digest
+                    r = None
+                    rejected.append({"title": b.get("title"), "issues": f"crashed: {e}"})
+                if r:
+                    results.append(r)
+                avoid.append({"title": b.get("title"), "product": b.get("product_search"),
+                              "result": "passed" if r else "failed"})
+        print(f"[director] round {rnd + 1}: {len(results)}/{n} passed")
+    results = results[:n]
 
     pitches = []
     for p in results:                                                     # number + record in order
@@ -108,6 +127,8 @@ def pitch_cycle(only_requests=False):
             bus.post("studio.order_drafted", AGENT, {"no": p["no"], **p["production"]["order"], "title": p["title"]})
 
     review = director.verify(pitches, rejected)                          # Opus verifies + writes lessons
+    if obj:
+        team.finish_objective(f"{len(pitches)}/{n} pitches at {min_score}+/10")
     for p in pitches:
         p["director_note"] = (review.get("notes") or {}).get(str(p["no"]))
     memory.save()
