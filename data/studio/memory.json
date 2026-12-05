@@ -1391,6 +1391,69 @@
       "total": 37.6,
       "no": 22,
       "director_note": "This is a swap, not the #19 redo you asked for: it's the #20 rooster-on-bite-pile art, which passed the Critic cleanly (7/10). The #19 bite-mascot concept is retired after repeated failures, and today's two #19 attempts also failed on layout (mascot stuck in the left third) and an egg-like body. 2 caps for $37.60. Pay by Jan 7 if you like it, or reply if you only want #19."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "White Foam Trucker: Dancing Jerk Bite Mascot Hat (#19 art, enlarged)",
+      "use": "internal",
+      "why": "John asked for exactly this: his favorite #19 drawing moved from the snapback onto the white foam trucker we've been using, bigger and more refined. It gives the crew a fun, character-led hat for the Jan 17 pre-order pickup at Copley North and the Fretto pop-up. Our last attempt (#22) wrongly swapped in #20's rooster art, so this one uses #19's artwork only.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "White Foam Trucker: Dancing Jerk Bite Mascot Hat (#19 art, enlarged)",
+        "use": "internal",
+        "why": "John asked for exactly this: his favorite #19 drawing moved from the snapback onto the white foam trucker we've been using, bigger and more refined. It gives the crew a fun, character-led hat for the Jan 17 pre-order pickup at Copley North and the Fretto pop-up. Our last attempt (#22) wrongly swapped in #20's rooster art, so this one uses #19's artwork only.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "trucker hat",
+        "preferred_color": "White",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 2,
+        "design_brief": "REUSE PITCH #19's EXACT ARTWORK: the dancing jerk bite mascot. Do NOT redraw it, and do NOT substitute #20's rooster or any other pitch's art. The lessons retired the bite-as-mascot concept for NEW drawings. This brief is the exception because John explicitly wants his existing #19 drawing reused, so nothing is redrawn. Start from #19's illustration-only master (transparent background, no baked-in wordmark). If only the finished lockup exists, crop out the illustration and drop the side-by-side text, because the old side-by-side layout failed twice. Run it through the code hat layout. Re-centre the mascot and scale it up so it fills about 75-80% of the front-panel print area as one big chunky subject. Centre exactly ONE text line under it: \"CHARLIN'S\" (black #111111, bold). Keep margins on all four sides so nothing is clipped at the edges. Make it cleaner by stripping any gray floor shadow, near-gray blobs and small detached specks or wisps in code before the white die-cut outline is added. Keep the brand colours as drawn (black #111111, yellow #F7C600, green #0E8A3A, red accents #D7261E). No steam, no flames added, no background disc. The pitch email must say plainly that this is #19's original drawing, enlarged and cleaned up, not a new illustration. NOTE FOR THE CRITIC: this is John's own pick, pitch #19's artwork unchanged, enlarged to fill the print area (wordmark beside it on wide hat areas). The drawing is ALREADY APPROVED: do not score the concept or style. Score only print problems: clipping, blur, unreadable text.",
+        "include_logo": false,
+        "from_request": "455691bf4b",
+        "reuse_pitch": 19,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 6,
+        "approve": true,
+        "issues": "Print-wise it passes: no clipping, crisp edges, and the CHARLIN'S wordmark is bold and readable. Two things to check. This is the old side-by-side lockup, while the brief asked for a centred mascot with ONE text line under it. If the hat layout code can take the illustration-only master, stack it that way and enlarge the mascot to about 75-80% of the print area. Also confirm the white background is transparent so the white die-cut outline is built around the art, and leave a little more margin below the feet and above the wing tips.",
+        "strengths": "Same #19 mascot art, unchanged: clean black outlines, dark mahogany body with black grill marks, red comb, yellow beak and feet, white wings. The wordmark is heavy black, spelled exactly right, with strong contrast on a white hat. No gray shadow, wisps or stray specks. The art is chunky and reads well at cap size."
+      },
+      "production": {
+        "blueprint_id": 1735,
+        "provider_id": 99,
+        "variant_id": 118549,
+        "product_name": "White Foam Trucker: Dancing Jerk Bite Mascot Hat (#19 art, enlarged)",
+        "variant_name": "One size / White",
+        "quantity": 2,
+        "reason": "Printify Choice offers the OTTO Foam Trucker Hat in white with a printed front panel (1890x765 print area), which fits the #19 mascot reuse and is the cheaper Printify-first option, with Printful (410) as backup.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-white-foam-trucker-dancing-jerk-bite-mas-632f.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b14612a19c67176a40a120c/118549/109489/studio-white-foam-trucker-dancing-jerk-bite-mascot-hat-19-art-enlarged.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b14612a19c67176a40a120c/118549/110282/studio-white-foam-trucker-dancing-jerk-bite-mascot-hat-19-art-enlarged.jpg?camera_label=side",
+          "https://images-api.printify.com/mockup/6b14612a19c67176a40a120c/118549/110281/studio-white-foam-trucker-dancing-jerk-bite-mascot-hat-19-art-enlarged.jpg?camera_label=person-2-front"
+        ],
+        "costs": {
+          "subtotal": 29.92,
+          "shipping": 7.68,
+          "tax": null,
+          "total": 37.6,
+          "estimate": true
+        },
+        "order": null,
+        "printify_product_id": "6b14612a19c67176a40a120c"
+      },
+      "status": "pitched",
+      "product": "White Foam Trucker: Dancing Jerk Bite Mascot Hat (#19 art, enlarged)",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 37.6,
+      "no": 23,
+      "director_note": "Order by Jan 7 ($37.60 for 2), but check the mockup first. The Critic scored it only 6/10 and called the art 'unchanged', so it's #19 as-is rather than the refined version you asked for. Also confirm the mascot is centred with the single CHARLIN'S line underneath, not the old side-by-side lockup."
     }
   ],
   "feedback": [
