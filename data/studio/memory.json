@@ -217,6 +217,72 @@
       "status": "pitched",
       "product": "Outdoor Flag with Rod Pocket",
       "total": 64.55
+    },
+    {
+      "title": "Pickup Day Kiss-Cut Bag Sticker",
+      "use": "giveaway",
+      "why": "We'll put one on every frozen pouch handed out on pre-order pickup day (Jan 17), so the bag in each customer's freezer reminds them to tag and follow @charlinsjerk. It's the cheapest way to turn first buyers into repeat buyers and Instagram followers, which helps the sales story we tell the E-Hub judges on Feb 4.",
+      "needed_by": "2027-01-07",
+      "critic": {
+        "score": 7,
+        "approve": true,
+        "issues": "Minor only. The brief asked for three bold flames, but the art shows roughly three uneven flame tufts, with the middle one mostly hidden behind the scallion. The chicken bites look a bit like dates or dried fruit because their dark red-brown color and glossy highlights read as less charred. A touch of black char marks or more contrast would help. The scallion garnish is small and thin, though still fine at sticker size. The tiny sparkle and dot details on the bites may be lost in print at small size, so simplify them if possible.",
+        "strengths": "Text is spelled exactly right and matches the brief: 'CHARRED & READY' in black and 'TAG US @CHARLINSJERK' in brand red. Both lines are heavy, condensed, and very readable on white. The layout is clean, with one illustration and two stacked text lines, and clear space left at the top for the logo. The palette is on-brand (black outlines, red, yellow and orange flames, green scallion). The flat vector style prints well on a white kiss-cut sticker, with no photo background or mockup. There are no stereotypes. It has good food-truck energy and is a sticker customers would keep on a freezer bag."
+      },
+      "no": 4,
+      "date": "2026-12-05",
+      "brief": {
+        "title": "Pickup Day Kiss-Cut Bag Sticker",
+        "use": "giveaway",
+        "why": "We'll put one on every frozen pouch handed out on pre-order pickup day (Jan 17), so the bag in each customer's freezer reminds them to tag and follow @charlinsjerk. It's the cheapest way to turn first buyers into repeat buyers and Instagram followers, which helps the sales story we tell the E-Hub judges on Feb 4.",
+        "needed_by": "2027-01-07",
+        "printful_search": "kiss-cut sticker",
+        "preferred_color": "white",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 100,
+        "design_brief": "One illustration: a fire-lit pile of charred jerk chicken bites with three bold flames rising behind it, drawn in flat screen-print style. Brand black #111111 outlines, red #D7261E and yellow #F7C600 flames, a green #0E8A3A scallion garnish. Text stacked below in heavy condensed type: line 1 'CHARRED & READY', line 2 'TAG US @CHARLINSJERK'. Leave space at the top for the rooster logo. (EXISTING ARTWORK is square-ish: pick a product whose print area has that shape)",
+        "include_logo": true,
+        "from_request": null,
+        "fulfillment": "pod"
+      },
+      "production": {
+        "blueprint_id": 400,
+        "provider_id": 1,
+        "variant_id": 45750,
+        "product_name": "Kiss-Cut Stickers",
+        "variant_name": "3\" \u00d7 3\" / White",
+        "quantity": 100,
+        "reason": "A square 3\" white kiss-cut sticker matches the square-ish artwork (832\u00d7832 px print area) and keeps the text readable on a frozen pouch. It's low cost for a 100-piece giveaway, and the white vinyl makes the red, yellow and green flames stand out. SPOKE is the US-based provider.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-4-pickup-day-kiss-cut-bag-sticker-remake.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b13c3b6d6325d6fef02775b/45750/16655/studio-pickup-day-kiss-cut-bag-sticker.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b13c3b6d6325d6fef02775b/45750/2176/studio-pickup-day-kiss-cut-bag-sticker.jpg?camera_label=context-1",
+          "https://images-api.printify.com/mockup/6b13c3b6d6325d6fef02775b/45750/20546/studio-pickup-day-kiss-cut-bag-sticker.jpg?camera_label=context-2"
+        ],
+        "costs": {
+          "subtotal": 166.0,
+          "shipping": 14.1,
+          "tax": 0.0,
+          "total": 180.1
+        },
+        "order": {
+          "order_id": "6b13c3b8e7f70ac685084f3b",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 166.0,
+            "shipping": 14.1,
+            "tax": 0.0,
+            "total": 180.1
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Kiss-Cut Stickers",
+      "total": 180.1,
+      "remake_of": 2
     }
   ],
   "feedback": []
