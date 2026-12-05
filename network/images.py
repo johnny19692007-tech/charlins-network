@@ -1,5 +1,6 @@
 """Image generation + print-file prep."""
 import base64
+import re
 import io
 import textwrap
 from PIL import Image, ImageDraw, ImageFont
@@ -8,7 +9,7 @@ from . import config
 import requests
 
 
-def generate(prompt, size="1024x1024", transparent=True):
+def generate(prompt, size="1024x1024", transparent=True, _retry=False):
     """Returns PNG bytes. Free: Cloudflare Workers AI (Flux) + local background removal."""
     if config.OFFLINE_IMAGES:
         return _placeholder(prompt, size)
@@ -17,6 +18,12 @@ def generate(prompt, size="1024x1024", transparent=True):
     r = requests.post(url, headers={"Authorization": f"Bearer {config.CF_API_TOKEN}"},
                       json={"prompt": (prompt[:1700] + ". Plain solid white background, flat vector print artwork, no text."),
                             "steps": 8}, timeout=120)
+    if r.status_code >= 400 and "NSFW" in r.text and not _retry:
+        safe = prompt
+        for w, rep in (("thighs", "chicken pieces"), ("thigh", "chicken piece"), ("breast", "chicken"), ("flesh", ""),
+                       ("raw", ""), ("meat", "chicken"), ("blood", ""), ("skin", "surface"), ("bare", ""), ("juicy", "")):
+            safe = re.sub(w, rep, safe, flags=re.I)
+        return generate("Family-friendly cartoon food illustration. " + safe, size, transparent, _retry=True)
     if r.status_code >= 400:
         raise RuntimeError(f"Cloudflare image {r.status_code}: {r.text[:300]}")
     img = Image.open(io.BytesIO(base64.b64decode(r.json()["result"]["image"]))).convert("RGBA")
@@ -81,15 +88,47 @@ def _text_block(lines, width, font_path):
     return block
 
 
-def compose(art_png, lines, position, aspect, font_path):
+def compose(art_png, lines, position, aspect, font_path, logo_path=None):
     """Put the AI illustration and perfectly-spelled text together on a transparent canvas
-    shaped exactly like the product's print area (aspect = width / height)."""
+    shaped exactly like the product's print area (aspect = width / height).
+    If a logo is given it gets its own reserved zone (top-left), never overlapping art or text."""
+    out = _compose(art_png, lines, position, aspect, font_path, reserve_top=bool(logo_path and logo_path.exists()))
+    if not (logo_path and logo_path.exists()):
+        return out
+    canvas = Image.open(io.BytesIO(out)).convert("RGBA")
+    logo = Image.open(logo_path).convert("RGBA")
+    zone_h = int(canvas.height * LOGO_ZONE)
+    lh = int(zone_h * 0.86)
+    logo = logo.resize((int(logo.width * lh / logo.height), lh), Image.LANCZOS)
+    # thin white outline so the black rooster still reads on dark products
+    from PIL import ImageFilter
+    ow = max(3, lh // 40)
+    halo_a = logo.getchannel("A").filter(ImageFilter.MaxFilter(ow * 2 + 1))
+    halo = Image.new("RGBA", logo.size, (255, 255, 255, 255)); halo.putalpha(halo_a)
+    pad = int(min(canvas.size) * 0.03)
+    pos = (pad, (zone_h - lh) // 2 + pad // 2)
+    canvas.alpha_composite(halo, pos)
+    canvas.alpha_composite(logo, pos)
+    return to_png(canvas)
+
+
+LOGO_ZONE = 0.16  # share of canvas height reserved at the top for the logo
+
+
+def _compose(art_png, lines, position, aspect, font_path, reserve_top=False):
     art = Image.open(io.BytesIO(art_png)).convert("RGBA")
     bbox = art.getbbox()
     if bbox:
         art = art.crop(bbox)  # trim empty space around the illustration
     aspect = aspect or 1.0
     W, H = (int(1024 * aspect), 1024) if aspect >= 1 else (1024, int(1024 / aspect))
+    if reserve_top:  # lay everything out in the area below the logo zone, then place it there
+        top = int(H * LOGO_ZONE)
+        inner = _compose(art_png, lines, position, W / (H - top), font_path)
+        inner_img = Image.open(io.BytesIO(inner)).convert("RGBA").resize((W, H - top), Image.LANCZOS)
+        full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        full.alpha_composite(inner_img, (0, top))
+        return to_png(full)
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     has_text = font_path.exists() and position != "none" and lines
     if not has_text:

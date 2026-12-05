@@ -9,6 +9,6 @@ Look for:
   holidays, Boston food events in the next 6 weeks.
 - Rough prices: bulk die-cut stickers at StickerApp for common sizes/quantities; print-on-demand ballparks.
 
-Be concrete and brief. Only report things you actually found or that are well established; mark guesses.
+Be concrete and brief: max 8 insights, max 5 ideas, one short sentence each. Only report things you actually found or that are well established; mark guesses.
 Return JSON: {"insights": ["one line each, max 8"], "ideas": [{"idea": "...", "why": "...", "evidence": "..."}],
 "prices": {"stickers_100_3in": "...", "other": "..."}}

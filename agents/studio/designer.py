@@ -35,7 +35,6 @@ def make(brief, company, revision_notes=None, aspect=1.0):
         spec = write_spec(brief, company["brand"], ((revision_notes or "") + " SPEC CHECK FAILED: " + "; ".join(errs)), shape)
     art = images.generate(spec["image_prompt"][:1500])
     png = images.compose(art, spec.get("text_lines") or [], spec.get("text_position", "below"),
-                         aspect, config.ROOT / "assets/fonts/Anton-Regular.ttf")
-    if brief.get("include_logo"):
-        png = images.add_logo(png, config.ROOT / company["brand"]["logo_file"])
+                         aspect, config.ROOT / "assets/fonts/Anton-Regular.ttf",
+                         logo_path=(config.ROOT / company["brand"]["logo_file"]) if brief.get("include_logo") else None)
     return png, spec

@@ -35,7 +35,7 @@ def research(company):
     try:
         return llm.ask_json(team.skill("research", with_rules=False, with_lessons=False),
                             f"Today is {date.today().isoformat()}.\nCOMPANY FILE:\n{json.dumps(company, default=str)}",
-                            model=team.WORKER, web=True, max_tokens=3000)
+                            model=team.WORKER, web=True, max_tokens=8000)
     except Exception as e:  # research is helpful, not required
         print(f"[research] skipped: {e}")
         return {}
