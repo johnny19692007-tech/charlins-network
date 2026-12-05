@@ -9,7 +9,7 @@ from . import config
 import requests
 
 
-def generate(prompt, size="1024x1024", transparent=True, _retry=False):
+def generate(prompt, size="1024x1024", transparent=True, _retry=False, seed=None):
     """Returns PNG bytes. Free: Cloudflare Workers AI (Flux) + local background removal."""
     if config.OFFLINE_IMAGES:
         return _placeholder(prompt, size)
@@ -17,13 +17,13 @@ def generate(prompt, size="1024x1024", transparent=True, _retry=False):
            f"/ai/run/{config.IMAGE_MODEL}")
     r = requests.post(url, headers={"Authorization": f"Bearer {config.CF_API_TOKEN}"},
                       json={"prompt": (prompt[:1700] + ". Plain solid white background, flat vector print artwork, no text."),
-                            "steps": 8}, timeout=120)
+                            "steps": 8, **({"seed": seed} if seed is not None else {})}, timeout=120)
     if r.status_code >= 400 and "NSFW" in r.text and not _retry:
         safe = prompt
         for w, rep in (("thighs", "chicken pieces"), ("thigh", "chicken piece"), ("breast", "chicken"), ("flesh", ""),
                        ("raw", ""), ("meat", "chicken"), ("blood", ""), ("skin", "surface"), ("bare", ""), ("juicy", "")):
             safe = re.sub(w, rep, safe, flags=re.I)
-        return generate("Family-friendly cartoon food illustration. " + safe, size, transparent, _retry=True)
+        return generate("Family-friendly cartoon food illustration. " + safe, size, transparent, _retry=True, seed=seed)
     if r.status_code >= 400:
         raise RuntimeError(f"Cloudflare image {r.status_code}: {r.text[:300]}")
     img = Image.open(io.BytesIO(base64.b64decode(r.json()["result"]["image"]))).convert("RGBA")
@@ -45,6 +45,38 @@ def remove_background(img):
     if _rembg is None:
         _rembg = new_session("isnet-general-use")
     return remove(img, session=_rembg)
+
+
+# Brand palette (black, yellow, green, red) + white. Checked and snapped in code, before the Critic.
+PALETTE = ["#111111", "#F7C600", "#0E8A3A", "#D7261E", "#FFFFFF"]
+OFF_PALETTE_MAX = 0.45   # more than this share of the art far from the palette = reject for free
+_FAR = 90                 # RGB distance that counts as "far" from every palette colour
+
+
+def palette_check(png, palette=PALETTE):
+    """Share of visible pixels that are far from every brand colour (0 = perfectly on palette)."""
+    img = Image.open(io.BytesIO(png)).convert("RGBA")
+    img.thumbnail((256, 256))
+    pal = [_hex(c)[:3] for c in palette]
+    px = [p for p in img.getdata() if p[3] > 128]
+    if not px:
+        return 1.0
+    far = sum(1 for p in px if min((p[0]-c[0])**2 + (p[1]-c[1])**2 + (p[2]-c[2])**2 for c in pal) > _FAR * _FAR)
+    return far / len(px)
+
+
+def snap_to_palette(png, palette=PALETTE):
+    """Flatten the art to exactly the brand colours (keeps transparency). Prints clean, no muddy shading."""
+    img = Image.open(io.BytesIO(png)).convert("RGBA")
+    alpha = img.getchannel("A").point(lambda a: 255 if a > 128 else 0)
+    flat = []
+    for c in palette:
+        flat += list(_hex(c)[:3])
+    pal_img = Image.new("P", (1, 1))
+    pal_img.putpalette(flat + flat[:3] * (256 - len(palette)))
+    snapped = img.convert("RGB").quantize(palette=pal_img, dither=Image.Dither.NONE).convert("RGBA")
+    snapped.putalpha(alpha)
+    return to_png(snapped)
 
 
 SIZES = {"xl": 0.16, "l": 0.11, "m": 0.075}  # text height as a share of canvas width

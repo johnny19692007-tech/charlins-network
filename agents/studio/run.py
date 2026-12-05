@@ -4,7 +4,8 @@ Team (see CLAUDE.md): Opus DIRECTOR plans + verifies, Haiku WORKERS do the jobs 
 CHECK gates send failed work back with reasons, lessons.md makes each run better than the last.
 
   python -m agents.studio.run pitch   # scheduled: plan, design, produce, email digest
-  python -m agents.studio.run inbox   # hourly: read John's emails; if he asked for something, pitch it now
+  python -m agents.studio.run inbox   # read John's emails; if he asked for something, pitch it now
+  python -m agents.studio.run inbox-check / requests   # the same, split in two (hourly GitHub run)
   python -m agents.studio.run testmail  # send a test email to DIGEST_TO
 """
 import re
@@ -14,12 +15,13 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 
-from network import bus, config, mail, printful
+from network import bus, config, mail, printful, printify
 from network.memory import Memory
 from . import critic, designer, director, inbox, pitcher, producer, team
 
 AGENT = "studio"
 MAX_REVISIONS = 2
+MAX_WORKERS = int(config.env("STUDIO_WORKERS", "5"))  # products built at the same time
 
 
 def slugify(s):
@@ -27,41 +29,62 @@ def slugify(s):
 
 
 def sync_order_status(memory):
-    """Learn which drafts John paid for (Printful order moved past 'draft')."""
-    if config.OFFLINE_PRINTFUL:
-        return
+    """Learn which on-hold/draft orders John paid for. Printify: anything past 'on-hold' (except
+    canceled) means paid. Printful: anything past 'draft' except canceled/archived means paid."""
+    changed = False
     for p in memory.data["pitches"]:
         order = (p.get("production") or {}).get("order") or {}
-        if order.get("provider") == "Printify":
+        oid, provider = order.get("order_id"), order.get("provider") or "Printful"
+        if not oid or p.get("status") not in ("pitched", None):
             continue
-        oid = order.get("order_id")
-        if oid and p.get("status") in ("pitched", None):
-            try:
-                st = printful.order_status(oid)
-            except Exception:
-                continue
-            if st != "draft":
-                p["status"] = "paid" if st != "canceled" else "canceled"
-                bus.post("studio.order_paid", AGENT, {"pitch_no": p["no"], "order_id": oid, "status": st})
-    memory.save()
+        if (provider == "Printify" and config.OFFLINE_PRINTIFY) or (provider != "Printify" and config.OFFLINE_PRINTFUL):
+            continue
+        try:
+            st = (printify.order_status(oid) if provider == "Printify" else printful.order_status(oid)) or ""
+        except Exception as e:
+            print(f"[orders] #{p.get('no')} {provider} status check failed: {e}")
+            continue
+        waiting = {"on-hold", "draft", "failed", ""}
+        dead = {"canceled", "cancelled", "archived"}
+        if st in waiting:
+            continue
+        p["status"] = "canceled" if st in dead else "paid"
+        changed = True
+        bus.post("studio.order_paid" if p["status"] == "paid" else "studio.order_canceled", AGENT,
+                 {"pitch_no": p["no"], "order_id": oid, "provider": provider, "status": st})
+    if changed:
+        memory.save()
 
 
-def build_one(brief, company, rejected, min_score=7, revisions=None):
+def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None):
     """One product through the worker pipeline. Runs in parallel with the other products.
-    product worker → CHECK → design worker → Brand Critic CHECK (send back up to 2x) → production."""
+    product worker → CHECK → design worker (several images, palette gate) → Brand Critic picks the best
+    and CHECKs it (send back up to 2x) → production.
+    reuse: {"art", "spec"} of an approved design from this batch to re-lay-out for this product."""
     t = brief["title"]
-    team.log(t, "start")
+    team.log(t, "start" + (f" (reusing '{brief.get('reuse_design_of')}')" if reuse else ""))
     selection, product_issues = producer.select_checked(brief)      # real product first...
     aspect = selection["aspect"]
-    notes, png, review, sent_back = None, None, {}, []
-    for attempt in range((revisions or MAX_REVISIONS) + 1):          # ...then design to its exact shape
-        png, spec = designer.make(brief, company, notes, aspect)
+    notes, png, art, spec, review, sent_back = None, None, None, None, {}, []
+    if reuse:                                                        # matching set: no new images
+        spec, art = reuse["spec"], reuse["art"]
+        png = designer.compose(art, spec, brief, company, aspect)
         review = critic.review(png, brief, company, spec, min_score)
-        team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'}")
-        if review.get("approve"):
-            break
-        notes = (review.get("issues") or "")[:600]
-        sent_back.append(notes)
+        team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'} (reused art)")
+        if not review.get("approve"):
+            sent_back.append("reused art failed: " + (review.get("issues") or "")[:400])
+            team.log(t, "reused art failed — designing from scratch")
+    if not review.get("approve"):
+        for attempt in range((revisions or MAX_REVISIONS) + 1):      # ...then design to its exact shape
+            pngs, spec, arts = designer.make(brief, company, notes, aspect)
+            review = critic.review(pngs, brief, company, spec, min_score)
+            png, art = pngs[review["best"]], arts[review["best"]]
+            team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'}"
+                        f" (best of {len(pngs)})")
+            if review.get("approve"):
+                break
+            notes = (review.get("issues") or "")[:600]
+            sent_back.append(notes)
     if not review.get("approve"):
         rejected.append({"title": t, "score": review.get("score"), "issues": review.get("issues"),
                          "sent_back": sent_back})
@@ -74,7 +97,40 @@ def build_one(brief, company, rejected, min_score=7, revisions=None):
     return {"date": date.today().isoformat(), "title": t, "use": brief["use"], "why": brief["why"],
             "needed_by": brief.get("needed_by"), "brief": brief, "critic": review, "production": production,
             "status": "pitched", "product": production.get("product_name"), "sent_back": sent_back,
-            "product_issues": product_issues, "total": (production.get("costs") or {}).get("total")}
+            "product_issues": product_issues, "total": (production.get("costs") or {}).get("total"),
+            "_art": art, "_spec": spec}
+
+
+def build_batch(briefs, company, rejected, min_score, revisions):
+    """Build every brief in parallel. Briefs that reuse another brief's design wait for it to pass,
+    then re-lay-out its approved art (no new images, no new design rounds)."""
+    by_title = {b["title"].lower(): b for b in briefs}
+    first = [b for b in briefs if not (b.get("reuse_design_of") and str(b["reuse_design_of"]).lower() in by_title)]
+    second = [b for b in briefs if b not in first]
+    done = {}
+
+    def run_wave(wave, pool):
+        futures = {}
+        for b in wave:
+            src = done.get(str(b.get("reuse_design_of") or "").lower())
+            reuse = {"art": src["_art"], "spec": src["_spec"]} if src and src.get("_art") else None
+            futures[pool.submit(build_one, b, company, rejected, min_score, revisions, reuse)] = b
+        for f in as_completed(futures):
+            b = futures[f]
+            try:
+                r = f.result()
+            except Exception as e:
+                traceback.print_exc()  # one failed product shouldn't kill the digest
+                r = None
+                rejected.append({"title": b.get("title"), "issues": f"crashed: {e}"})
+            done[b["title"].lower()] = r
+            yield b, r
+
+    with ThreadPoolExecutor(max_workers=max(1, min(len(briefs), MAX_WORKERS))) as pool:
+        for b, r in run_wave(first, pool):
+            yield b, r
+        for b, r in run_wave(second, pool):
+            yield b, r
 
 
 def pitch_cycle(only_requests=False):
@@ -92,7 +148,8 @@ def pitch_cycle(only_requests=False):
     min_score = int((obj or {}).get("min_score", 7))
     revisions = 3 if obj else MAX_REVISIONS
 
-    notes = {} if only_requests else director.research(company)          # Haiku research worker
+    # Haiku web research only for regular pitch days: goal days have a fixed internal brief
+    notes = {} if (only_requests or obj) else director.research(company)
     rejected, results, avoid = [], [], []
     for rnd in range(3 if obj else 1):                                    # objective: replace failures
         need = n - len(results)
@@ -100,25 +157,17 @@ def pitch_cycle(only_requests=False):
             break
         briefs = director.plan(company, memory.summary(), req_view if rnd == 0 else [], need, notes,
                                obj, avoid)                                # Opus plans → check gate
-        with ThreadPoolExecutor(max_workers=3) as pool:                   # workers in parallel
-            futures = {pool.submit(build_one, b, company, rejected, min_score, revisions): b for b in briefs}
-            for f in as_completed(futures):
-                b = futures[f]
-                try:
-                    r = f.result()
-                except Exception as e:
-                    traceback.print_exc()  # one failed product shouldn't kill the digest
-                    r = None
-                    rejected.append({"title": b.get("title"), "issues": f"crashed: {e}"})
-                if r:
-                    results.append(r)
-                avoid.append({"title": b.get("title"), "product": b.get("product_search"),
-                              "result": "passed" if r else "failed"})
+        for b, r in build_batch(briefs, company, rejected, min_score, revisions):   # workers in parallel
+            if r:
+                results.append(r)
+            avoid.append({"title": b.get("title"), "product": b.get("product_search"),
+                          "result": "passed" if r else "failed"})
         print(f"[director] round {rnd + 1}: {len(results)}/{n} passed")
     results = results[:n]
 
     pitches = []
     for p in results:                                                     # number + record in order
+        p.pop("_art", None); p.pop("_spec", None)
         p["no"] = memory.next_pitch_no()
         memory.add_pitch(p)
         pitches.append(p)
@@ -128,7 +177,8 @@ def pitch_cycle(only_requests=False):
 
     review = director.verify(pitches, rejected)                          # Opus verifies + writes lessons
     if obj:
-        team.finish_objective(obj, f"{len(pitches)}/{n} pitches at {min_score}+/10")
+        team.finish_objective(obj, f"{len(pitches)}/{n} pitches at {min_score}+/10", len(pitches),
+                              [f"{p['title']} ({p.get('product')})" for p in pitches])
     for p in pitches:
         p["director_note"] = (review.get("notes") or {}).get(str(p["no"]))
     memory.save()
@@ -142,10 +192,34 @@ def pitch_cycle(only_requests=False):
 
 
 def inbox_cycle():
+    """Read John's emails; if he asked for something, pitch it now."""
     company = config.company()
     memory = Memory(AGENT)
     if inbox.process(memory, company):
         pitch_cycle(only_requests=True)
+
+
+def inbox_check():
+    """Hourly GitHub run, light install: read emails only. If new requests were queued, tell the
+    workflow (requests=N) so it installs the image tools and runs `requests` next."""
+    import os
+    company = config.company()
+    memory = Memory(AGENT)
+    sync_order_status(memory)
+    new = inbox.process(memory, company)
+    pending = len(bus.read("studio.request", unhandled_by=AGENT))
+    print(f"[inbox] {new} new request(s), {pending} waiting")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"requests={pending}\n")
+
+
+def requests_cycle():
+    """Build pitches for any requests waiting on the bus."""
+    if bus.read("studio.request", unhandled_by=AGENT):
+        pitch_cycle(only_requests=True)
+    else:
+        print("no requests waiting")
 
 
 def remake(nos):
@@ -213,10 +287,17 @@ def resend(nos):
 
 
 def scheduled():
-    """Daily morning run: pitch on Mondays/Thursdays, or any day a one-off goal is due."""
-    if date.today().weekday() in (0, 3) or team.objective():
+    """Daily morning run: pitch on Mondays/Thursdays, plus every one-off goal that is due
+    (a goal that fell short yesterday runs again today alongside today's own goal)."""
+    ran = False
+    for _ in range(3):
+        if not team.objective():
+            break
         pitch_cycle()
-    else:
+        ran = True
+    if date.today().weekday() in (0, 3) and not ran:
+        pitch_cycle()
+    elif not ran:
         print("nothing scheduled today")
 
 
@@ -232,4 +313,5 @@ if __name__ == "__main__":
     elif args[0] == "resend":
         resend(args[1] if len(args) > 1 else "")
     else:
-        {"pitch": pitch_cycle, "inbox": inbox_cycle, "testmail": testmail, "scheduled": scheduled}[args[0]]()
+        {"pitch": pitch_cycle, "inbox": inbox_cycle, "inbox-check": inbox_check, "requests": requests_cycle,
+         "testmail": testmail, "scheduled": scheduled}[args[0]]()

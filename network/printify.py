@@ -96,6 +96,12 @@ def create_product(title, blueprint_id, provider_id, variant_id, position, image
     return {"product_id": prod["id"], "mockups": mocks, "unit_cost_cents": cost}
 
 
+def order_status(order_id):
+    """on-hold (waiting for John), pending / sending-to-production / in-production / fulfilled
+    (paid), canceled ..."""
+    return _get(f"/shops/{shop_id()}/orders/{order_id}.json").get("status")
+
+
 def create_order(product_id, variant_id, quantity, label):
     s = config.SHIP_TO
     first, _, last = (s["name"] or "John Ranno").partition(" ")

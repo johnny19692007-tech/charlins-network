@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "pitch, inbox, testmail, remake 2,3, or resend 4"
+        description: "pitch, scheduled, inbox, inbox-check, requests, testmail, remake 2,3, or resend 4"
         default: pitch
 
 permissions:
@@ -22,15 +22,55 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Pick mode
+        id: mode
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "7 * * * *" ]; then MODE=inbox-check; else MODE=scheduled; fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt
+        with: { python-version: "3.12", cache: pip }
+      - name: Install (light)
+        run: pip install -q -r requirements-light.txt
+      # Hourly inbox run: just read John's emails with the light install. The heavy image tools
+      # below are only installed if he asked for something (or on a pitch run).
+      - name: Read inbox
+        id: inbox
+        if: steps.mode.outputs.mode == 'inbox-check'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL_DIRECTOR: ${{ vars.MODEL_DIRECTOR }}
+          MODEL_HELPER: ${{ vars.MODEL_HELPER }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
+          PRINTFUL_STORE_ID: ${{ secrets.PRINTFUL_STORE_ID }}
+          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
+          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+          AGENT_GMAIL_USER: ${{ secrets.AGENT_GMAIL_USER }}
+          AGENT_GMAIL_APP_PASSWORD: ${{ secrets.AGENT_GMAIL_APP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          SHIP_NAME: ${{ secrets.SHIP_NAME }}
+          SHIP_ADDRESS1: ${{ secrets.SHIP_ADDRESS1 }}
+          SHIP_CITY: ${{ secrets.SHIP_CITY }}
+          SHIP_STATE: ${{ secrets.SHIP_STATE }}
+          SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m agents.studio.run inbox-check
+      - name: Install image tools
+        id: heavy
+        if: steps.mode.outputs.mode != 'inbox-check' || steps.inbox.outputs.requests != '0'
+        run: pip install -q -r requirements.txt
       - name: Cache Real-ESRGAN upscaler
+        if: steps.heavy.outcome == 'success'
         uses: actions/cache@v4
         with:
           path: tools/realesrgan
           key: realesrgan-ncnn-20220424
       - name: Install Real-ESRGAN upscaler (CPU, software Vulkan)
+        if: steps.heavy.outcome == 'success'
         run: |
           sudo apt-get update -q >/dev/null && sudo apt-get install -y -q mesa-vulkan-drivers libvulkan1 libgomp1 >/dev/null
           if [ ! -x tools/realesrgan/realesrgan-ncnn-vulkan ]; then
@@ -39,6 +79,7 @@ jobs:
             unzip -q esr.zip && rm -f esr.zip *.jpg *.mp4 && chmod +x realesrgan-ncnn-vulkan
           fi
       - name: Run Studio
+        if: steps.heavy.outcome == 'success'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODEL_DIRECTOR: ${{ vars.MODEL_DIRECTOR }}
@@ -59,10 +100,8 @@ jobs:
           SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          MODE="${{ github.event.inputs.mode }}"
-          if [ -z "$MODE" ]; then
-            if [ "${{ github.event.schedule }}" = "7 * * * *" ]; then MODE=inbox; else MODE=scheduled; fi
-          fi
+          MODE="${{ steps.mode.outputs.mode }}"
+          if [ "$MODE" = "inbox-check" ]; then MODE=requests; fi
           python -m agents.studio.run "$MODE"
       - name: Save memory
         if: always()

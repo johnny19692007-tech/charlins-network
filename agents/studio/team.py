@@ -63,12 +63,32 @@ def objective():
     return None
 
 
-def finish_objective(obj, result):
+MAX_CARRY_OVERS = 2
+
+
+def finish_objective(obj, result, made=0, made_titles=()):
+    """Mark a goal done — or, if the run fell short, keep the shortfall active for the next morning
+    (at most MAX_CARRY_OVERS times, so a goal that keeps failing doesn't run forever)."""
     import yaml
-    data = _load()
-    o = data["objectives"][obj["_index"]]
-    o.update({"active": False, "completed": date.today().isoformat(), "result": result})
-    OBJECTIVE.write_text(yaml.safe_dump(data, sort_keys=False, width=100))
+    with _lock:
+        data = _load()
+        o = data["objectives"][obj["_index"]]
+        need = int(o.get("pitches", 0)) - made
+        carried = int(o.get("carry_overs", 0))
+        if need > 0 and carried < MAX_CARRY_OVERS:
+            o.setdefault("original_pitches", o.get("pitches"))
+            o["pitches"] = need
+            o["carry_overs"] = carried + 1
+            o["run_on_or_after"] = (date.today() + __import__("datetime").timedelta(days=1)).isoformat()
+            o["history"] = (o.get("history") or []) + [f"{date.today().isoformat()}: {result}"]
+            if made_titles:
+                o["focus"] = (o.get("focus") or "").rstrip() + (
+                    f"\nCARRY-OVER {carried + 1}: already made {', '.join(made_titles)}. "
+                    f"Make the remaining {need} so the full set above is complete.")
+            print(f"[director] goal short by {need} — carried over to tomorrow")
+        else:
+            o.update({"active": False, "completed": date.today().isoformat(), "result": result})
+        OBJECTIVE.write_text(yaml.safe_dump(data, sort_keys=False, width=100))
 
 
 def log(title, msg):
@@ -91,6 +111,13 @@ def check_briefs(briefs, n, allowed=None):
             if b.get("fulfillment") != "pod" or not any(a in ps for a in allowed):
                 errs.append(f"'{b.get('title')}': this run's objective only allows {', '.join(allowed)} "
                             f"(got product_search '{ps}', fulfillment '{b.get('fulfillment')}')")
+    names = {str(b.get("title", "")).lower() for b in briefs}
+    for b in briefs:
+        r = b.get("reuse_design_of")
+        if r and str(r).lower() not in names:
+            errs.append(f"'{b.get('title')}': reuse_design_of '{r}' is not a title in this batch")
+        elif r and any(str(x.get("title", "")).lower() == str(r).lower() and x.get("reuse_design_of") for x in briefs):
+            errs.append(f"'{b.get('title')}': reuse_design_of must point at a brief that is designed from scratch")
     if len(briefs) != n:
         errs.append(f"expected exactly {n} briefs, got {len(briefs)}")
     titles = set()

@@ -62,6 +62,7 @@ def render(pitches, note=None):
   {''.join(cards)}
   <div style="background:#f3f3f3;padding:14px 18px;border-radius:10px;font-size:14px">
     <b>Talk back by replying to this email:</b><br>
+    • <code>LOVE 3</code> tell it which designs you like (one per line: <code>LOVE 3</code> / <code>PASS 2</code>)<br>
     • <code>PASS 2 — too busy</code> skip a pitch and say why (it learns your taste)<br>
     • <code>REDO 1 — make it green, bigger text</code> redesign a pitch<br>
     • <code>NEXT: tote bags for the Fretto pop-up</code> request your next product any time<br>

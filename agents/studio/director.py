@@ -25,7 +25,9 @@ BRIEF_SCHEMA = """{"briefs": [{
   "quantity": integer,
   "design_brief": "the ONE illustration to draw, the exact text lines (max 3, max 28 chars each), brand colors",
   "include_logo": true/false,
-  "from_request": "request id or null"
+  "from_request": "request id or null",
+  "reuse_design_of": "exact title of ANOTHER brief in this batch whose approved artwork this product should
+     reuse (e.g. a hat that matches a shirt with the same theme) — saves a whole design round; null otherwise"
 }]}"""
 
 

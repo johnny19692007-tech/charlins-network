@@ -27,6 +27,11 @@ def _extract_json(text):
     return json.loads(text[min(starts):].strip() if starts else text)
 
 
+def _cached(system):
+    """Skill prompts (CLAUDE.md + skill + rules + lessons) repeat on every call: cache them."""
+    return [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}] if system else system
+
+
 def _offline(system, prompt):
     if MOCK:
         return MOCK(system, prompt)
@@ -41,7 +46,7 @@ def ask_json(system, prompt, model=None, web=False, images=None, max_tokens=6000
                                             "data": base64.b64encode(img).decode()}}
                for img in images or []]
     content.append({"type": "text", "text": prompt + "\n\nReply with JSON only."})
-    kw = dict(model=model or config.MODEL_HELPER, max_tokens=max_tokens, system=system,
+    kw = dict(model=model or config.MODEL_HELPER, max_tokens=max_tokens, system=_cached(system),
               messages=[{"role": "user", "content": content}])
     if web:
         kw["tools"] = [WEB_SEARCH]
@@ -56,7 +61,7 @@ def run_tools(system, prompt, tools, handlers, model=None, max_turns=12):
     messages = [{"role": "user", "content": prompt + "\n\nWhen finished, reply with JSON only."}]
     for _ in range(max_turns):
         resp = client().messages.create(model=model or config.MODEL_HELPER, max_tokens=4000,
-                                        system=system, tools=tools, messages=messages)
+                                        system=_cached(system), tools=tools, messages=messages)
         messages.append({"role": "assistant", "content": resp.content})
         calls = [b for b in resp.content if b.type == "tool_use"]
         if not calls:

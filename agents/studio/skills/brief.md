@@ -14,3 +14,9 @@ FULFILLMENT: stickers ALWAYS "bulk" (StickerApp). Labels and flyers 50+ go "bulk
 
 Each brief must fit the DESIGN RULES exactly — the Designer can only make one illustration plus up
 to 3 short text lines. Write the exact text lines in the design_brief.
+
+MATCHING SETS: when two products in this batch should share one theme (e.g. a team shirt and a
+matching hat), design it once — give the second brief "reuse_design_of": "<the first brief's exact
+title>". The approved artwork is re-laid-out for the second product's shape and re-checked by the
+Critic. Only do this when the products are meant to match; if John asks for every design to be
+different, leave it null.

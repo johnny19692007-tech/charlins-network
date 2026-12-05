@@ -24,7 +24,43 @@ The print area on the real product is {shape} — compose for that shape."""
     return llm.ask_json(system(), p, model=team.WORKER)
 
 
+CANDIDATES = int(config.env("DESIGN_CANDIDATES", "3"))  # images per prompt; the Critic picks the best
+
+
+def _candidate_arts(prompt, brief):
+    """Generate a few variations of one prompt (different seeds), drop off-palette ones for free,
+    snap the rest to the brand palette. Always returns at least one."""
+    import random
+    from concurrent.futures import ThreadPoolExecutor
+    seeds = [random.randint(1, 2**31 - 1) for _ in range(max(1, CANDIDATES))]
+    with ThreadPoolExecutor(max_workers=len(seeds)) as pool:
+        arts = [a for a in pool.map(lambda sd: _safe_generate(prompt, sd), seeds) if a]
+    if not arts:
+        raise RuntimeError("image generation failed for every candidate")
+    scored = sorted(((images.palette_check(a), a) for a in arts), key=lambda x: x[0])
+    keep = [a for off, a in scored if off <= images.OFF_PALETTE_MAX] or [scored[0][1]]
+    dropped = len(arts) - len(keep)
+    team.log(brief["title"], f"{len(arts)} images, {dropped} off-palette dropped"
+             + (f" (best was {scored[0][0]:.0%} off)" if dropped == len(arts) - 1 and scored[0][0] > images.OFF_PALETTE_MAX else ""))
+    return [images.snap_to_palette(a) for a in keep]
+
+
+def _safe_generate(prompt, seed):
+    try:
+        return images.generate(prompt, seed=seed)
+    except Exception as e:
+        print(f"[designer] image failed: {e}")
+        return None
+
+
+def compose(art, spec, brief, company, aspect):
+    return images.compose(art, spec.get("text_lines") or [], spec.get("text_position", "below"),
+                          aspect, config.ROOT / "assets/fonts/Anton-Regular.ttf",
+                          logo_path=(config.ROOT / company["brand"]["logo_file"]) if brief.get("include_logo") else None)
+
+
 def make(brief, company, revision_notes=None, aspect=1.0):
+    """Returns (candidate PNGs, spec, raw arts). Each candidate is fully composed for the product shape."""
     shape = "wide (landscape)" if aspect >= 1.4 else "tall (portrait)" if aspect <= 0.72 else "roughly square"
     spec = write_spec(brief, company["brand"], revision_notes, shape)
     for _ in range(2):  # check gate on the worker's spec: send back with reasons
@@ -33,8 +69,5 @@ def make(brief, company, revision_notes=None, aspect=1.0):
             break
         team.log(brief["title"], "design spec check FAIL: " + "; ".join(errs))
         spec = write_spec(brief, company["brand"], ((revision_notes or "") + " SPEC CHECK FAILED: " + "; ".join(errs)), shape)
-    art = images.generate(spec["image_prompt"][:1500])
-    png = images.compose(art, spec.get("text_lines") or [], spec.get("text_position", "below"),
-                         aspect, config.ROOT / "assets/fonts/Anton-Regular.ttf",
-                         logo_path=(config.ROOT / company["brand"]["logo_file"]) if brief.get("include_logo") else None)
-    return png, spec
+    arts = _candidate_arts(spec["image_prompt"][:1500], brief)
+    return [compose(a, spec, brief, company, aspect) for a in arts], spec, arts
