@@ -2,21 +2,30 @@
 # Add more any time; the agent also does its normal Monday/Thursday pitches.
 objectives:
   - active: true
-    run_on_or_after: 2026-12-06
+    run_on_or_after: 2026-12-05
     pitches: 5
     min_score: 8
-    allowed_products: [shirt, tee, t-shirt, hat, cap, trucker, snapback, beanie]
+    allowed_products: [hat, cap, trucker, snapback]
     focus: >
-      Company apparel for the Charlin's team (internal use), part 1 of 2: 3 T-shirts and 2 hats.
-      Every design different — vary the illustration, layout, garment color and hat style.
-      Shirts: quantity 2, size L. Hats: quantity 2. Hats must be PRINTED (printed trucker front
-      panel, sublimation, DTF) — never embroidered.
+      EXPEDITED by John: all 5 company hats for the Charlin's team (internal use), today.
+      Every hat different — vary the illustration, layout, hat color and hat style (trucker,
+      snapback, dad cap...). Fun, detailed, full of character. Hats: quantity 2 each.
+      Hats must be PRINTED (printed trucker front panel, sublimation, DTF) — never embroidered.
+  - active: true
+    run_on_or_after: 2026-12-06
+    pitches: 3
+    min_score: 8
+    allowed_products: [shirt, tee, t-shirt]
+    focus: >
+      Company apparel for the Charlin's team (internal use), part 1 of 2: 3 T-shirts (the hats
+      were already done on Dec 5 — see recent pitches; shirts may echo their themes but not copy them).
+      Every design different — vary the illustration, layout and garment color. Quantity 2, size L.
   - active: true
     run_on_or_after: 2026-12-07
-    pitches: 5
+    pitches: 2
     min_score: 8
-    allowed_products: [shirt, tee, t-shirt, hat, cap, trucker, snapback, beanie]
+    allowed_products: [shirt, tee, t-shirt]
     focus: >
-      Company apparel for the Charlin's team (internal use), part 2 of 2: 2 T-shirts and 3 hats.
-      Must look different from part 1 (see recent pitches) — new illustrations, layouts, colors and
-      hat styles. Shirts: quantity 2, size L. Hats: quantity 2. Hats must be PRINTED — never embroidered.
+      Company apparel for the Charlin's team (internal use), part 2 of 2: 2 T-shirts.
+      Must look different from part 1 and the hats (see recent pitches) — new illustrations,
+      layouts and colors. Quantity 2, size L.
