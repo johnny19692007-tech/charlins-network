@@ -77,13 +77,13 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
             brief = dict(brief, design_brief=brief.get("design_brief", "") + f" NOTE FOR THE CRITIC: this is "
                          f"John's own pick, pitch #{reuse['pitch_no']}'s artwork unchanged, enlarged to fill the print "
                          "area" + (" (wordmark beside it on wide hat areas)" if keep else ", with its old text REMOVED as John asked")
-                         + (f"; the back gets '{brief['back_print']}' + the rooster logo in code" if brief.get("back_print") else "")
+                         + (f"; the image shows FRONT and BACK side by side: the back is '{brief['back_print']}' + the real rooster logo, made in code, embroidered on the back of the cap" if brief.get("back_print") else "")
                          + ". The drawing is ALREADY APPROVED: do not "
                          "score the concept or style. Score only print problems: clipping, blur, unreadable text.")
         else:
             png = designer.compose(art, spec, brief, company, aspect)
         # a design John picked keeps its earlier approval; the critic only gates print defects
-        review = critic.review(png, brief, company, spec, 5 if reuse.get("pitch_no") else min_score)
+        review = critic.review(_review_sheet(png, brief), brief, company, spec, 5 if reuse.get("pitch_no") else min_score)
         team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'} (reused art)")
         if not review.get("approve"):
             sent_back.append("reused art failed: " + (review.get("issues") or "")[:400])
@@ -126,6 +126,25 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
             "status": "pitched", "product": production.get("product_name"), "sent_back": sent_back,
             "product_issues": product_issues, "total": (production.get("costs") or {}).get("total"),
             "_art": art, "_spec": spec}
+
+
+def _review_sheet(front_png, brief):
+    """What the critic looks at: the front, plus the back print beside it when the brief has one."""
+    if not brief.get("back_print"):
+        return front_png
+    import io
+    from PIL import Image, ImageDraw
+    back = images.name_and_logo(brief["back_print"], config.ROOT / "assets/logo.png",
+                                config.ROOT / "assets/fonts/Anton-Regular.ttf", 2.3)
+    f, b = (Image.open(io.BytesIO(x)).convert("RGBA") for x in (front_png, back))
+    h = 500
+    f, b = (im.resize((int(im.width * h / im.height), h)) for im in (f, b))
+    sheet = Image.new("RGBA", (f.width + b.width + 120, h + 90), (255, 255, 255, 255))
+    sheet.alpha_composite(f, (40, 60)); sheet.alpha_composite(b, (f.width + 80, 60))
+    d = ImageDraw.Draw(sheet)
+    d.text((40, 20), "FRONT (printed)", fill=(17, 17, 17, 255))
+    d.text((f.width + 80, 20), "BACK (embroidered, drawn in code from the real logo)", fill=(17, 17, 17, 255))
+    return images.to_png(sheet)
 
 
 def past_art(no):
