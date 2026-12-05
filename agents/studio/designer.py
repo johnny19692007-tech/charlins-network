@@ -20,24 +20,25 @@ the brief asks. Use brand colors that contrast with the product color (product_c
 """+DESIGN_RULES
 
 
-def write_spec(brief, brand, revision_notes=None):
+def write_spec(brief, brand, revision_notes=None, shape="square"):
     p = f"""BRIEF: {json.dumps(brief)}
 BRAND: {json.dumps(brand)}
 {"FIX THESE ISSUES FROM THE BRAND CRITIC: " + revision_notes if revision_notes else ""}
 Return {{
  "image_prompt": "illustration only, no text, under 900 chars",
  "text_lines": [{{"text": "EXACT WORDS", "color": "#hex", "size": "xl" | "l" | "m"}}],
- "text_position": "below" | "above" | "none",
- "layout": "square" | "wide" | "tall"
-}}  (wide for banners, tall for posters, square otherwise)"""
+ "text_position": "below" | "above" | "none"
+}}
+The print area on the real product is {shape} — compose for that shape."""
     return llm.ask_json(SYSTEM, p)
 
 
-def make(brief, company, revision_notes=None):
-    spec = write_spec(brief, company["brand"], revision_notes)
+def make(brief, company, revision_notes=None, aspect=1.0):
+    shape = "wide (landscape)" if aspect >= 1.4 else "tall (portrait)" if aspect <= 0.72 else "roughly square"
+    spec = write_spec(brief, company["brand"], revision_notes, shape)
     art = images.generate(spec["image_prompt"][:1500])
     png = images.compose(art, spec.get("text_lines") or [], spec.get("text_position", "below"),
-                         spec.get("layout", "square"), config.ROOT / "assets/fonts/Anton-Regular.ttf")
+                         aspect, config.ROOT / "assets/fonts/Anton-Regular.ttf")
     if brief.get("include_logo"):
         png = images.add_logo(png, config.ROOT / company["brand"]["logo_file"])
     return png, spec

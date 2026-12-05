@@ -40,8 +40,10 @@ def sync_order_status(memory):
 
 def build_one(brief, company, memory):
     notes, png, review = None, None, {}
-    for attempt in range(MAX_REVISIONS + 1):
-        png, spec = designer.make(brief, company, notes)
+    selection = producer.select(brief)           # real product first...
+    aspect = selection["aspect"] if selection else 1.0
+    for attempt in range(MAX_REVISIONS + 1):     # ...then design to its exact shape
+        png, spec = designer.make(brief, company, notes, aspect)
         review = critic.review(png, brief, company, spec)
         print(f"  critic: {review.get('score')}/10 approve={review.get('approve')}")
         if review.get("approve"):
@@ -55,7 +57,7 @@ def build_one(brief, company, memory):
         return None
     no = memory.next_pitch_no()
     slug = f"{date.today():%Y%m%d}-{no}-{slugify(brief['title'])}"
-    production = producer.produce(brief, png, slug)
+    production = producer.produce(brief, png, slug, selection)
     pitch = {"no": no, "date": date.today().isoformat(), "title": brief["title"], "use": brief["use"],
              "why": brief["why"], "needed_by": brief.get("needed_by"), "brief": brief,
              "critic": review, "production": production, "status": "pitched",

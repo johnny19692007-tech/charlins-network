@@ -81,33 +81,32 @@ def _text_block(lines, width, font_path):
     return block
 
 
-def compose(art_png, lines, position, layout, font_path):
-    """Put the AI illustration and perfectly-spelled text together on a transparent canvas."""
+def compose(art_png, lines, position, aspect, font_path):
+    """Put the AI illustration and perfectly-spelled text together on a transparent canvas
+    shaped exactly like the product's print area (aspect = width / height)."""
     art = Image.open(io.BytesIO(art_png)).convert("RGBA")
     bbox = art.getbbox()
     if bbox:
         art = art.crop(bbox)  # trim empty space around the illustration
-    W = 1024
-    if not font_path.exists() or position == "none" or not lines:
-        canvas = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-        art.thumbnail((int(W * 0.92), int(W * 0.92)))
-        canvas.alpha_composite(art, ((W - art.width) // 2, (W - art.height) // 2))
+    aspect = aspect or 1.0
+    W, H = (int(1024 * aspect), 1024) if aspect >= 1 else (1024, int(1024 / aspect))
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    has_text = font_path.exists() and position != "none" and lines
+    if not has_text:
+        art.thumbnail((int(W * 0.92), int(H * 0.92)))
+        canvas.alpha_composite(art, ((W - art.width) // 2, (H - art.height) // 2))
         return to_png(canvas)
-    if layout == "wide":
-        W, H = 1536, 768
+    if aspect >= 1.4:  # wide: art left, text right
         text = _text_block(lines, int(W * 0.5), font_path)
         art.thumbnail((int(W * 0.44), int(H * 0.9)))
-        canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         canvas.alpha_composite(art, (int(W * 0.03), (H - art.height) // 2))
         if text:
             canvas.alpha_composite(text, (int(W * 0.48), (H - text.height) // 2))
         return to_png(canvas)
-    H = 1536 if layout == "tall" else 1024
     text = _text_block(lines, int(W * 0.92), font_path)
     th = text.height if text else 0
-    pad = int(W * 0.04)
+    pad = int(min(W, H) * 0.04)
     art.thumbnail((int(W * 0.9), H - th - pad * 3))
-    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     total = art.height + pad + th
     top = (H - total) // 2
     if position == "above" and text:

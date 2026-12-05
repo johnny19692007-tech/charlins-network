@@ -24,14 +24,22 @@ Return {{"product_id": int, "variant_id": int, "product_name": "...", "variant_n
                                             "get_variants": printful.get_variants})
 
 
-def produce(brief, png, slug):
+def select(brief):
+    """Pick the real product first so the design can match its print-area shape."""
     if config.OFFLINE_PRINTFUL:
+        return None
+    pick = choose(brief)
+    pf = printful.printfile_for(pick["product_id"], pick["variant_id"])
+    return {"pick": pick, "pf": pf, "aspect": pf["width"] / pf["height"]}
+
+
+def produce(brief, png, slug, selection):
+    if selection is None:
         url = assets.publish(png, f"{slug}.png")
         return {"product_name": f"(offline) {brief['printful_search']}", "variant_name": "-",
                 "quantity": brief.get("quantity", 1), "mockups": [url], "costs": None,
                 "order": None, "print_file": url, "reason": "Printful not connected yet"}
-    pick = choose(brief)
-    pf = printful.printfile_for(pick["product_id"], pick["variant_id"])
+    pick, pf = selection["pick"], selection["pf"]
     print_png = images.fit_to_printfile(png, pf["width"], pf["height"])
     url = assets.publish(print_png, f"{slug}.png")
     mocks = printful.mockups(pick["product_id"], pick["variant_id"], pf["placement"], url, pf["width"], pf["height"])
