@@ -240,6 +240,12 @@ def inbox_cycle():
         pitch_cycle(only_requests=True)
 
 
+def inbox_peek():
+    """For the inbox watcher: list John's unhandled emails (IMAP only, no AI, changes nothing)."""
+    for e in mail.fetch_new(config.company().get("owners", [])):
+        print("NEW", e["message_id"].replace(" ", ""))
+
+
 def inbox_check():
     """Hourly GitHub run, light install: read emails only. If new requests were queued, tell the
     workflow (requests=N) so it installs the image tools and runs `requests` next."""
@@ -401,6 +407,6 @@ if __name__ == "__main__":
     elif args[0] == "resend":
         resend(args[1] if len(args) > 1 else "")
     else:
-        {"pitch": pitch_cycle, "inbox": inbox_cycle, "inbox-check": inbox_check, "requests": requests_cycle,
+        {"pitch": pitch_cycle, "inbox": inbox_cycle, "inbox-check": inbox_check, "inbox-peek": inbox_peek, "requests": requests_cycle,
          "rnd": _rnd, "cancel-orders": cancel_orders,
          "testmail": testmail, "scheduled": scheduled}[args[0]]()

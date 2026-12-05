@@ -1,0 +1,47 @@
+name: Inbox watcher
+# GitHub's */10 cron is unreliable (often skipped). This job stays up ~5h45m, looks at John's inbox
+# every 90s with IMAP only (no AI cost), and starts the Studio the moment a new email arrives.
+# It restarts itself before it times out; the hourly cron is only a backup to revive it.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 * * * *"
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: inbox-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      AGENT_GMAIL_USER: ${{ secrets.AGENT_GMAIL_USER }}
+      AGENT_GMAIL_APP_PASSWORD: ${{ secrets.AGENT_GMAIL_APP_PASSWORD }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements-light.txt
+      - name: Watch inbox
+        run: |
+          end=$(( $(date +%s) + 340*60 ))
+          seen=""
+          while [ $(date +%s) -lt $end ]; do
+            git pull -q origin main || true
+            ids=$(python -m agents.studio.run inbox-peek 2>/dev/null | grep '^NEW ' | cut -c5- || true)
+            fresh=""
+            for i in $ids; do case " $seen " in *" $i "*) ;; *) fresh="$fresh $i";; esac; done
+            if [ -n "$fresh" ]; then
+              echo "$(date -u +%T) new email(s) -> starting the Studio"
+              gh workflow run studio.yml -f mode=inbox-check || \
+                gh api -X POST repos/${{ github.repository }}/actions/workflows/studio.yml/dispatches -f ref=main -f 'inputs[mode]=inbox-check'
+              seen="$seen $fresh"
+            fi
+            sleep 90
+          done
+      - name: Restart the watcher
+        if: always()
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/inbox-watch.yml/dispatches -f ref=main
