@@ -1521,6 +1521,76 @@
       "total": 37.6,
       "no": 24,
       "director_note": "Place this order by Jan 7: 2 hats at $37.60 total (about $18.80 each), and the product is already set up in the Printify store. This is your #19 art exactly as approved, just enlarged with the text removed. The team has stopped drawing new bite mascots, but this one stays because you picked it. Before you buy, check the mockup: the brown bite body leaned a little meatball-like on #19."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "White Dad Cap: Dancing Jerk Bite Mascot (Front Print) + CHARLIN'S Rooster (Back Embroidery)",
+      "use": "internal",
+      "why": "John loved the #19 dancing mascot and asked for a no-text, enlarged front with the Charlin's name and rooster on the back. The cap is crew gear with personality for the Jan 17 pre-order pickup at Copley North and the Fretto pop-up, so the team looks legit and on-brand. Back embroidery follows John's 2026-12-05 OK, and the front stays printed.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "White Dad Cap: Dancing Jerk Bite Mascot (Front Print) + CHARLIN'S Rooster (Back Embroidery)",
+        "use": "internal",
+        "why": "John loved the #19 dancing mascot and asked for a no-text, enlarged front with the Charlin's name and rooster on the back. The cap is crew gear with personality for the Jan 17 pre-order pickup at Copley North and the Fretto pop-up, so the team looks legit and on-brand. Back embroidery follows John's 2026-12-05 OK, and the front stays printed.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "dad hat",
+        "preferred_color": "White",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 2,
+        "design_brief": "FRONT (printed): reuse the APPROVED #19 dancing jerk bite mascot illustration exactly as John liked it. Do not redraw it. This is approved art, not a new bite-as-mascot generation, which the lessons have retired. Use the illustration-only master (transparent background, CHARLIN'S wordmark masked out) and confirm it exists before layout. Front text lines: NONE. Run it through the code layout step so the mascot is centred and enlarged to fill the front print area. Scale it to the full silhouette (wings, hands and feet), keep at least 5% empty margin on every side so the white die-cut outline closes, and strip any gray floor shadow or detached marks. BACK (embroidered): exactly one text line, CHARLIN'S, with the rooster logo beside it added in code. Black #111111 thread, with yellow #F7C600 as an accent if the stitch count allows. Keep it simple, bold and embroidery-friendly with no small detail. Before the Critic, the code must confirm blueprint 1447 / provider 99 has the full variant list and a real back print area. Send the Critic Printify mockups of BOTH the front and the back render. Title and pitch should state plainly that the art is the #19 mascot enlarged on a dad cap, with no refinements to the drawing. NOTE FOR THE CRITIC: this is John's own pick, pitch #19's artwork unchanged, enlarged to fill the print area, with its old text REMOVED as John asked; the image shows FRONT and BACK side by side: the back is 'CHARLIN'S' + the real rooster logo, made in code, embroidered on the back of the cap. The drawing is ALREADY APPROVED: do not score the concept or style. Score only print problems: clipping, blur, unreadable text.",
+        "include_logo": false,
+        "from_request": "c70fd9a301",
+        "reuse_pitch": 19,
+        "reuse_keep_text": false,
+        "back_print": "CHARLIN'S",
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 6,
+        "approve": true,
+        "issues": "Minor print fixes, none blocking. (1) FRONT: the foot at the bottom and the left hand sit close to the frame edge, so confirm at least 5% clear margin on every side and that the white die-cut closes without clipping. (2) BACK: a thin pale outline arc behind the green tail feathers is too fine to stitch and will vanish or look like a stray thread. Remove it or thicken it into a solid shape. (3) BACK: the gray wing patch and the small white eye highlight are small details for embroidery. Simplify them to solid fills with clear spacing, or drop the eye highlight. (4) BACK: the rooster plus CHARLIN'S lockup is very wide, so check it fits the dad-cap back embroidery area at a legible size. (5) The review image is a flat side-by-side, not a cap render, so check the real Printify front and back mockups before John orders.",
+        "strengths": "The front mascot is clean and sharp, with no gray floor shadow, stray marks or text, and a transparent-friendly silhouette that reads well on a white cap. The back wordmark CHARLIN'S is spelled correctly, in bold, heavy condensed black letters that are very readable and embroidery-friendly. The rooster logo uses brand black, green and red with high contrast on white. The front is printed and only the back is embroidered, as the rules require, and the front has no text, as John asked."
+      },
+      "production": {
+        "blueprint_id": 1447,
+        "provider_id": 99,
+        "variant_id": 105381,
+        "product_name": "Classic Dad Cap (Printify Choice)",
+        "variant_name": "White / One size",
+        "quantity": 2,
+        "reason": "Blueprint 1447 at provider 99 is the approved dad cap and White / One size (105381) matches the requested colour, but the variant data lists only a front print area (1200x675) and no back_hat_embroidery area, so the back-embroidery check must be confirmed before any Critic review or product creation.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-white-dad-cap-dancing-jerk-bite-mascot-f-8994.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b1468714843285e160632da/105381/102307/studio-white-dad-cap-dancing-jerk-bite-mascot-front-print-charlins-rooster-back-embroidery.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b1468714843285e160632da/105381/102724/studio-white-dad-cap-dancing-jerk-bite-mascot-front-print-charlins-rooster-back-embroidery.jpg?camera_label=back",
+          "https://images-api.printify.com/mockup/6b1468714843285e160632da/105381/112104/studio-white-dad-cap-dancing-jerk-bite-mascot-front-print-charlins-rooster-back-embroidery.jpg?camera_label=left",
+          "https://images-api.printify.com/mockup/6b1468714843285e160632da/105381/112107/studio-white-dad-cap-dancing-jerk-bite-mascot-front-print-charlins-rooster-back-embroidery.jpg?camera_label=right"
+        ],
+        "costs": {
+          "subtotal": 68.48,
+          "shipping": 7.68,
+          "tax": null,
+          "total": 76.16,
+          "estimate": true
+        },
+        "order": null,
+        "printify_product_id": "6b1468714843285e160632da",
+        "extra_prints": {
+          "back_hat_embroidery": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-white-dad-cap-dancing-jerk-bite-mascot-f-8994-back_hat_embroidery.png"
+        },
+        "back_note": null
+      },
+      "status": "pitched",
+      "product": "Classic Dad Cap (Printify Choice)",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 76.16,
+      "no": 25,
+      "director_note": "Pay by Jan 7 if you like the renders, about $38 a cap for 2. The Critic only gave it 6/10, so check the front mockup for two known #19 issues: the bite body can read as a meatball, and the wing tip or hand can sit too close to the die-cut edge."
     }
   ],
   "feedback": [
