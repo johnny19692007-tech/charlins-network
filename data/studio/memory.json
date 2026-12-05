@@ -322,17 +322,8 @@
           "tax": 0.0,
           "total": 44.84
         },
-        "order": {
-          "order_id": "6b13c994b809964b16089847",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 26.55,
-            "shipping": 18.29,
-            "tax": 0.0,
-            "total": 44.84
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b13c994b809964b16089847"
       },
       "status": "passed",
       "product": "Matte Banner",
@@ -389,17 +380,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b14413a8753bd8908043748",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b14413a8753bd8908043748"
       },
       "status": "pitched",
       "product": "Foam Trucker Hat (OTTO Cap)",
@@ -463,17 +445,8 @@
           "tax": 0.0,
           "total": 46.12
         },
-        "order": {
-          "order_id": "6b144189b422e0ea8b0b3be0",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 38.44,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 46.12
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b144189b422e0ea8b0b3be0"
       },
       "status": "passed",
       "product": "Snapback Trucker Cap (Yupoong, Printify Choice)",
@@ -533,17 +506,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b14427c5001cbf83700c1d5",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b14427c5001cbf83700c1d5"
       },
       "status": "passed",
       "product": "Foam Trucker Hat (OTTO Cap)",
@@ -606,17 +570,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b14453e4e3b4547ff092808",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b14453e4e3b4547ff092808"
       },
       "status": "passed",
       "product": "Foam Trucker Hat (OTTO Cap), Printify Choice",
@@ -676,17 +631,8 @@
           "tax": 0.0,
           "total": 36.86
         },
-        "order": {
-          "order_id": "6b1445475ada7ff50a08a70f",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 27.68,
-            "shipping": 9.18,
-            "tax": 0.0,
-            "total": 36.86
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b1445475ada7ff50a08a70f"
       },
       "status": "passed",
       "product": "Classic Dad Hat (ValuCap, Duplium)",
@@ -748,17 +694,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b144828a0067b90ed093cb9",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b144828a0067b90ed093cb9"
       },
       "status": "pitched",
       "product": "Foam Trucker Hat (OTTO Cap)",
@@ -821,17 +758,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b144b2e082951313a00bff6",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b144b2e082951313a00bff6"
       },
       "status": "pitched",
       "product": "Foam Trucker Hat (OTTO Cap), Printify Choice",
@@ -891,17 +819,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b144b2fa64267884107cc46",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b144b2fa64267884107cc46"
       },
       "status": "pitched",
       "product": "Foam Trucker Hat (OTTO Cap)",
@@ -959,17 +878,8 @@
           "tax": 0.0,
           "total": 51.7
         },
-        "order": {
-          "order_id": "6b144bc64d7f8d18ad0025eb",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 42.52,
-            "shipping": 9.18,
-            "tax": 0.0,
-            "total": 51.7
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b144bc64d7f8d18ad0025eb"
       },
       "status": "pitched",
       "product": "Unisex Snapback Hat",
@@ -1029,17 +939,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b144c34ba7e12223007dcaa",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b144c34ba7e12223007dcaa"
       },
       "status": "pitched",
       "product": "Foam Trucker Hat (OTTO Cap), Printify Choice",
@@ -1099,17 +1000,8 @@
           "tax": 0.0,
           "total": 37.6
         },
-        "order": {
-          "order_id": "6b144e2c4c1b47600f031c4d",
-          "provider": "Printify",
-          "pay_url": "https://printify.com/app/store/orders",
-          "costs": {
-            "subtotal": 29.92,
-            "shipping": 7.68,
-            "tax": 0.0,
-            "total": 37.6
-          }
-        }
+        "order": null,
+        "printify_canceled_order": "6b144e2c4c1b47600f031c4d"
       },
       "status": "pitched",
       "product": "Foam Trucker Hat (OTTO Cap, Printify Choice)",
