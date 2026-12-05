@@ -71,6 +71,152 @@
       "status": "pitched",
       "product": "Organic Cotton Apron | SOL'S 03569",
       "total": 55.59
+    },
+    {
+      "no": 2,
+      "date": "2026-12-05",
+      "title": "Pickup Day Kiss-Cut Bag Sticker",
+      "use": "giveaway",
+      "why": "We'll put one on every frozen pouch handed out on pre-order pickup day (Jan 17), so the bag in each customer's freezer reminds them to tag and follow @charlinsjerk. It's the cheapest way to turn first buyers into repeat buyers and Instagram followers, which helps the sales story we tell the E-Hub judges on Feb 4.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "Pickup Day Kiss-Cut Bag Sticker",
+        "use": "giveaway",
+        "why": "We'll put one on every frozen pouch handed out on pre-order pickup day (Jan 17), so the bag in each customer's freezer reminds them to tag and follow @charlinsjerk. It's the cheapest way to turn first buyers into repeat buyers and Instagram followers, which helps the sales story we tell the E-Hub judges on Feb 4.",
+        "needed_by": "2027-01-07",
+        "printful_search": "kiss-cut sticker",
+        "preferred_color": "white",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 100,
+        "design_brief": "One illustration: a fire-lit pile of charred jerk chicken bites with three bold flames rising behind it, drawn in flat screen-print style. Brand black #111111 outlines, red #D7261E and yellow #F7C600 flames, a green #0E8A3A scallion garnish. Text stacked below in heavy condensed type: line 1 'CHARRED & READY', line 2 'TAG US @CHARLINSJERK'. Leave space at the top for the rooster logo.",
+        "include_logo": true,
+        "from_request": null
+      },
+      "critic": {
+        "score": 7,
+        "approve": true,
+        "issues": "Minor only. The brief asked for three bold flames, but the art shows roughly three uneven flame tufts, with the middle one mostly hidden behind the scallion. The chicken bites look a bit like dates or dried fruit because their dark red-brown color and glossy highlights read as less charred. A touch of black char marks or more contrast would help. The scallion garnish is small and thin, though still fine at sticker size. The tiny sparkle and dot details on the bites may be lost in print at small size, so simplify them if possible.",
+        "strengths": "Text is spelled exactly right and matches the brief: 'CHARRED & READY' in black and 'TAG US @CHARLINSJERK' in brand red. Both lines are heavy, condensed, and very readable on white. The layout is clean, with one illustration and two stacked text lines, and clear space left at the top for the logo. The palette is on-brand (black outlines, red, yellow and orange flames, green scallion). The flat vector style prints well on a white kiss-cut sticker, with no photo background or mockup. There are no stereotypes. It has good food-truck energy and is a sticker customers would keep on a freezer bag."
+      },
+      "production": {
+        "product_id": 358,
+        "variant_id": 10164,
+        "product_name": "Kiss-Cut Stickers",
+        "variant_name": "Kiss Cut Stickers (4\u2033\u00d74\u2033in)",
+        "quantity": 100,
+        "reason": "A single white 4\u00d74 kiss-cut sticker is cheap at $2.54 each and in stock. It is big enough for the illustration, the rooster logo and the two lines of text to stay readable on a pouch, and the white base makes the red, yellow and green stand out.",
+        "placement": "default",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-2-pickup-day-kiss-cut-bag-sticker.png",
+        "mockups": [
+          "https://printful-upload.s3-accelerate.amazonaws.com/tmp/5f15881b3d7887b2c3506e96386f16cb/kiss-cut-stickers-white-4x4-default-6b13bbcd5d040.jpg"
+        ],
+        "costs": {
+          "currency": "USD",
+          "subtotal": 254.0,
+          "discount": 36.0,
+          "shipping": 9.84,
+          "digitization": 0.0,
+          "additional_fee": 0.0,
+          "fulfillment_fee": 0.0,
+          "retail_delivery_fee": "0.00",
+          "tax": "13.63",
+          "vat": 0.0,
+          "total": 241.47
+        },
+        "order": {
+          "order_id": 192515837,
+          "pay_url": "https://www.printful.com/dashboard?order_id=192515837",
+          "costs": {
+            "currency": "USD",
+            "subtotal": 254.0,
+            "discount": 36.0,
+            "shipping": 9.84,
+            "digitization": 0.0,
+            "additional_fee": 0.0,
+            "fulfillment_fee": 0.0,
+            "retail_delivery_fee": "0.00",
+            "tax": "13.63",
+            "vat": 0.0,
+            "total": 241.47
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Kiss-Cut Stickers",
+      "total": 241.47
+    },
+    {
+      "no": 3,
+      "date": "2026-12-05",
+      "title": "Charlin's Booth Banner",
+      "use": "internal",
+      "why": "Right now the pickup table at Copley North (Jan 17) and the Fretto pop-up (Jan 31) have no signage. A bold banner makes us visible from across the floor and looks legit in photos for the pitch deck. We can reuse it at Boston Public Market vendor days once those are booked.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "Charlin's Booth Banner",
+        "use": "internal",
+        "why": "Right now the pickup table at Copley North (Jan 17) and the Fretto pop-up (Jan 31) have no signage. A bold banner makes us visible from across the floor and looks legit in photos for the pitch deck. We can reuse it at Boston Public Market vendor days once those are booked.",
+        "needed_by": "2027-01-07",
+        "printful_search": "banner",
+        "preferred_color": "black",
+        "product_color_hex": "#111111",
+        "quantity": 1,
+        "design_brief": "Wide layout. Illustration on the left: a smoking jerk pan full of charred chicken bites, with curls of white-gray smoke and yellow #F7C600 / red #D7261E flames underneath, in flat vector style. Text to the right, stacked: line 1 'CHARLIN'S' in big yellow #F7C600, line 2 'REAL JAMAICAN JERK' in white, line 3 '@CHARLINSJERK' in green #0E8A3A. The rooster logo goes above the text.",
+        "include_logo": true,
+        "from_request": null
+      },
+      "critic": {
+        "score": 7,
+        "approve": true,
+        "issues": "Minor only. (1) The brief asked for a wide layout with the illustration on the left and text on the right, but this is a tall/portrait stack, so confirm the banner template matches this orientation or re-lay it out wide. (2) The brief called for red #D7261E flames, but the flames are yellow only. Adding a few red tongues would match the brief and give more depth. (3) The green @CHARLINSJERK on black has lower contrast than the other lines and is the smallest text, so it may be hard to read from across the floor. Bump the size or use a brighter green. (4) Faint white smoke wisps are thin, but acceptable at banner scale.",
+        "strengths": "Text is spelled exactly right (CHARLIN'S / REAL JAMAICAN JERK / @CHARLINSJERK) and uses the correct brand colors in a clear size hierarchy. The bold condensed type is very legible. The flat vector jerk pan with charred, grill-marked chicken, smoke curls and flames is appetizing and on-brand, with no stereotypes, flags or photo backgrounds. It sits cleanly on the black product color, has good spacing, and has a strong food-truck feel that is visible from a distance."
+      },
+      "production": {
+        "product_id": 1652,
+        "variant_id": 52334,
+        "product_name": "Outdoor Flag with Rod Pocket",
+        "variant_name": "Generic brand (36'' x 60'')",
+        "quantity": 1,
+        "reason": "The catalog has no product called 'banner', so I chose the largest rod-pocket flag (36x60 in). It can hang horizontally from the pocket as a table or booth banner that's visible across the floor. It's in stock at a sensible $53.04. The design can be printed on a black #111111 background so the yellow, white, green and red stand out.",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-3-charlin-s-booth-banner.png",
+        "mockups": [
+          "https://printful-upload.s3-accelerate.amazonaws.com/tmp/f9bd4c6ea54dafbaf63cc5d2c6d38c83/outdoor-flag-with-rod-pocket-36x60-front-6b13bc49258ab.jpg"
+        ],
+        "costs": {
+          "currency": "USD",
+          "subtotal": 53.04,
+          "discount": 0.0,
+          "shipping": 8.19,
+          "digitization": 0.0,
+          "additional_fee": 0.0,
+          "fulfillment_fee": 0.0,
+          "retail_delivery_fee": "0.00",
+          "tax": "3.32",
+          "vat": 0.0,
+          "total": 64.55
+        },
+        "order": {
+          "order_id": 192516160,
+          "pay_url": "https://www.printful.com/dashboard?order_id=192516160",
+          "costs": {
+            "currency": "USD",
+            "subtotal": 53.04,
+            "discount": 0.0,
+            "shipping": 8.19,
+            "digitization": 0.0,
+            "additional_fee": 0.0,
+            "fulfillment_fee": 0.0,
+            "retail_delivery_fee": "0.00",
+            "tax": "3.32",
+            "vat": 0.0,
+            "total": 64.55
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Outdoor Flag with Rod Pocket",
+      "total": 64.55
     }
   ],
   "feedback": []
