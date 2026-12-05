@@ -45,7 +45,8 @@ def parse(e, recent=None):
     ctx += "pitch_no must be a real pitch number from these lists, or null. Never number by position.\n"
     p = f"""{ctx}EMAIL subject: {e['subject']}\nbody:\n{e['body']}
 Return {{"actions": [{{"type": "request" | "pass" | "redo" | "approved" | "love" | "feedback",
-"pitch_no": int or null, "text": "what he wants or why, in his words"}}]}}"""
+"pitch_no": int or null, "count": int (requests only: how many designs he asked for, e.g. "5 new ones" = 5; default 1),
+"text": "what he wants or why, in his words"}}]}}"""
     return llm.ask_json(system(), p, model=team.WORKER)["actions"]
 
 
@@ -66,7 +67,8 @@ def process(memory, company):
             t = a["type"]
             if t in ("request", "redo"):
                 text = a["text"] if t == "request" else f"REDO pitch #{a['pitch_no']}: {a['text']}"
-                bus.post("studio.request", "john@email", {"text": text, "pitch_no": a.get("pitch_no")})
+                bus.post("studio.request", "john@email", {"text": text, "pitch_no": a.get("pitch_no"),
+                                                          "count": a.get("count") or 1})
                 new += 1
             if t in ("pass", "approved", "feedback", "redo", "love"):
                 memory.add_feedback(a["text"], a.get("pitch_no"), t)

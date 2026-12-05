@@ -3,7 +3,7 @@ name: Charlin's Studio agent
 on:
   schedule:
     - cron: "17 13 * * *"     # every morning ~8:17am Boston: pitches Mon/Thu or when a one-off goal is due
-    - cron: "7 * * * *"       # every hour: read John's emails
+    - cron: "*/10 * * * *"    # every 10 minutes: read John's emails (light, free; GitHub may run it a bit late)
   workflow_dispatch:
     inputs:
       mode:
@@ -27,7 +27,7 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then
-            if [ "${{ github.event.schedule }}" = "7 * * * *" ]; then MODE=inbox-check; else MODE=scheduled; fi
+            if [ "${{ github.event.schedule }}" = "*/10 * * * *" ]; then MODE=inbox-check; else MODE=scheduled; fi
           fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5

@@ -139,30 +139,45 @@ def build_batch(briefs, company, rejected, min_score, revisions):
             yield b, r
 
 
+def _count(req):
+    """How many designs a request asked for ("make 5 new ones" -> 5). Capped so a typo can't run up a bill."""
+    try:
+        return max(1, min(int(req["payload"].get("count") or 1), 10))
+    except (TypeError, ValueError):
+        return 1
+
+
+def _pitch_label(memory, no):
+    p = next((x for x in memory.data["pitches"] if x["no"] == no), None) if no else None
+    return f"#{no} {p['title']} ({p.get('product')})" if p else None
+
+
 def pitch_cycle(only_requests=False):
     company = config.company()
     memory = Memory(AGENT)
     sync_order_status(memory)
     reqs = bus.read("studio.request", unhandled_by=AGENT)
-    req_view = [{"id": r["id"], "text": r["payload"]["text"]} for r in reqs]
-    n = max(len(reqs), 1) if only_requests else max(config.PITCHES_PER_DIGEST, len(reqs))
+    req_view = [{"id": r["id"], "text": r["payload"]["text"], "designs_wanted": _count(r),
+                 "about_pitch": _pitch_label(memory, r["payload"].get("pitch_no"))} for r in reqs]
+    wanted = sum(_count(r) for r in reqs)
+    n = max(wanted, 1) if only_requests else max(config.PITCHES_PER_DIGEST, wanted)
 
     obj = None if only_requests else team.objective()
     if obj:
         n = int(obj.get("pitches", n))
         print(f"[director] objective active: {n} pitches, min score {obj.get('min_score')}")
     min_score = int((obj or {}).get("min_score", 7))
-    revisions = 3 if obj else MAX_REVISIONS
+    revisions = 3 if (obj or only_requests) else MAX_REVISIONS
 
     # Haiku web research only for regular pitch days: goal days have a fixed internal brief
     notes = {} if (only_requests or obj) else director.research(company)
     rejected, results, avoid = [], [], []
     IMAGE_QUOTA_HIT.clear()
-    for rnd in range(3 if obj else 1):                                    # objective: replace failures
+    for rnd in range(3 if (obj or only_requests) else 1):  # goals + John's requests: replace failures (rule 8)
         need = n - len(results)
         if need <= 0:
             break
-        briefs = director.plan(company, memory.summary(), req_view if rnd == 0 else [], need, notes,
+        briefs = director.plan(company, memory.summary(), req_view if (rnd == 0 or only_requests) else [], need, notes,
                                obj, avoid)                                # Opus plans → check gate
         for b, r in build_batch(briefs, company, rejected, min_score, revisions):   # workers in parallel
             if r:
