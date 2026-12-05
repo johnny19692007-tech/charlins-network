@@ -30,6 +30,10 @@ def upscale(img, target_w, target_h):
     need = max(target_w / img.width, target_h / img.height)
     if need <= 1.15:
         return img
+    if max(img.size) > 2200:
+        # Already big (e.g. a finished print file) — AI upscaling would take hours on CPU; plain resize is fine.
+        print(f"  upscale: {img.width}px is already large, plain resize")
+        return img
     scale = 2 if need <= 2 else 3 if need <= 3 else 4
     binary = _binary()
     if not binary:
