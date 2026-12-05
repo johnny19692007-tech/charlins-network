@@ -1,31 +1,41 @@
-# One-off goals. Each runs on the first scheduled morning on/after its date, then is marked done.
-# Add more any time; the agent also does its normal Monday/Thursday pitches.
 objectives:
-  - active: true
-    run_on_or_after: 2026-12-05
-    pitches: 5
-    min_score: 8
-    allowed_products: [hat, cap, trucker, snapback]
-    focus: >
-      EXPEDITED by John: all 5 company hats for the Charlin's team (internal use), today.
-      Every hat different — vary the illustration, layout, hat color and hat style (trucker,
-      snapback, dad cap...). Fun, detailed, full of character. Hats: quantity 2 each.
-      Hats must be PRINTED (printed trucker front panel, sublimation, DTF) — never embroidered.
-  - active: true
-    run_on_or_after: 2026-12-06
-    pitches: 3
-    min_score: 8
-    allowed_products: [shirt, tee, t-shirt]
-    focus: >
-      Company apparel for the Charlin's team (internal use), part 1 of 2: 3 T-shirts (the hats
-      were already done on Dec 5 — see recent pitches; shirts may echo their themes but not copy them).
-      Every design different — vary the illustration, layout and garment color. Quantity 2, size L.
-  - active: true
-    run_on_or_after: 2026-12-07
-    pitches: 2
-    min_score: 8
-    allowed_products: [shirt, tee, t-shirt]
-    focus: >
-      Company apparel for the Charlin's team (internal use), part 2 of 2: 2 T-shirts.
-      Must look different from part 1 and the hats (see recent pitches) — new illustrations,
-      layouts and colors. Quantity 2, size L.
+- active: true
+  run_on_or_after: '2026-12-06'
+  pitches: 5
+  min_score: 8
+  allowed_products:
+  - hat
+  - cap
+  - trucker
+  - snapback
+  focus: "EXPEDITED by John: all 5 company hats for the Charlin's team (internal use), today. Every hat\
+    \ different \u2014 vary the illustration, layout, hat color and hat style (trucker, snapback, dad\
+    \ cap...). Fun, detailed, full of character. Hats: quantity 2 each. Hats must be PRINTED (printed\
+    \ trucker front panel, sublimation, DTF) \u2014 never embroidered.\n"
+  original_pitches: 5
+  carry_overs: 1
+  history:
+  - '2026-12-05: 0/5 pitches at 8+/10'
+- active: true
+  run_on_or_after: 2026-12-06
+  pitches: 3
+  min_score: 8
+  allowed_products:
+  - shirt
+  - tee
+  - t-shirt
+  focus: "Company apparel for the Charlin's team (internal use), part 1 of 2: 3 T-shirts (the hats were\
+    \ already done on Dec 5 \u2014 see recent pitches; shirts may echo their themes but not copy them).\
+    \ Every design different \u2014 vary the illustration, layout and garment color. Quantity 2, size\
+    \ L.\n"
+- active: true
+  run_on_or_after: 2026-12-07
+  pitches: 2
+  min_score: 8
+  allowed_products:
+  - shirt
+  - tee
+  - t-shirt
+  focus: "Company apparel for the Charlin's team (internal use), part 2 of 2: 2 T-shirts. Must look different\
+    \ from part 1 and the hats (see recent pitches) \u2014 new illustrations, layouts and colors. Quantity\
+    \ 2, size L.\n"
