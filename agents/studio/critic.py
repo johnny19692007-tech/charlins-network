@@ -1,17 +1,10 @@
 """Helper 3 — Brand Critic. Looks at the actual artwork and sends it back if it's not good enough."""
 import json
 from network import config, images, llm
-from .rules import DESIGN_RULES
+from . import team
 
-SYSTEM = """You are a tough brand and print-production reviewer for Charlin's (Jamaican jerk chicken).
-Look at the artwork image and judge it against the brief and brand. Check: text spelled exactly
-right, readable at print size, on-brand colors, nothing stereotyped or off-brand, would a customer
-actually want/keep this, print-safe (no tiny details, no photo backgrounds, no fake mockup).
-Judge the design for what it is meant to be under the design rules below. Don't mark it down for things
-the rules exclude (QR codes, sticker sheets, background fills, panels). The image you see is the design
-shown ON the product color. Score 1-10. Approve at 7+.
-
-"""+DESIGN_RULES
+def system():
+    return team.skill("review")
 
 
 def review(png, brief, company, spec=None):
@@ -24,4 +17,4 @@ Return {{"score": int, "approve": bool, "issues": "specific fixes, empty if appr
     if config.OFFLINE_LLM and llm.MOCK is None:
         return {"score": 0, "approve": True, "issues": "", "strengths": "offline"}
     preview = images.on_color(png, brief.get("product_color_hex") or "#FFFFFF")
-    return llm.ask_json(SYSTEM, p, images=[images.thumb(preview)])
+    return llm.ask_json(system(), p, images=[images.thumb(preview)], model=team.CHECK)

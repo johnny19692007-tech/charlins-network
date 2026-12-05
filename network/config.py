@@ -17,8 +17,10 @@ def env(name, default=None):
 # Brain: Claude via the Anthropic API.
 # A stronger model for creative decisions, a cheaper/faster one for routine helper work.
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY")
-MODEL_DIRECTOR = env("MODEL_DIRECTOR", "claude-opus-5-5")
-MODEL_HELPER = env("MODEL_HELPER", "claude-sonnet-5-5")
+MODEL_DIRECTOR = env("MODEL_DIRECTOR", "claude-opus-5-5")     # plans, briefs, verifies
+MODEL_WORKER = env("MODEL_WORKER", "claude-haiku-5-5")         # research, design prompts, product picks, inbox
+MODEL_CHECK = env("MODEL_CHECK", "claude-sonnet-5-5")          # Brand Critic (needs sharp vision)
+MODEL_HELPER = MODEL_WORKER                                    # default for anything unassigned
 
 # Images: Cloudflare Workers AI free daily allowance.
 CF_ACCOUNT_ID = env("CF_ACCOUNT_ID")

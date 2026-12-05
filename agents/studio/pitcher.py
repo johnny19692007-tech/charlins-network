@@ -44,6 +44,7 @@ def render(pitches, note=None):
     #{p['no']} · {html.escape(p['title'])} <span style="color:#fff;font-weight:400">· {p['use']}</span></div>
   <div style="padding:16px">
     {f'<img src="{img}" style="width:100%;max-width:520px;border-radius:8px">' if img else ''}
+    {f'<p style="background:#FFF6CC;border-left:4px solid {C["yellow"]};padding:8px 10px"><b>Director:</b> {html.escape(p["director_note"])}</p>' if p.get("director_note") else ''}
     <p><b>Why:</b> {html.escape(p['why'])}</p>
     <p><b>Needed by:</b> {p.get('needed_by') or 'flexible'} &nbsp; <b>Qty:</b> {prod.get('quantity')}</p>
     <p><b>Product:</b> {html.escape(str(prod.get('product_name')))} — {html.escape(str(prod.get('variant_name')))}</p>

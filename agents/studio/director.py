@@ -1,0 +1,93 @@
+"""DIRECTOR (Opus) + its research worker (Haiku).
+
+  research()  Haiku worker gathers facts with web search
+  plan()      Opus writes the briefs  → check gate → sent back with reasons if it fails
+  verify()    Opus reviews the finished batch, writes the email intro, notes and LESSONS
+"""
+import json
+from datetime import date
+
+from network import config, llm
+from . import team
+
+BRIEF_SCHEMA = """{"briefs": [{
+  "title": "short product name",
+  "use": "giveaway" | "internal",
+  "why": "2-3 sentences: the business reason and which event/deadline it serves",
+  "needed_by": "YYYY-MM-DD or null",
+  "fulfillment": "pod" | "bulk",
+  "product_search": "one catalog keyword, e.g. 'apron', 'tote', 'trucker hat', 'poster', 'mug' (pod only)",
+  "bulk_kind": "sticker" | "label" | "flyer" (bulk only),
+  "bulk_size_in": [width_inches, height_inches] (bulk only, e.g. [3, 3]),
+  "bulk_est_total": estimated USD total at the bulk shop (bulk only),
+  "preferred_color": "product color name",
+  "product_color_hex": "#hex of that product color",
+  "quantity": integer,
+  "design_brief": "the ONE illustration to draw, the exact text lines (max 3, max 28 chars each), brand colors",
+  "include_logo": true/false,
+  "from_request": "request id or null"
+}]}"""
+
+
+def research(company):
+    if config.OFFLINE_LLM and llm.MOCK is None:
+        return {}
+    try:
+        return llm.ask_json(team.skill("research", with_rules=False, with_lessons=False),
+                            f"Today is {date.today().isoformat()}.\nCOMPANY FILE:\n{json.dumps(company, default=str)}",
+                            model=team.WORKER, web=True, max_tokens=3000)
+    except Exception as e:  # research is helpful, not required
+        print(f"[research] skipped: {e}")
+        return {}
+
+
+def plan(company, memory_summary, requests, n, notes):
+    system = team.skill("brief")
+    base = f"""Today is {date.today().isoformat()}.
+
+COMPANY FILE:
+{json.dumps(company, indent=1, default=str)}
+
+RESEARCH WORKER'S NOTES:
+{json.dumps(notes, indent=1)}
+
+HISTORY + JOHN'S FEEDBACK:
+{json.dumps(memory_summary, indent=1)}
+
+JOHN'S OPEN REQUESTS (handle these first, they count toward the total):
+{json.dumps(requests, indent=1)}
+
+Produce exactly {n} product briefs as JSON:
+{BRIEF_SCHEMA}"""
+    prompt, briefs = base, []
+    for attempt in range(3):
+        briefs = llm.ask_json(system, prompt, model=team.DIRECTOR, max_tokens=6000)["briefs"]
+        errs = team.check_briefs(briefs, n)
+        print(f"[director] briefs check {'PASS' if not errs else 'FAIL: ' + '; '.join(errs)}")
+        if not errs:
+            break
+        prompt = base + "\n\nYOUR LAST ATTEMPT FAILED THE CHECK. Fix every problem:\n- " + "\n- ".join(errs) \
+            + "\n\nLAST ATTEMPT:\n" + json.dumps({"briefs": briefs})
+    return briefs
+
+
+def verify(pitches, rejected):
+    """Final pass: intro for the email, a note per pitch, and lessons for next time."""
+    if not (pitches or rejected) or (config.OFFLINE_LLM and llm.MOCK is None):
+        return {"intro": None, "notes": {}}
+    view = [{"no": p["no"], "title": p["title"], "use": p["use"], "why": p["why"], "needed_by": p.get("needed_by"),
+             "product": p["production"].get("product_name"), "qty": p["production"].get("quantity"),
+             "total": p.get("total"), "route": p["production"].get("route"),
+             "critic": {k: p["critic"].get(k) for k in ("score", "strengths")},
+             "sent_back": p.get("sent_back", [])} for p in pitches]
+    out = llm.ask_json(team.skill("verify", with_rules=False), f"""PITCHES THAT PASSED:
+{json.dumps(view, indent=1)}
+
+WORK REJECTED OR SENT BACK THIS RUN:
+{json.dumps(rejected, indent=1)}
+
+Return {{"intro": "1-2 sentences", "notes": {{"<pitch no>": "one line"}}, "lessons": ["..."]}}""",
+                       model=team.DIRECTOR, max_tokens=2000)
+    team.add_lessons(out.get("lessons"))
+    print(f"[director] verify done, {len(out.get('lessons') or [])} new lesson(s)")
+    return out

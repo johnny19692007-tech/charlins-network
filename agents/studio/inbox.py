@@ -1,17 +1,17 @@
 """Helper 6 — Inbox. Reads John's emails and turns them into requests and feedback."""
 import json
 from network import bus, config, llm, mail
+from . import team
 
-SYSTEM = """You read emails John sends to Charlin's Studio (the design/merch agent) and classify them.
-John can: request a new product, PASS on a numbered pitch (with a reason), ask to REDO a numbered
-pitch with changes, say he paid/approved a pitch, or give general taste feedback."""
+def system():
+    return team.skill("inbox", with_rules=False, with_lessons=False)
 
 
 def parse(e):
     p = f"""EMAIL subject: {e['subject']}\nbody:\n{e['body']}
 Return {{"actions": [{{"type": "request" | "pass" | "redo" | "approved" | "feedback",
 "pitch_no": int or null, "text": "what he wants or why, in his words"}}]}}"""
-    return llm.ask_json(SYSTEM, p)["actions"]
+    return llm.ask_json(system(), p, model=team.WORKER)["actions"]
 
 
 def process(memory, company):

@@ -5,19 +5,10 @@ typesets the exact text itself with a real font (Anton). Spelling is always perf
 """
 import json
 from network import config, images, llm
-from .rules import DESIGN_RULES
+from . import team
 
-SYSTEM = """You art-direct PRINT artwork for Charlin's (Jamaican jerk chicken brand).
-You write a prompt for an image model that draws the ILLUSTRATION ONLY, and you separately
-specify the exact words, which we typeset ourselves in a bold condensed font.
-
-Image prompt rules: flat vector / screen-print illustration, bold shapes, thick clean outlines,
-limited palette using the brand hex colors, centered single subject, NO words, NO letters,
-NO numbers, NO logos, NO product mockup. Under 900 characters.
-Text rules: short and punchy (max 3 lines, max ~28 characters per line), spelled exactly as
-the brief asks. Use brand colors that contrast with the product color (product_color_hex).
-
-"""+DESIGN_RULES
+def system():
+    return team.skill("design")
 
 
 def write_spec(brief, brand, revision_notes=None, shape="square"):
@@ -30,12 +21,18 @@ Return {{
  "text_position": "below" | "above" | "none"
 }}
 The print area on the real product is {shape} — compose for that shape."""
-    return llm.ask_json(SYSTEM, p)
+    return llm.ask_json(system(), p, model=team.WORKER)
 
 
 def make(brief, company, revision_notes=None, aspect=1.0):
     shape = "wide (landscape)" if aspect >= 1.4 else "tall (portrait)" if aspect <= 0.72 else "roughly square"
     spec = write_spec(brief, company["brand"], revision_notes, shape)
+    for _ in range(2):  # check gate on the worker's spec: send back with reasons
+        errs = team.check_design_spec(spec)
+        if not errs:
+            break
+        team.log(brief["title"], "design spec check FAIL: " + "; ".join(errs))
+        spec = write_spec(brief, company["brand"], ((revision_notes or "") + " SPEC CHECK FAILED: " + "; ".join(errs)), shape)
     art = images.generate(spec["image_prompt"][:1500])
     png = images.compose(art, spec.get("text_lines") or [], spec.get("text_position", "below"),
                          aspect, config.ROOT / "assets/fonts/Anton-Regular.ttf")

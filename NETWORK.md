@@ -34,3 +34,13 @@ asking for a giveaway graphic, or Sales asking for a promo sticker when pre-orde
 1. `agents/<name>/run.py` with its own helpers.
 2. A workflow in `.github/workflows/<name>.yml`.
 3. Pick topics it posts and listens to, add them to the table above.
+
+## How an agent is built (Director + workers + checks)
+Every agent follows Studio's pattern (see `agents/studio/`):
+- `CLAUDE.md` — the agent's standing memory and John's rules; starts every model call.
+- `skills/*.md` — one instruction file per job. Edit these to change how a job is done.
+- Director (Opus) plans and verifies; workers (Haiku) do each job; a CHECK gate after each job
+  sends failed work back with the reasons (max 2 retries).
+- `data/<agent>/lessons.md` — the Director adds lessons after every run; every prompt reads them,
+  so each run is better than the last.
+- Workers run in parallel.

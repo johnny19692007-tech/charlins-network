@@ -8,12 +8,11 @@ Three routes:
 """
 import json
 from network import assets, config, images, llm, printful, printify
+from . import team
 
-SYSTEM = """You pick the best real product from a print-on-demand catalog for a design.
-Use the tools to search the catalog and look at options. Prefer good quality at a sensible
-cost, in stock, a color that makes the brand colors pop. For apparel pick a sensible single
-size (L) unless the brief says otherwise; quantity comes from the brief.
-Only printed products (DTG, sublimation, UV, sticker print) — never embroidered ones."""
+def system():
+    return team.skill("produce", with_rules=False)
+
 
 PRINTFUL_TOOLS = [
     {"name": "search_catalog", "description": "Search Printful catalog by keyword",
@@ -62,23 +61,25 @@ def route(brief):
     return "offline"
 
 
-def select(brief):
+def select(brief, feedback=None):
     """Pick the real product first so the design can match its print-area shape."""
     r = route(brief)
+    fb = ("\n\nTHE PRODUCT CHECK SENT YOUR LAST PICK BACK. Fix: " + "; ".join(feedback)) if feedback else ""
     if r == "printify":
-        p = llm.run_tools(SYSTEM, f"""BRIEF: {json.dumps(brief)}
+        p = llm.run_tools(system(), f"""BRIEF: {json.dumps(brief)}
 Return {{"blueprint_id": int, "provider_id": int, "variant_id": int, "product_name": "...",
-"variant_name": "...", "quantity": int, "reason": "one sentence"}}""", PRINTIFY_TOOLS,
+"variant_name": "...", "quantity": int, "reason": "one sentence"}}""" + fb, PRINTIFY_TOOLS,
                           {"search_catalog": printify.search_catalog, "get_providers": printify.get_providers,
-                           "get_variants": printify.get_variants})
+                           "get_variants": printify.get_variants}, model=team.WORKER)
         area = printify.print_area(p["blueprint_id"], p["provider_id"], p["variant_id"])
         return {"route": r, "pick": p, "pf": {"placement": area["position"], "width": area["width"],
                                                "height": area["height"]}, "aspect": area["width"] / area["height"]}
     if r == "printful":
-        p = llm.run_tools(SYSTEM, f"""BRIEF: {json.dumps(brief)}
+        p = llm.run_tools(system(), f"""BRIEF: {json.dumps(brief)}
 Return {{"product_id": int, "variant_id": int, "product_name": "...", "variant_name": "...",
-"quantity": int, "reason": "one sentence"}}""", PRINTFUL_TOOLS,
-                          {"search_catalog": printful.search_catalog, "get_variants": printful.get_variants})
+"quantity": int, "reason": "one sentence"}}""" + fb, PRINTFUL_TOOLS,
+                          {"search_catalog": printful.search_catalog, "get_variants": printful.get_variants},
+                          model=team.WORKER)
         pf = printful.printfile_for(p["product_id"], p["variant_id"])
         return {"route": r, "pick": p, "pf": pf, "aspect": pf["width"] / pf["height"]}
     if r == "bulk":
@@ -91,7 +92,7 @@ def produce(brief, png, slug, selection):
     r = selection["route"]
     if r == "offline":
         url = assets.publish(png, f"{slug}.png")
-        return {"product_name": f"(offline) {brief.get('product_search') or brief.get('printful_search')}", "variant_name": "-",
+        return {"route": "offline", "product_name": f"(offline) {brief.get('product_search') or brief.get('printful_search')}", "variant_name": "-",
                 "quantity": brief.get("quantity", 1), "mockups": [url], "costs": None,
                 "order": None, "print_file": url, "reason": "No print shop connected yet"}
     if r == "bulk":
@@ -118,3 +119,17 @@ def produce(brief, png, slug, selection):
     order["provider"] = "Printful"
     return {**pick, "route": r, "placement": pf["placement"], "print_file": url, "mockups": mocks,
             "costs": costs, "order": order}
+
+
+def select_checked(brief):
+    """Worker picks a product → check gate → sent back with reasons (max 2 retries)."""
+    feedback = None
+    for _ in range(3):
+        sel = select(brief, feedback)
+        errs = team.check_product(brief, sel)
+        if not errs:
+            team.log(brief["title"], f"product check PASS ({sel['route']})")
+            return sel, feedback or []
+        team.log(brief["title"], "product check FAIL: " + "; ".join(errs))
+        feedback = errs
+    return sel, feedback  # best effort after retries; noted in the pitch

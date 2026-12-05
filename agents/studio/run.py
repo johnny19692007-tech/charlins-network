@@ -1,5 +1,8 @@
 """Charlin's Studio — the design & merch agent.
 
+Team (see CLAUDE.md): Opus DIRECTOR plans + verifies, Haiku WORKERS do the jobs from skills/*.md,
+CHECK gates send failed work back with reasons, lessons.md makes each run better than the last.
+
   python -m agents.studio.run pitch   # scheduled: plan, design, produce, email digest
   python -m agents.studio.run inbox   # hourly: read John's emails; if he asked for something, pitch it now
   python -m agents.studio.run testmail  # send a test email to DIGEST_TO
@@ -7,11 +10,13 @@
 import re
 import sys
 import traceback
+import uuid
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 
 from network import bus, config, mail, printful
 from network.memory import Memory
-from . import critic, designer, inbox, pitcher, producer, scout
+from . import critic, designer, director, inbox, pitcher, producer, team
 
 AGENT = "studio"
 MAX_REVISIONS = 2
@@ -41,36 +46,35 @@ def sync_order_status(memory):
     memory.save()
 
 
-def build_one(brief, company, memory):
-    notes, png, review = None, None, {}
-    selection = producer.select(brief)           # real product first...
-    aspect = selection["aspect"] if selection else 1.0
-    for attempt in range(MAX_REVISIONS + 1):     # ...then design to its exact shape
+def build_one(brief, company, rejected):
+    """One product through the worker pipeline. Runs in parallel with the other products.
+    product worker → CHECK → design worker → Brand Critic CHECK (send back up to 2x) → production."""
+    t = brief["title"]
+    team.log(t, "start")
+    selection, product_issues = producer.select_checked(brief)      # real product first...
+    aspect = selection["aspect"]
+    notes, png, review, sent_back = None, None, {}, []
+    for attempt in range(MAX_REVISIONS + 1):                          # ...then design to its exact shape
         png, spec = designer.make(brief, company, notes, aspect)
         review = critic.review(png, brief, company, spec)
-        print(f"  critic: {review.get('score')}/10 approve={review.get('approve')}")
+        team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'}")
         if review.get("approve"):
             break
         notes = (review.get("issues") or "")[:600]
+        sent_back.append(notes)
     if not review.get("approve"):
-        # Never pitch work the critic wouldn't sign off on — log it and move on.
-        bus.post("studio.rejected", AGENT, {"title": brief["title"], "score": review.get("score"),
-                                           "issues": review.get("issues")})
-        print(f"  dropped '{brief['title']}' — critic never approved it")
+        rejected.append({"title": t, "score": review.get("score"), "issues": review.get("issues"),
+                         "sent_back": sent_back})
+        bus.post("studio.rejected", AGENT, {"title": t, "score": review.get("score"), "issues": review.get("issues")})
+        team.log(t, "dropped — critic never approved it")
         return None
-    no = memory.next_pitch_no()
-    slug = f"{date.today():%Y%m%d}-{no}-{slugify(brief['title'])}"
+    slug = f"{date.today():%Y%m%d}-{slugify(t)}-{uuid.uuid4().hex[:4]}"
     production = producer.produce(brief, png, slug, selection)
-    pitch = {"no": no, "date": date.today().isoformat(), "title": brief["title"], "use": brief["use"],
-             "why": brief["why"], "needed_by": brief.get("needed_by"), "brief": brief,
-             "critic": review, "production": production, "status": "pitched",
-             "product": production.get("product_name"),
-             "total": (production.get("costs") or {}).get("total")}
-    memory.add_pitch(pitch)
-    bus.post("studio.pitch", AGENT, {"no": no, "title": brief["title"], "total": pitch["total"]})
-    if production.get("order"):
-        bus.post("studio.order_drafted", AGENT, {"no": no, **production["order"], "title": brief["title"]})
-    return pitch
+    team.log(t, f"produced via {production.get('route')}")
+    return {"date": date.today().isoformat(), "title": t, "use": brief["use"], "why": brief["why"],
+            "needed_by": brief.get("needed_by"), "brief": brief, "critic": review, "production": production,
+            "status": "pitched", "product": production.get("product_name"), "sent_back": sent_back,
+            "product_issues": product_issues, "total": (production.get("costs") or {}).get("total")}
 
 
 def pitch_cycle(only_requests=False):
@@ -80,21 +84,39 @@ def pitch_cycle(only_requests=False):
     reqs = bus.read("studio.request", unhandled_by=AGENT)
     req_view = [{"id": r["id"], "text": r["payload"]["text"]} for r in reqs]
     n = max(len(reqs), 1) if only_requests else max(config.PITCHES_PER_DIGEST, len(reqs))
-    briefs = scout.plan(company, memory.summary(), req_view, n)
+
+    notes = {} if only_requests else director.research(company)          # Haiku research worker
+    briefs = director.plan(company, memory.summary(), req_view, n, notes)  # Opus plans → check gate
+
+    rejected, results = [], []
+    with ThreadPoolExecutor(max_workers=3) as pool:                       # workers in parallel
+        futures = {pool.submit(build_one, b, company, rejected): b for b in briefs}
+        for f in as_completed(futures):
+            try:
+                if f.result():
+                    results.append(f.result())
+            except Exception:
+                traceback.print_exc()  # one failed product shouldn't kill the digest
+
     pitches = []
-    for b in briefs:
-        print(f"▶ {b['title']}")
-        try:
-            p = build_one(b, company, memory)
-            if p:
-                pitches.append(p)
-        except Exception:
-            traceback.print_exc()  # one failed product shouldn't kill the digest
+    for p in results:                                                     # number + record in order
+        p["no"] = memory.next_pitch_no()
+        memory.add_pitch(p)
+        pitches.append(p)
+        bus.post("studio.pitch", AGENT, {"no": p["no"], "title": p["title"], "total": p["total"]})
+        if p["production"].get("order"):
+            bus.post("studio.order_drafted", AGENT, {"no": p["no"], **p["production"]["order"], "title": p["title"]})
+
+    review = director.verify(pitches, rejected)                          # Opus verifies + writes lessons
+    for p in pitches:
+        p["director_note"] = (review.get("notes") or {}).get(str(p["no"]))
+    memory.save()
     for r in reqs:
         bus.mark_handled(AGENT, r["id"])
     if pitches:
+        intro = review.get("intro") or ("Your requests, ready to order." if only_requests else None)
         mail.send(f"Charlin's Studio — {len(pitches)} new product pitch{'es' if len(pitches) > 1 else ''}",
-                  pitcher.render(pitches, "Your requests, ready to order." if only_requests else None))
+                  pitcher.render(pitches, intro))
     return pitches
 
 
