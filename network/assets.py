@@ -4,6 +4,8 @@ Uses the GitHub Contents API to commit the file into the (public) asset repo,
 then returns its raw.githubusercontent.com URL.
 """
 import base64
+import threading
+import time
 import requests
 from . import config
 
@@ -22,6 +24,9 @@ def _shrink(png, limit=20_000_000):
     return b.getvalue()
 
 
+_upload_lock = threading.Lock()
+
+
 def publish(png, path):
     png = _shrink(png)
     local = config.OUT / path
@@ -32,13 +37,21 @@ def publish(png, path):
     repo_path = f"assets/designs/{path}"
     url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{repo_path}"
     h = {"Authorization": f"Bearer {config.GITHUB_TOKEN}", "Accept": "application/vnd.github+json"}
-    sha = None
-    existing = requests.get(url, headers=h, timeout=30)
-    if existing.status_code == 200:
-        sha = existing.json()["sha"]
-    body = {"message": f"studio: design {path}", "content": base64.b64encode(png).decode()}
-    if sha:
-        body["sha"] = sha
-    r = requests.put(url, headers=h, json=body, timeout=60)
-    r.raise_for_status()
+    # Parallel workers commit to the same branch: one upload at a time, and retry the rare
+    # 409/422 conflict GitHub returns when two commits race.
+    with _upload_lock:
+        for attempt in range(5):
+            sha = None
+            existing = requests.get(url, headers=h, timeout=30)
+            if existing.status_code == 200:
+                sha = existing.json()["sha"]
+            body = {"message": f"studio: design {path}", "content": base64.b64encode(png).decode()}
+            if sha:
+                body["sha"] = sha
+            r = requests.put(url, headers=h, json=body, timeout=60)
+            if r.status_code in (409, 422) and attempt < 4:
+                time.sleep(2 + attempt * 3)
+                continue
+            r.raise_for_status()
+            break
     return f"https://raw.githubusercontent.com/{config.GITHUB_REPO}/HEAD/{repo_path}"

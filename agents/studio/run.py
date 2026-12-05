@@ -94,7 +94,14 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
         team.log(t, "dropped — critic never approved it")
         return None
     slug = f"{date.today():%Y%m%d}-{slugify(t)}-{uuid.uuid4().hex[:4]}"
-    production = producer.produce(brief, png, slug, selection)
+    try:
+        production = producer.produce(brief, png, slug, selection)
+    except Exception as e:  # an APPROVED design must not be lost to a print-shop hiccup: re-pick, retry
+        team.log(t, f"production failed ({str(e)[:160]}); picking the product again")
+        selection, more = producer.select_checked(dict(brief, design_brief=brief.get("design_brief", "") +
+                                                       f" (LAST PRODUCT FAILED AT THE PRINT SHOP: {str(e)[:200]})"))
+        product_issues = (product_issues or []) + more
+        production = producer.produce(brief, png, slug + "-r", selection)
     team.log(t, f"produced via {production.get('route')}")
     return {"date": date.today().isoformat(), "title": t, "use": brief["use"], "why": brief["why"],
             "needed_by": brief.get("needed_by"), "brief": brief, "critic": review, "production": production,

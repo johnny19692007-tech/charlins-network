@@ -123,13 +123,20 @@ def produce(brief, png, slug, selection):
 
 def select_checked(brief):
     """Worker picks a product → check gate → sent back with reasons (max 2 retries)."""
-    feedback = None
+    feedback, sel = None, None
     for _ in range(3):
-        sel = select(brief, feedback)
+        try:
+            sel = select(brief, feedback)
+        except ValueError as e:  # e.g. a variant the provider doesn't offer: send it back
+            team.log(brief["title"], f"product check FAIL: {e}")
+            feedback = [str(e)]
+            continue
         errs = team.check_product(brief, sel)
         if not errs:
             team.log(brief["title"], f"product check PASS ({sel['route']})")
             return sel, feedback or []
         team.log(brief["title"], "product check FAIL: " + "; ".join(errs))
         feedback = errs
+    if sel is None:
+        raise RuntimeError("no valid product found after 3 tries: " + "; ".join(feedback or []))
     return sel, feedback  # best effort after retries; noted in the pitch

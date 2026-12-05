@@ -73,7 +73,10 @@ def print_area(blueprint_id, provider_id, variant_id):
     """Look through ALL variants (get_variants only shows the worker the first 60)."""
     r = _get(f"/catalog/blueprints/{blueprint_id}/print_providers/{provider_id}/variants.json")
     vs = r.get("variants", [])
-    v = next((x for x in vs if x["id"] == variant_id), None) or (vs[0] if vs else None)
+    v = next((x for x in vs if x["id"] == variant_id), None)
+    if not v:  # never silently fall back: Printify rejects the product later (error 8251)
+        raise ValueError(f"variant_id {variant_id} is not offered by print provider {provider_id} for "
+                         f"blueprint {blueprint_id}; pick a variant_id from get_variants for that provider")
     phs = (v or {}).get("placeholders") or []
     ph = next((p for p in phs if p.get("position") in ("front", "default")), phs[0] if phs else None)
     if not ph:
