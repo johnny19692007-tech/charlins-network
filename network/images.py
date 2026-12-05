@@ -289,3 +289,53 @@ def thumb(png, max_side=768):
     img = Image.open(io.BytesIO(png)).convert("RGBA")
     img.thumbnail((max_side, max_side))
     return to_png(img)
+
+
+def _runs(mask):
+    out, start = [], None
+    for i, v in enumerate(list(mask) + [False]):
+        if v and start is None:
+            start = i
+        if not v and start is not None:
+            out.append((start, i))
+            start = None
+    return out
+
+
+def split_print(im):
+    """A finished print file -> (main illustration, text band or None). Drops small detached corner
+    marks (e.g. the little logo) so the reused art can be laid out bigger."""
+    import numpy as np
+    a = np.array(im.convert("RGBA"))[:, :, 3] > 20
+    c0, c1 = max(_runs(a.any(0)), key=lambda r: r[1] - r[0])
+    im, a = im.crop((c0, 0, c1, im.height)), a[:, c0:c1]
+    rows = [r for r in _runs(a.any(1)) if r[1] - r[0] > 8]
+    art = im.crop((0, rows[0][0], im.width, rows[0][1]))
+    art = art.crop(art.getbbox())
+    text = None
+    if len(rows) > 1:
+        text = im.crop((0, rows[-1][0], im.width, rows[-1][1]))
+        text = text.crop(text.getbbox())
+    return art, text
+
+
+def big_layout(art, text, aspect):
+    """Illustration as large as the print area allows; on a wide area (hats) the text goes beside it."""
+    pad = max(6, art.height // 60)
+    if text is None:
+        return to_png(art)
+    if aspect >= 1.4:
+        th = min(int(art.height * 0.4), text.height * art.height // max(text.height, 1))
+        ts = min(th / text.height, (art.height * aspect - art.width - 6 * pad) / text.width)
+        t = text.resize((max(1, int(text.width * ts)), max(1, int(text.height * ts))), Image.LANCZOS)
+        W = art.width + 4 * pad + t.width + 2 * pad
+        canvas = Image.new("RGBA", (W, art.height + 2 * pad), (0, 0, 0, 0))
+        canvas.alpha_composite(art, (pad, pad))
+        canvas.alpha_composite(t, (pad + art.width + 4 * pad, (canvas.height - t.height) // 2))
+        return to_png(canvas)
+    ts = art.width * 0.9 / text.width
+    t = text.resize((int(text.width * ts), int(text.height * ts)), Image.LANCZOS)
+    canvas = Image.new("RGBA", (max(art.width, t.width) + 2 * pad, art.height + t.height + 4 * pad), (0, 0, 0, 0))
+    canvas.alpha_composite(art, ((canvas.width - art.width) // 2, pad))
+    canvas.alpha_composite(t, ((canvas.width - t.width) // 2, art.height + 3 * pad))
+    return to_png(canvas)

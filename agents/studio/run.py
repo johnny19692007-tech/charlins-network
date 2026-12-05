@@ -70,11 +70,22 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
     notes, png, art, spec, review, sent_back = None, None, None, None, {}, []
     if reuse:                                                        # matching set: no new images
         spec, art = reuse["spec"], reuse["art"]
-        png = reuse.get("png") or designer.compose(art, spec, brief, company, aspect)
+        if reuse.get("pitch_no"):                                    # John's liked past design, bigger
+            png = images.big_layout(art, reuse.get("text"), aspect)
+            brief = dict(brief, design_brief=brief.get("design_brief", "") + f" NOTE FOR THE CRITIC: this is "
+                         f"John's own pick, pitch #{reuse['pitch_no']}'s artwork unchanged, enlarged to fill the print "
+                         "area (wordmark beside it on wide hat areas). Judge print quality and readability, not the concept.")
+        else:
+            png = designer.compose(art, spec, brief, company, aspect)
         review = critic.review(png, brief, company, spec, min_score)
         team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'} (reused art)")
         if not review.get("approve"):
             sent_back.append("reused art failed: " + (review.get("issues") or "")[:400])
+            if reuse.get("pitch_no"):  # he asked for THAT drawing: never swap in a different one
+                rejected.append({"title": t, "score": review.get("score"), "issues": review.get("issues"),
+                                 "sent_back": sent_back})
+                team.log(t, f"dropped — critic failed #{reuse['pitch_no']}'s reused art")
+                return None
             team.log(t, "reused art failed — designing from scratch")
     if not review.get("approve"):
         for attempt in range((revisions or MAX_REVISIONS) + 1):      # ...then design to its exact shape
@@ -111,19 +122,18 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
 
 
 def past_art(no):
-    """A past pitch's finished artwork (from its print file), trimmed so it fills the new product's
-    print area as large as possible. Used when John says "I like #19, put it on the trucker"."""
+    """A past pitch's finished artwork (from its print file), split into illustration + text so it can be
+    laid out as big as the new product allows. Used when John says "I like #19, put it on the trucker"."""
     import io
     import requests
     from PIL import Image
     try:
         old = next(p for p in Memory(AGENT).data["pitches"] if p["no"] == int(no))
         im = Image.open(io.BytesIO(requests.get(old["production"]["print_file"], timeout=60).content)).convert("RGBA")
-        im = im.crop(im.getbbox())
-        spec = (old.get("brief") or {}).get("_spec") or {"text_lines": [], "text_position": "none",
-                                                          "image_prompt": old["title"]}
-        print(f"[reuse] #{no} artwork loaded ({im.width}x{im.height})")
-        return {"art": im, "spec": spec, "png": images.to_png(im)}
+        art, text = images.split_print(im)
+        print(f"[reuse] #{no} artwork loaded: art {art.size}, text {text.size if text else None}")
+        return {"art": art, "text": text, "pitch_no": int(no),
+                "spec": {"text_lines": [], "text_position": "none", "image_prompt": old["title"]}}
     except Exception as e:
         print(f"[reuse] #{no} artwork not available: {e}")
         return None
