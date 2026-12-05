@@ -17,7 +17,7 @@ def generate(prompt, size="1024x1024", transparent=True, _retry=False, seed=None
            f"/ai/run/{config.IMAGE_MODEL}")
     r = requests.post(url, headers={"Authorization": f"Bearer {config.CF_API_TOKEN}"},
                       json={"prompt": (prompt[:1700] + ". Plain solid white background, flat vector print artwork, no text."),
-                            "steps": 8, **({"seed": seed} if seed is not None else {})}, timeout=120)
+                            "steps": 8}, timeout=120)  # this model has no seed: each call already differs
     if r.status_code >= 400 and "NSFW" in r.text and not _retry:
         safe = prompt
         for w, rep in (("thighs", "chicken pieces"), ("thigh", "chicken piece"), ("breast", "chicken"), ("flesh", ""),

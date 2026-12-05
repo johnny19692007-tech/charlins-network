@@ -137,7 +137,7 @@ def check_briefs(briefs, n, allowed=None):
             errs.append(f"'{t}': pod brief needs product_search")
         if b.get("fulfillment") == "pod" and q > 50 and not b.get("from_request"):
             errs.append(f"'{t}': quantity {q} too high for print-on-demand (max 50 unless John asked)")
-        if "embroider" in str(b).lower():
+        if "embroider" in (t + " " + str(b.get("product_search", ""))).lower():  # not the prose: "never embroidered" is fine
             errs.append(f"'{t}': no embroidered products")
         if any(w in b.get("design_brief", "").lower() for w in ("qr", "sticker sheet", "menu", "price list")):
             errs.append(f"'{t}': design_brief asks for something the design rules exclude (QR/sheet/menu)")
