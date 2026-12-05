@@ -43,7 +43,13 @@ def research(company):
         return {}
 
 
-def plan(company, memory_summary, requests, n, notes, objective=None, avoid=None, direction=None):
+PICTURE_NOTE = """JOHN ATTACHED PICTURES (shown above, in request order). When a request says "these designs" or
+"like this", it means THESE pictures. Study them: subject, style, character, colours, layout, product. Each
+brief for that request must name the picture's product type unless he asks otherwise, and its design_brief
+must describe concretely what to carry over (style, mood, composition) and what to make new. Never copy
+someone else's artwork, logo or characters: take the idea and the energy, draw it as Charlin's own."""
+
+def plan(company, memory_summary, requests, n, notes, objective=None, avoid=None, direction=None, pictures=None):
     system = team.skill("brief")
     obj = ""
     if objective:
@@ -77,12 +83,13 @@ HISTORY + JOHN'S FEEDBACK:
 
 JOHN'S OPEN REQUESTS (handle these first, they count toward the total):
 {json.dumps(requests, indent=1)}
+{PICTURE_NOTE if pictures else ""}
 
 Produce exactly {n} product briefs as JSON:
 {BRIEF_SCHEMA}"""
     prompt, briefs = base, []
     for attempt in range(3):
-        briefs = llm.ask_json(system, prompt, model=team.DIRECTOR, max_tokens=6000)["briefs"]
+        briefs = llm.ask_json(system, prompt, model=team.DIRECTOR, max_tokens=6000, images=pictures)["briefs"]
         errs = team.check_briefs(briefs, n, (objective or {}).get("allowed_products"))
         print(f"[director] briefs check {'PASS' if not errs else 'FAIL: ' + '; '.join(errs)}")
         if not errs:

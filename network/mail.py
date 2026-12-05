@@ -48,6 +48,30 @@ def _body(m):
     return m.get_payload(decode=True).decode(errors="ignore")
 
 
+def _images(m, limit=4):
+    """Pictures John put in the email (attached or pasted inline), as PNG bytes, max 1024px."""
+    import io
+    from PIL import Image
+    out = []
+    for part in m.walk():
+        if not part.get_content_type().startswith("image/"):
+            continue
+        try:
+            im = Image.open(io.BytesIO(part.get_payload(decode=True)))
+            im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB")
+            if min(im.size) < 64:
+                continue  # signatures / tracking pixels
+            im.thumbnail((1024, 1024))
+            buf = io.BytesIO()
+            im.save(buf, "PNG")
+            out.append(buf.getvalue())
+        except Exception as e:
+            print(f"[mail] skipped an image: {e}")
+        if len(out) >= limit:
+            break
+    return out
+
+
 def _strip_quoted(text):
     lines = []
     for line in text.splitlines():
@@ -88,9 +112,10 @@ def _replied_to(im, since):
     return out
 
 
-def fetch_new(allowed_senders):
+def fetch_new(allowed_senders, reread_matching=None):
     """Recent emails from the owners that the Studio hasn't handled yet, read or unread.
-    Never marks anything read, and never looks at mail from anyone else."""
+    Never marks anything read, and never looks at mail from anyone else.
+    reread_matching: re-read already-handled emails whose text contains this (one-off redo)."""
     if config.OFFLINE_MAIL:
         return []
     from datetime import date, timedelta
@@ -109,13 +134,17 @@ def fetch_new(allowed_senders):
                 if parseaddr(m["From"])[1].lower() != addr:
                     continue  # never act on mail from strangers
                 mid = (m["Message-ID"] or "").strip()
-                if not mid or mid in done:
+                full = _body(m)
+                if reread_matching:
+                    if reread_matching.lower() not in _strip_quoted(full).lower():
+                        continue
+                elif not mid or mid in done:
                     continue
                 done.add(mid)
-                full = _body(m)
                 quoted = full[len(_strip_quoted(full)):]
                 # pitch numbers shown in the email he is replying to ("#9 · Title")
                 nos = list(dict.fromkeys(int(n) for n in re.findall(r"#(\d+)\s*[·•]", quoted)))
                 out.append({"from": addr, "subject": str(make_header(decode_header(m["Subject"] or ""))),
-                            "body": _strip_quoted(full)[:4000], "message_id": mid, "replying_to_pitches": nos})
+                            "body": _strip_quoted(full)[:4000], "message_id": mid, "replying_to_pitches": nos,
+                            "images": _images(m)})
     return out

@@ -50,10 +50,31 @@ Return {{"actions": [{{"type": "request" | "pass" | "redo" | "approved" | "love"
     return llm.ask_json(system(), p, model=team.WORKER)["actions"]
 
 
-def process(memory, company):
-    """Returns number of new requests queued."""
+INSPIRATION = config.DATA / "studio" / "inspiration"
+
+
+def save_images(e):
+    """Store the pictures from John's email so the Director and designers can look at them."""
+    import hashlib
+    paths = []
+    if e.get("images"):
+        INSPIRATION.mkdir(parents=True, exist_ok=True)
+        key = hashlib.sha1(e["message_id"].encode()).hexdigest()[:10]
+        for i, png in enumerate(e["images"]):
+            f = INSPIRATION / f"{key}_{i + 1}.png"
+            f.write_bytes(png)
+            paths.append(str(f.relative_to(config.ROOT)))
+    return paths
+
+
+def process(memory, company, reread_matching=None):
+    """Returns number of new requests queued. reread_matching: one-off redo of a handled email's requests."""
     new = 0
-    for e in mail.fetch_new(company.get("owners", [])):
+    for e in mail.fetch_new(company.get("owners", []), reread_matching):
+        pics = save_images(e)
+        print(f"[inbox] email '{e['subject'][:50]}': {len(pics)} picture(s), replying to pitches {e.get('replying_to_pitches')}")
+        if pics:
+            e["body"] += f"\n\n[He attached {len(pics)} picture(s): 'these designs' / 'this' means those pictures.]"
         recent = [[p["no"], p["title"]] for p in memory.data["pitches"][-15:]]
         actions = parse(e, recent)
         shown, known = e.get("replying_to_pitches") or [], {p["no"] for p in memory.data["pitches"]}
@@ -63,12 +84,16 @@ def process(memory, company):
                 a["pitch_no"] = shown[n - 1]
             elif n is not None and n not in known:
                 a["pitch_no"] = None
+        if reread_matching:
+            actions = [a for a in actions if a["type"] == "request"]
         for a in actions:
             t = a["type"]
             if t in ("request", "redo"):
                 text = a["text"] if t == "request" else f"REDO pitch #{a['pitch_no']}: {a['text']}"
                 bus.post("studio.request", "john@email", {"text": text, "pitch_no": a.get("pitch_no"),
-                                                          "count": a.get("count") or 1})
+                                                          "count": a.get("count") or 1,
+                                                          "images": pics,
+                                                          "replying_to_pitches": e.get("replying_to_pitches") or []})
                 new += 1
             if t in ("pass", "approved", "feedback", "redo", "love"):
                 memory.add_feedback(a["text"], a.get("pitch_no"), t)
@@ -77,6 +102,9 @@ def process(memory, company):
                             and p.get("status") not in ("paid", "canceled"):  # never undo a real order
                         p["status"] = "passed" if t == "pass" else "approved"
                 memory.save()
+        if reread_matching:
+            mail.mark_handled(e["message_id"])
+            continue
         summary = "; ".join(f"{a['type']}{' #' + str(a['pitch_no']) if a.get('pitch_no') else ''}" for a in actions)
         mail.send(f"Re: {e['subject']}", f"<p>Got it — {summary or 'noted'}. "
                   f"{'New pitches coming within the hour.' if new else ''}</p><p>— Charlin's Studio</p>",

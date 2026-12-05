@@ -165,7 +165,12 @@ def pitch_cycle(only_requests=False):
     sync_order_status(memory)
     reqs = bus.read("studio.request", unhandled_by=AGENT)
     req_view = [{"id": r["id"], "text": r["payload"]["text"], "designs_wanted": _count(r),
-                 "about_pitch": _pitch_label(memory, r["payload"].get("pitch_no"))} for r in reqs]
+                 "about_pitch": _pitch_label(memory, r["payload"].get("pitch_no")),
+                 "inspiration_pictures": len(r["payload"].get("images") or []),
+                 "email_showed_pitches": [_pitch_label(memory, n) for n in r["payload"].get("replying_to_pitches") or []]}
+                for r in reqs]
+    pictures = [(config.ROOT / f).read_bytes() for r in reqs for f in r["payload"].get("images") or []
+                if (config.ROOT / f).exists()][:6]
     wanted = sum(_count(r) for r in reqs)
     n = max(wanted, 1) if only_requests else max(config.PITCHES_PER_DIGEST, wanted)
 
@@ -187,7 +192,7 @@ def pitch_cycle(only_requests=False):
         if need <= 0:
             break
         briefs = director.plan(company, memory.summary(), req_view if (rnd == 0 or only_requests) else [], need, notes,
-                               obj, avoid, direction)                     # Opus plans → check gate
+                               obj, avoid, direction, pictures)           # Opus plans → check gate
         for b, r in build_batch(briefs, company, rejected, min_score, revisions):   # workers in parallel
             if r:
                 results.append(r)
@@ -248,6 +253,15 @@ def inbox_check():
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"requests={pending}\n")
+
+
+def reread(match):
+    """Re-read an email John already sent (e.g. its pictures were missed) and build its requests now."""
+    company, memory = config.company(), Memory(AGENT)
+    n = inbox.process(memory, company, reread_matching=match)
+    print(f"[inbox] re-read: {n} request(s)")
+    if n:
+        pitch_cycle(only_requests=True)
 
 
 def requests_cycle():
@@ -382,6 +396,8 @@ if __name__ == "__main__":
     args = (sys.argv[1] if len(sys.argv) > 1 else "pitch").split()
     if args[0] == "remake":
         remake(args[1] if len(args) > 1 else "")
+    elif args[0] == "reread":
+        reread(" ".join(args[1:]))
     elif args[0] == "resend":
         resend(args[1] if len(args) > 1 else "")
     else:
