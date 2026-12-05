@@ -49,22 +49,61 @@ def _strip_quoted(text):
     return "\n".join(lines).strip()
 
 
+HANDLED = config.DATA / "studio" / "mail_handled.txt"
+LOOKBACK_DAYS = 3
+
+
+def _handled():
+    return set(HANDLED.read_text().split()) if HANDLED.exists() else set()
+
+
+def mark_handled(message_id):
+    """Remember an email was acted on, so opening it in Gmail (or re-reading it) never matters."""
+    if not message_id:
+        return
+    HANDLED.parent.mkdir(parents=True, exist_ok=True)
+    ids = list(dict.fromkeys((HANDLED.read_text().split() if HANDLED.exists() else []) + [message_id.strip()]))
+    HANDLED.write_text("\n".join(ids[-500:]) + "\n")
+
+
+def _replied_to(im, since):
+    """Message-IDs the Studio already answered (its replies carry In-Reply-To)."""
+    out = set()
+    if im.select('"[Gmail]/Sent Mail"', readonly=True)[0] != "OK":
+        return out
+    _, ids = im.search(None, "SINCE", since)
+    for i in ids[0].split():
+        _, data = im.fetch(i, "(BODY.PEEK[HEADER.FIELDS (IN-REPLY-TO)])")
+        v = email.message_from_bytes(data[0][1]).get("In-Reply-To")
+        if v:
+            out.add(v.strip())
+    return out
+
+
 def fetch_new(allowed_senders):
-    """Unread emails from the owners; marks them read. Returns list of dicts."""
+    """Recent emails from the owners that the Studio hasn't handled yet, read or unread.
+    Never marks anything read, and never looks at mail from anyone else."""
     if config.OFFLINE_MAIL:
         return []
-    allowed = {a.lower() for a in allowed_senders}
+    from datetime import date, timedelta
+    since = (date.today() - timedelta(days=LOOKBACK_DAYS)).strftime("%d-%b-%Y")
+    done = _handled()
     out = []
     with imaplib.IMAP4_SSL("imap.gmail.com") as im:
         im.login(config.GMAIL_USER, config.GMAIL_APP_PASSWORD)
-        im.select("INBOX")
-        _, ids = im.search(None, "UNSEEN")
-        for i in ids[0].split():
-            _, data = im.fetch(i, "(RFC822)")
-            m = email.message_from_bytes(data[0][1])
-            sender = parseaddr(m["From"])[1].lower()
-            if sender not in allowed:
-                continue  # never act on mail from strangers
-            out.append({"from": sender, "subject": str(make_header(decode_header(m["Subject"] or ""))),
-                        "body": _strip_quoted(_body(m))[:4000], "message_id": m["Message-ID"]})
+        done |= _replied_to(im, since)
+        im.select("INBOX", readonly=True)
+        for addr in sorted({a.lower() for a in allowed_senders}):
+            _, ids = im.search(None, "SINCE", since, "FROM", f'"{addr}"')
+            for i in ids[0].split():
+                _, data = im.fetch(i, "(BODY.PEEK[])")
+                m = email.message_from_bytes(data[0][1])
+                if parseaddr(m["From"])[1].lower() != addr:
+                    continue  # never act on mail from strangers
+                mid = (m["Message-ID"] or "").strip()
+                if not mid or mid in done:
+                    continue
+                done.add(mid)
+                out.append({"from": addr, "subject": str(make_header(decode_header(m["Subject"] or ""))),
+                            "body": _strip_quoted(_body(m))[:4000], "message_id": mid})
     return out

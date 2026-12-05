@@ -65,4 +65,5 @@ def process(memory, company):
         mail.send(f"Re: {e['subject']}", f"<p>Got it — {summary or 'noted'}. "
                   f"{'New pitches coming within the hour.' if new else ''}</p><p>— Charlin's Studio</p>",
                   to=e["from"], reply_to_msgid=e["message_id"])
+        mail.mark_handled(e["message_id"])
     return new
