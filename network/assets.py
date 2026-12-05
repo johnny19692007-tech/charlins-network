@@ -8,7 +8,22 @@ import requests
 from . import config
 
 
+def _shrink(png, limit=20_000_000):
+    """Flat brand art compresses hugely to a 256-color palette with no visible change."""
+    if len(png) <= limit:
+        return png
+    import io
+    from PIL import Image
+    img = Image.open(io.BytesIO(png)).convert("RGBA")
+    q = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE)
+    b = io.BytesIO()
+    q.save(b, "PNG", optimize=True)
+    print(f"  print file compressed {len(png)//1_000_000}MB -> {b.tell()//1_000_000}MB")
+    return b.getvalue()
+
+
 def publish(png, path):
+    png = _shrink(png)
     local = config.OUT / path
     local.parent.mkdir(parents=True, exist_ok=True)
     local.write_bytes(png)

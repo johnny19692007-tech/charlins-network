@@ -96,7 +96,7 @@ def create_order(product_id, variant_id, quantity, label):
     first, _, last = (s["name"] or "John Ranno").partition(" ")
     sid = shop_id()
     order = _post(f"/shops/{sid}/orders.json", {
-        "external_id": label[:40], "label": label[:40],
+        "external_id": f"{label[:30]}-{int(time.time())}", "label": label[:40],
         "line_items": [{"product_id": product_id, "variant_id": variant_id, "quantity": quantity}],
         "shipping_method": 1, "send_shipping_notification": False,
         "address_to": {"first_name": first, "last_name": last or "-", "email": s["email"],

@@ -95,7 +95,7 @@ def order_status(order_id):
 
 def draft_order(variant_id, quantity, placement, image_url, label):
     body = _order_body(variant_id, quantity, placement, image_url)
-    body["external_id"] = label[:32]
+    body["external_id"] = f"{label[:20]}-{int(time.time())}"
     r = _post("/orders", body)  # no confirm=1 → stays a draft until John pays
     return {"order_id": r["id"],
             "pay_url": r.get("dashboard_url") or "https://www.printful.com/dashboard/default/orders",
