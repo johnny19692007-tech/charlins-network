@@ -349,6 +349,35 @@ def testmail():
               "<p>If you can read this, digests will reach you. — Charlin's Studio</p>")
 
 
+def cancel_orders():
+    """One-off cleanup John asked for: cancel the on-hold Printify orders the Studio made. Only
+    orders in our memory, only while still on hold (never a paid one). The product stays in the store."""
+    memory = Memory("studio")
+    done = 0
+    for p in memory.data["pitches"]:
+        order = (p.get("production") or {}).get("order") or {}
+        if order.get("provider") != "Printify" or not order.get("order_id") or p.get("status") == "paid":
+            continue
+        oid = order["order_id"]
+        try:
+            st = printify.order_status(oid)
+            if st == "on-hold":
+                printify.cancel_order(oid)
+                print(f"[orders] #{p['no']} {oid} canceled")
+                done += 1
+            else:
+                print(f"[orders] #{p['no']} {oid} is '{st}', left alone")
+                if st not in ("canceled", "cancelled"):
+                    continue
+        except Exception as e:
+            print(f"[orders] #{p['no']} {oid} cancel failed: {e}")
+            continue
+        p["production"]["order"] = None  # the pitch stays as it was; John orders from the store himself
+        p["production"]["printify_canceled_order"] = oid
+    memory.save()
+    print(f"[orders] canceled {done} on-hold order(s)")
+
+
 if __name__ == "__main__":
     args = (sys.argv[1] if len(sys.argv) > 1 else "pitch").split()
     if args[0] == "remake":
@@ -357,5 +386,5 @@ if __name__ == "__main__":
         resend(args[1] if len(args) > 1 else "")
     else:
         {"pitch": pitch_cycle, "inbox": inbox_cycle, "inbox-check": inbox_check, "requests": requests_cycle,
-         "rnd": _rnd,
+         "rnd": _rnd, "cancel-orders": cancel_orders,
          "testmail": testmail, "scheduled": scheduled}[args[0]]()

@@ -116,6 +116,11 @@ def estimate(product_id, variant_id, quantity, unit_cost_cents):
             "total": round(sub + (ship or 0), 2), "estimate": True}
 
 
+def cancel_order(order_id):
+    """Cancel an order that is still on hold (unpaid). Printify refuses once it's paid."""
+    return _post(f"/shops/{shop_id()}/orders/{order_id}/cancel.json", {})
+
+
 def order_status(order_id):
     """on-hold (waiting for John), pending / sending-to-production / in-production / fulfilled
     (paid), canceled ..."""

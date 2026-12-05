@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "pitch, scheduled, rnd, inbox, inbox-check, requests, testmail, remake 2,3, or resend 4"
+        description: "pitch, scheduled, rnd, inbox, inbox-check, requests, cancel-orders, testmail, remake 2,3, or resend 4"
         default: pitch
 
 permissions:
@@ -67,9 +67,12 @@ jobs:
       - name: R&D research + Monday deck
         if: steps.mode.outputs.mode == 'rnd'
         run: python -m agents.rnd.run
+      - name: Cancel on-hold Printify orders
+        if: steps.mode.outputs.mode == 'cancel-orders'
+        run: python -m agents.studio.run cancel-orders
       - name: Install image tools
         id: heavy
-        if: (steps.mode.outputs.mode != 'inbox-check' && steps.mode.outputs.mode != 'rnd') || (steps.inbox.outputs.requests != '' && steps.inbox.outputs.requests != '0')
+        if: (steps.mode.outputs.mode != 'inbox-check' && steps.mode.outputs.mode != 'rnd' && steps.mode.outputs.mode != 'cancel-orders') || (steps.inbox.outputs.requests != '' && steps.inbox.outputs.requests != '0')
         run: pip install -q -r requirements.txt
       - name: Cache Real-ESRGAN upscaler
         if: steps.heavy.outcome == 'success'
