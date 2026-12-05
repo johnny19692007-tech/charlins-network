@@ -57,7 +57,7 @@ def render(pitches, note=None):
     <p><b>Why:</b> {html.escape(p['why'])}</p>
     <p><b>Needed by:</b> {p.get('needed_by') or 'flexible'} &nbsp; <b>Qty:</b> {prod.get('quantity')}</p>
     <p><b>Product:</b> {html.escape(str(prod.get('product_name')))} — {html.escape(str(prod.get('variant_name')))}</p>
-    {''.join(f'<p><b>{html.escape(k.title())} print:</b><br><img src="{u}" style="max-width:260px;background:#eee;border-radius:6px"></p>' for k, u in (prod.get("extra_prints") or {}).items())}
+    {''.join(f'<p><b>{html.escape(k.replace('_', ' ').title())}:</b><br><img src="{u}" style="max-width:260px;background:#eee;border-radius:6px"></p>' for k, u in (prod.get("extra_prints") or {}).items())}
     {f'<p style="color:#a33"><b>Note:</b> {html.escape(prod["back_note"])}</p>' if prod.get("back_note") else ''}
     <p><b>Cost:</b> {_money(prod.get('costs'))}{_unit(prod)}</p>
     <p style="color:#555;font-size:13px">Brand critic: {p['critic'].get('score')}/10 — {html.escape(p['critic'].get('strengths', ''))}</p>

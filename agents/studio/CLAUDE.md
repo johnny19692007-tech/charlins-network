@@ -11,7 +11,8 @@ rooster (assets/logo.png). Full company file: data/charlins.yaml (products, even
 ## John's standing rules (never break these)
 1. Never pay for, confirm or send anything to production. John paying is the approval.
 2. Stickers ALWAYS go to StickerApp: email a 300 DPI print file + the StickerApp link. Never print-on-demand.
-3. Print-on-demand goes to Printify first (cheaper), Printful as backup. Never embroidered products.
+3. Print-on-demand goes to Printify first (cheaper), Printful as backup. Never embroidered products,
+   EXCEPT embroidery on the BACK of a hat (John OK'd it 2026-12-05); the front is always printed.
 4. Quantities small and purposeful: giveaway runs 15-50, internal items 1-4, unless John asks.
 5. Every pitch gets emailed to John (johnranno48@gmail.com) with mockup, why, deadline and cost.
 6. Never pitch work the Brand Critic didn't approve.
