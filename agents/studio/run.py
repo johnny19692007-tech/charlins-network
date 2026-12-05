@@ -64,7 +64,8 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
     and CHECKs it (send back up to 2x) → production.
     reuse: {"art", "spec"} of an approved design from this batch to re-lay-out for this product."""
     t = brief["title"]
-    team.log(t, "start" + (f" (reusing '{brief.get('reuse_design_of')}')" if reuse else ""))
+    team.log(t, "start" + (f" (reusing #{reuse['pitch_no']})" if reuse and reuse.get("pitch_no")
+                           else f" (reusing '{brief.get('reuse_design_of')}')" if reuse else ""))
     selection, product_issues = producer.select_checked(brief)      # real product first...
     aspect = selection["aspect"]
     notes, png, art, spec, review, sent_back = None, None, None, None, {}, []
@@ -74,14 +75,17 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
             png = images.big_layout(art, reuse.get("text"), aspect)
             brief = dict(brief, design_brief=brief.get("design_brief", "") + f" NOTE FOR THE CRITIC: this is "
                          f"John's own pick, pitch #{reuse['pitch_no']}'s artwork unchanged, enlarged to fill the print "
-                         "area (wordmark beside it on wide hat areas). Judge print quality and readability, not the concept.")
+                         "area (wordmark beside it on wide hat areas). The drawing is ALREADY APPROVED: do not "
+                         "score the concept or style. Score only print problems: clipping, blur, unreadable text.")
         else:
             png = designer.compose(art, spec, brief, company, aspect)
-        review = critic.review(png, brief, company, spec, min_score)
+        # a design John picked keeps its earlier approval; the critic only gates print defects
+        review = critic.review(png, brief, company, spec, 5 if reuse.get("pitch_no") else min_score)
         team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'} (reused art)")
         if not review.get("approve"):
             sent_back.append("reused art failed: " + (review.get("issues") or "")[:400])
             if reuse.get("pitch_no"):  # he asked for THAT drawing: never swap in a different one
+                bus.post("studio.rejected", AGENT, {"title": t, "score": review.get("score"), "issues": review.get("issues")})
                 rejected.append({"title": t, "score": review.get("score"), "issues": review.get("issues"),
                                  "sent_back": sent_back})
                 team.log(t, f"dropped — critic failed #{reuse['pitch_no']}'s reused art")
