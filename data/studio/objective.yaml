@@ -1,7 +1,5 @@
-# One-off goals. Each runs on the first scheduled morning on/after its date, then is marked done.
-# Add more any time; the agent also does its normal Monday/Thursday pitches.
 objectives:
-- active: true
+- active: false
   run_on_or_after: '2026-12-05'
   pitches: 2
   min_score: 7
@@ -19,6 +17,8 @@ objectives:
     \ of #6: the bites front and centre, fun and full of character, but each a different composition and\
     \ hat colour from #6."
   original_pitches: 5
+  completed: '2026-12-05'
+  result: 2/2 pitches at 7+/10
 - active: true
   run_on_or_after: 2026-12-06
   pitches: 3

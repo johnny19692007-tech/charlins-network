@@ -555,6 +555,148 @@
       "total": 37.6,
       "no": 8,
       "director_note": "Pay this first, since it's needed by Jan 10. It's the only candidate across two hat briefs that actually reads as a scotch bonnet, so lock this art in for future pepper designs."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "White Foam Trucker: One Bite Ain't Enough Hat",
+      "use": "internal",
+      "why": "Team hat #5 of 5, also built on the bites John loved in #6, but in a different composition: one giant hero bite with a bite taken out of it, on a white foam trucker instead of black. This gives the crew a playful, fully different hat to wear at pickup day (Jan 17), the Fretto pop-up and the E-Hub pitch, and it photographs well for @charlinsjerk.",
+      "needed_by": "2027-01-10",
+      "brief": {
+        "title": "White Foam Trucker: One Bite Ain't Enough Hat",
+        "use": "internal",
+        "why": "Team hat #5 of 5, also built on the bites John loved in #6, but in a different composition: one giant hero bite with a bite taken out of it, on a white foam trucker instead of black. This gives the crew a playful, fully different hat to wear at pickup day (Jan 17), the Fretto pop-up and the E-Hub pitch, and it photographs well for @charlinsjerk.",
+        "needed_by": "2027-01-10",
+        "fulfillment": "pod",
+        "product_search": "trucker hat",
+        "preferred_color": "White",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 2,
+        "design_brief": "PRINTED on the foam trucker front panel, never embroidered. ONE big, chunky, centred illustration filling the panel: a single GIANT charred jerk chicken bite with a cartoon bite taken out of its top-right corner (a clean scalloped bite mark showing a juicy lighter interior #C9773E). The bite is a lumpy, irregular, torn-edged boneless chicken-thigh nugget (not a slab, cube, patty, meatball or tomato). Colour its body very dark mahogany brown #7A2E14, like burnt BBQ bark, with bold black grill marks, glossy #D7261E sauce highlights and specks of green #0E8A3A thyme. Two or three fat #D7261E sauce drips run off the bottom. Add 3 small yellow #F7C600 cartoon motion and sizzle marks beside it, and above it 3 solid white-filled cartoon steam cloud puffs with a thick black outline (no thin lines or wisps). Give the bite a thick black outline so it reads on the white cap. No face, no mascot. Style: bold cartoon, thick dark outlines, simple cel shading, fun and full of character. Not photo-realistic, no haze or glow, no background disc, circle, plate or ring behind the subject, no outer outline (the die-cut outline is added in code). Recolour the bite body to #7A2E14 in code if needed, and use the approved bites from pitch #6 as the reference. EXACTLY ONE text line under the art, bold chunky black #111111 letters: \"ONE BITE AIN'T ENOUGH\"",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "Approved, but optional polish: (1) the shape reads a bit like a smooth potato or croquette, so make the edges lumpier and more torn. (2) Add the bold black grill marks and a few glossy red #D7261E sauce highlights from the brief. (3) The steam puffs are small and have thin motion ticks. Make them 3 larger solid white cartoon clouds with a thick black outline. (4) The drip is yellow-orange. Make it a fat red #D7261E sauce drip.",
+        "strengths": "Clean, bold cartoon with a thick black outline that will read on a white cap. The dark mahogany body is the right colour, not bright orange-red, with green thyme specks. The bite mark is clear and shows a juicy interior with a drip, so the 'one bite' joke lands. There is no background disc, haze or glow, unlike candidates 1 and 2, which have a gray disc or shadow behind the art and read as meatballs. The headline 'ONE BITE? NAH!' is spelled correctly, in heavy black condensed type that is readable at print size. It fits the brand voice, leads with the food, and has no stereotypes or flag."
+      },
+      "production": {
+        "blueprint_id": 1735,
+        "provider_id": 99,
+        "variant_id": 118549,
+        "product_name": "Foam Trucker Hat (OTTO Cap), Printify Choice",
+        "variant_name": "One size / White",
+        "quantity": 2,
+        "reason": "Printify Choice carries the white foam trucker with a printable 1890x765 front panel, Printify is the cheaper first choice over Printful, and the title shows no embroidery.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-white-foam-trucker-one-bite-ain-t-enough-f076.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b14453cdf54121b6a0ed857/118549/109489/studio-white-foam-trucker-one-bite-aint-enough-hat.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b14453cdf54121b6a0ed857/118549/110282/studio-white-foam-trucker-one-bite-aint-enough-hat.jpg?camera_label=side",
+          "https://images-api.printify.com/mockup/6b14453cdf54121b6a0ed857/118549/110281/studio-white-foam-trucker-one-bite-aint-enough-hat.jpg?camera_label=person-2-front"
+        ],
+        "costs": {
+          "subtotal": 29.92,
+          "shipping": 7.68,
+          "tax": 0.0,
+          "total": 37.6
+        },
+        "order": {
+          "order_id": "6b14453e4e3b4547ff092808",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 29.92,
+            "shipping": 7.68,
+            "tax": 0.0,
+            "total": 37.6
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Foam Trucker Hat (OTTO Cap), Printify Choice",
+      "sent_back": [
+        "1) Remove the pale cream disc behind the bite and the gray oval shadow under it. The brief bans any background disc, circle, plate or ring, and the disc reads as haze on the white cap. 2) The bite mark is a tiny notch at the top-left with almost no interior showing. Redraw it as a clean scalloped bite out of the TOP-RIGHT corner, with a visible lighter #C9773E interior. 3) The drip at the bottom is yellow and looks like a cheese blob or a foot. Replace it with 2-3 fat #D7261E sauce drips running off the bottom edge. 4) Add the 3 solid white-filled cartoon steam puffs with a thick black outline"
+      ],
+      "product_issues": [],
+      "total": 37.6,
+      "no": 9,
+      "director_note": "Pay this one with #10, since both are needed by Jan 10 ($37.60 for 2). On the mockup, check that the printed headline 'ONE BITE? NAH!' is the one you want, because the pitch title says 'One Bite Ain't Enough'."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Green Dad Cap: Loaded Bite Boat Hat",
+      "use": "internal",
+      "why": "Team hat #4 of 5, in the spirit of John's favourite #6: the bites stay front and centre, but in a new composition (a food-truck paper boat heaped with bites) on a new colour and style (green unstructured dad cap). The crew wears it at the Jan 17 pre-order pickup day, the Fretto pop-up and the Feb 4 E-Hub pitch, so the team looks like a real food brand.",
+      "needed_by": "2027-01-10",
+      "brief": {
+        "title": "Green Dad Cap: Loaded Bite Boat Hat",
+        "use": "internal",
+        "why": "Team hat #4 of 5, in the spirit of John's favourite #6: the bites stay front and centre, but in a new composition (a food-truck paper boat heaped with bites) on a new colour and style (green unstructured dad cap). The crew wears it at the Jan 17 pre-order pickup day, the Fretto pop-up and the Feb 4 E-Hub pitch, so the team looks like a real food brand.",
+        "needed_by": "2027-01-10",
+        "fulfillment": "pod",
+        "product_search": "dad hat",
+        "preferred_color": "Kelly Green",
+        "product_color_hex": "#0E8A3A",
+        "quantity": 2,
+        "design_brief": "PRINTED (DTF or sublimation), never embroidered. ONE big, chunky, centred illustration that reads at cap size: a food-truck paper food boat tray, seen from a 3/4 front view, overflowing with a heaped pile of charred jerk chicken bites spilling over the edges. Tray: a simple rectangular paper boat with a white body and red #D7261E stripes, thick black outline. Bites: 6-8 lumpy, irregular, torn-edged boneless chicken-thigh nuggets (not slabs, cubes, patties, meatballs or tomatoes). Colour them very dark mahogany brown #7A2E14, like burnt BBQ bark, darker than their outline. Add bold black grill marks, small glossy #D7261E sauce highlights and specks of green #0E8A3A scallion and thyme. Give each bite a thick yellow #F7C600 outline so it pops on the green cap. Above the pile, add steam as 3 solid white-filled cartoon cloud puffs with a black outline (no thin lines or wisps). Style: bold cartoon, thick dark outlines, simple cel shading, fun and full of character. Not photo-realistic, no haze or glow, no background disc, circle, plate or ring behind the subject, no outer outline (the die-cut outline is added in code). Recolour bite bodies to #7A2E14 in code if needed, and use the approved bite pile from pitch #6 as the reference. EXACTLY ONE text line under the art, bold chunky yellow #F7C600 letters with a black outline: \"CHARRED & READY\"",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "Approved, but these tweaks would improve it: (1) The steam puff has a green blob inside. Make all 3 puffs solid white with a black outline and no green. (2) The tray reads as a round bowl with green and red stripes. The brief asks for a rectangular paper boat with a white body and red #D7261E stripes only. Drop the green stripes, which blend into the green cap and look like an Italian flag. (3) Some bites have orange-gold patches. Keep the sauce highlights small and #D7261E, and make sure each bite has a clear yellow #F7C600 outline. (4) Make the grill marks bolder so they read at cap size.",
+        "strengths": "Candidate 0 is the only one with no plate, disc or shadow behind the subject, which the brief forbids. Candidates 1 and 2 both add one. It has the biggest, most generous heap of lumpy, torn-edged bites spilling over the tray, which fits John's favourite #6 and leads with the food. The bites are dark mahogany with black grill marks and scallion specks, not slabs or meatballs. The art has thick outlines and cel shading, with a fun, food-truck feel. The \"CHARRED & READY\" line is spelled correctly, in chunky yellow with a black outline, and is very legible on the green cap. There is exactly one text line, and the logo sits in its own top-left zone."
+      },
+      "production": {
+        "blueprint_id": 5383,
+        "provider_id": 41,
+        "variant_id": 244949,
+        "product_name": "Classic Dad Hat (ValuCap, Duplium)",
+        "variant_name": "Forest Green / One size",
+        "quantity": 2,
+        "reason": "Kelly Green isn't offered for any printed dad hat in the catalog, so Forest Green is the closest green; this Duplium classic dad hat has a printed front panel with a large 1654x756 centred print area that suits the big bite-boat illustration, and it avoids the embroidered Fulfill Engine option.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-green-dad-cap-loaded-bite-boat-hat-649d.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b14454517d6ee6c190d3485/244949/124404/studio-green-dad-cap-loaded-bite-boat-hat.jpg?camera_label=front"
+        ],
+        "costs": {
+          "subtotal": 27.68,
+          "shipping": 9.18,
+          "tax": 0.0,
+          "total": 36.86
+        },
+        "order": {
+          "order_id": "6b1445475ada7ff50a08a70f",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 27.68,
+            "shipping": 9.18,
+            "tax": 0.0,
+            "total": 36.86
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Classic Dad Hat (ValuCap, Duplium)",
+      "sent_back": [
+        "1) Steam is wrong. Two empty outlined bubbles read as speech or thought bubbles, and there are thin gray wisps beside them. Redraw as exactly 3 solid white-filled cartoon cloud puffs with a black outline, clustered together above the pile, with no wisps, no lines and nothing that looks like a speech bubble. 2) Two or three bites are bright yellow-orange discs with a ring, and they look like orange slices, cookies or plantain. Make every bite the same very dark mahogany #7A2E14 with black grill marks, and no round yellow bites. 3) The bites have no thick yellow #F7C600 outline, and the dark bro"
+      ],
+      "product_issues": [],
+      "total": 36.86,
+      "no": 10,
+      "director_note": "Pay this first: it's your favourite #6 bite pile in a new form, needed by Jan 10 ($36.86 for 2). One concern: the reviewer said the dark bites had no yellow outline at one point, so check on the mockup that they stand out against the green cap."
     }
   ],
   "feedback": [
