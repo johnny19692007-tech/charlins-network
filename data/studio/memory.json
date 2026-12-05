@@ -338,6 +338,223 @@
       "product": "Matte Banner",
       "total": 44.84,
       "remake_of": 3
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Black Trucker: Sizzling Bites Hat",
+      "use": "internal",
+      "why": "John's expedited request: team hats so the crew looks legit and matching at pre-order pickup day (Jan 17), the Fretto pop-up and the E-Hub Round 3 pitch (Feb 4). The black trucker with a printed front panel carries the core message, real jerk chicken bites, so customers know what we sell at a glance. Order today.",
+      "needed_by": "2027-01-17",
+      "brief": {
+        "title": "Black Trucker: Sizzling Bites Hat",
+        "use": "internal",
+        "why": "John's expedited request: team hats so the crew looks legit and matching at pre-order pickup day (Jan 17), the Fretto pop-up and the E-Hub Round 3 pitch (Feb 4). The black trucker with a printed front panel carries the core message, real jerk chicken bites, so customers know what we sell at a glance. Order today.",
+        "needed_by": "2027-01-17",
+        "fulfillment": "pod",
+        "product_search": "trucker hat",
+        "preferred_color": "Black",
+        "product_color_hex": "#111111",
+        "quantity": 2,
+        "design_brief": "PRINTED front panel (DTF or sublimation), never embroidered. ONE big, chunky, centred illustration: a heaped pile of 5-6 jerk chicken bites in bold cartoon style with thick black outlines and simple cel shading. Each bite is a lumpy, irregular, torn-edged boneless chicken-thigh nugget, not a slab, cube, patty, ball or tomato. Bite body is #7A2E14 red-brown, with #D7261E only for small highlights and black char grill marks. Give every bite a thick #F7C600 yellow outline so it pops on the black cap. Three small bright #0E8A3A green thyme sprigs tucked into the pile. Above the pile, 3 solid white-filled cartoon cloud puffs with a black outline for steam, no lines or wisps. No haze, no glow, no photo-realism, no background fill. ONE text line under the art in bold #F7C600 yellow block letters: \"REAL JAMAICAN JERK\"",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "",
+        "strengths": "Candidate 0 is the strongest of the three. It has one large, chunky, centred pile of 5-6 lumpy, torn-edged bites. These read as nuggets rather than slabs, cubes or tomatoes. The thick yellow outline on each bite makes the pile pop on the black cap. The three white cloud puffs have a solid fill and a black outline, as the brief asked, with no wisps or haze. The green thyme sprig adds a brand-colour accent. The bold yellow 'JAMAICAN JERK' is spelled correctly, readable and high-contrast on black, and matches the intended typeset text. Candidates 1 and 2 are weaker: 1 has a small pile with thin gray smoke wisps, and 2 has wispy smoke with faces and bites that look like strawberries. Optional polish: the bites are brighter red than the #7A2E14 red-brown, with few black grill marks. The clouds also read a little like thought bubbles, and there is a small gray artifact at the right edge of the pile."
+      },
+      "production": {
+        "blueprint_id": 1735,
+        "provider_id": 99,
+        "variant_id": 118542,
+        "product_name": "Foam Trucker Hat (OTTO Cap)",
+        "variant_name": "One size / Black",
+        "quantity": 2,
+        "reason": "The Printed Five-Panel and 7-Panel truckers at Fulfill Engine have no solid black variant (only camo), so this Printify foam trucker is the closest real match: solid Black with a printable front panel (1890x765), and Printify is preferred over Printful. Provider 99 (Printify Choice) has no listed location, so US-based shipping is unconfirmed.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-black-trucker-sizzling-bites-hat-bd6c.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b144139c65fdaabe10cf0c0/118542/109489/studio-black-trucker-sizzling-bites-hat.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b144139c65fdaabe10cf0c0/118542/110282/studio-black-trucker-sizzling-bites-hat.jpg?camera_label=side",
+          "https://images-api.printify.com/mockup/6b144139c65fdaabe10cf0c0/118542/110281/studio-black-trucker-sizzling-bites-hat.jpg?camera_label=person-2-front"
+        ],
+        "costs": {
+          "subtotal": 29.92,
+          "shipping": 7.68,
+          "tax": 0.0,
+          "total": 37.6
+        },
+        "order": {
+          "order_id": "6b14413a8753bd8908043748",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 29.92,
+            "shipping": 7.68,
+            "tax": 0.0,
+            "total": 37.6
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Foam Trucker Hat (OTTO Cap)",
+      "sent_back": [
+        "1) Bite color is wrong. The bites are bright orange-red (#D7261E-like) instead of #7A2E14 red-brown, so they read as red rocks or tomatoes. Make the body #7A2E14 and use #D7261E only for small highlights. 2) The brief's thick #F7C600 yellow outline on every bite is missing. Add it so the pile pops on the black cap. 3) There are no black char grill marks, and the bites have only thin dark scratches. Add bold black grill marks and thick black cartoon outlines with simple cel shading. 4) The pile is a tidy pyramid of about 12 similar lumps that looks like a volcano or rock heap. Draw 5-6 larger, ",
+        "1) Bite colour is still bright orange-red, not the #7A2E14 red-brown body. Use #D7261E only for small highlights. 2) Bites have no black char grill marks and no thick #F7C600 yellow outline, so the pile reads as raw red rocks or meat. Add both, plus simple cel shading. 3) Steam puffs are tiny, thin-lined and tinted peach/beige. Redraw as 3 clearly visible, solid white-filled cartoon cloud puffs with a thick black outline, with no wisps. 4) Thyme sprigs are a few small green leaves that mostly vanish into the pile. Make 3 distinct bright #0E8A3A sprigs that stick out. 5) The illustration is sma",
+        "1) Bite color is wrong. The bites are bright tomato red, not the #7A2E14 red-brown body the brief asks for. Use #D7261E only for small highlights, and add black grill char marks. 2) The bites are round, smooth, and ball-like, so they read as tomatoes or meatballs. Ask for 'lumpy, irregular, torn-edged boneless chicken-thigh nuggets with ragged edges, not balls, tomatoes, patties or cubes'. 3) There is no thick #F7C600 yellow outline on each bite. The red bites sit on the black cap with only thin dark outlines, so they blend in. Add a chunky yellow outline to every bite. 4) The steam is wrong. "
+      ],
+      "product_issues": [],
+      "total": 37.6,
+      "no": 6,
+      "director_note": "Order after the green hat, since it's needed by Jan 17. This is the best bite pile we've gotten, but the bites still print brighter red than our #7A2E14 and have few grill marks. Pay if it reads well to you on the mockup."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Red Snapback: Frozen to Fire Hat",
+      "use": "internal",
+      "why": "This hat tells the product story, frozen bag to hot jerk, which is exactly what customers need to understand at the Jan 17 pre-order pickup and on Instagram. It rounds out the 5-hat team set in our red brand colour. John asked for this expedited today.",
+      "needed_by": "2026-12-05",
+      "brief": {
+        "title": "Red Snapback: Frozen to Fire Hat",
+        "use": "internal",
+        "why": "This hat tells the product story, frozen bag to hot jerk, which is exactly what customers need to understand at the Jan 17 pre-order pickup and on Instagram. It rounds out the 5-hat team set in our red brand colour. John asked for this expedited today.",
+        "needed_by": "2026-12-05",
+        "fulfillment": "pod",
+        "product_search": "snapback",
+        "preferred_color": "Red",
+        "product_color_hex": "#D7261E",
+        "quantity": 2,
+        "design_brief": "PRINTED (DTF/sublimation), never embroidered. No food in this design, because red food would vanish on a red cap. ONE large chunky centred illustration: a big six-armed cartoon snowflake in solid white with a thick black outline, cracked down the middle with a jagged black crack line. Chunky solid #F7C600 yellow cartoon flames burst up out of the crack, also with thick black outlines. Thick black outlines and simple cel shading, bold and graphic. No haze, no glow, no thin lines. Exactly ONE text line under the art, in bold white block letters with a black outline: \"FROZEN TO FIRE\"",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 1,
+        "score": 7,
+        "approve": true,
+        "issues": "",
+        "strengths": "Reads clearly as a six-armed snowflake, which matches the brief. The other two candidates look like flowers or mandalas. White fill with thick black outlines pops on the red cap and has no food that could vanish on the red. The yellow cartoon flames are solid and on-brand, and they carry the 'frozen to fire' story. The text 'FROZEN TO FIRE' is spelled exactly right, bold, white with a black outline, and readable at cap size. Layout is one centred illustration with one text line under it, and the logo sits in its reserved zone. Minor polish if a retry happens: make the flames a bit larger, remove the tiny stray mark beside the left flame, and make the crack more obvious."
+      },
+      "production": {
+        "blueprint_id": 1446,
+        "provider_id": 99,
+        "variant_id": 112154,
+        "product_name": "Snapback Trucker Cap (Yupoong, Printify Choice)",
+        "variant_name": "Red / One size",
+        "quantity": 2,
+        "reason": "Blueprint 1446 has a red variant from Printify Choice with a 1200\u00d7675 front print area and no embroidery in its title, and a red cap works here because the design uses only white, yellow and black with no red food.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-red-snapback-frozen-to-fire-hat-b01c.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b1441884bb4fcbbc20f73cb/112154/102226/studio-red-snapback-frozen-to-fire-hat.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b1441884bb4fcbbc20f73cb/112154/102253/studio-red-snapback-frozen-to-fire-hat.jpg?camera_label=back",
+          "https://images-api.printify.com/mockup/6b1441884bb4fcbbc20f73cb/112154/102254/studio-red-snapback-frozen-to-fire-hat.jpg?camera_label=person-1-front"
+        ],
+        "costs": {
+          "subtotal": 38.44,
+          "shipping": 7.68,
+          "tax": 0.0,
+          "total": 46.12
+        },
+        "order": {
+          "order_id": "6b144189b422e0ea8b0b3be0",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 38.44,
+            "shipping": 7.68,
+            "tax": 0.0,
+            "total": 46.12
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Snapback Trucker Cap (Yupoong, Printify Choice)",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 46.12,
+      "no": 7,
+      "director_note": "Cleanest design of the batch, with no food to get wrong. The listed 'needed by' date of Dec 5 looks like a data slip; the real use is Jan 17. It's the priciest of the three at $46.12 for 2."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Green Foam Trucker: Scotch Bonnet Hat",
+      "use": "internal",
+      "why": "Team caps for the Jan 17 pre-order pickup at Bentley Copley North, the Fretto pop-up and the Feb 4 E-Hub pitch. Matching branded gear makes a two-person student team look like a real food company to customers and judges. A printed foam-front trucker gives a big flat print area, so a single bold pepper will read clearly.",
+      "needed_by": "2027-01-10",
+      "brief": {
+        "title": "Green Foam Trucker: Scotch Bonnet Hat",
+        "use": "internal",
+        "why": "Team caps for the Jan 17 pre-order pickup at Bentley Copley North, the Fretto pop-up and the Feb 4 E-Hub pitch. Matching branded gear makes a two-person student team look like a real food company to customers and judges. A printed foam-front trucker gives a big flat print area, so a single bold pepper will read clearly.",
+        "needed_by": "2027-01-10",
+        "fulfillment": "pod",
+        "product_search": "trucker hat",
+        "preferred_color": "Green",
+        "product_color_hex": "#0E8A3A",
+        "quantity": 2,
+        "design_brief": "PRINTED front panel only, never embroidered. ONE large, chunky, centred illustration that fills the front panel: a single cartoon scotch bonnet pepper in side view. The pepper is squat, wrinkly and lantern-shaped, with deep lobes, a glossy #D7261E body, simple cel shading in a darker red, one white shine highlight and a short curly #0E8A3A stem with a small #F7C600 cap ring where the stem meets the pepper. Draw it with thick black (#111111) outlines. It is NOT a jalape\u00f1o, NOT a bell pepper, NOT a tomato and NOT a pumpkin. Fun and full of character, with 3 small solid #F7C600 cartoon heat sparks with black outlines popping off the top. No face, no haze, no glow, no background fill, no outer outline (code adds the white die-cut). Exactly ONE text line under it, bold chunky #F7C600 letters with black outline: \"BRING THE HEAT\".",
+        "include_logo": false,
+        "from_request": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 2,
+        "score": 7,
+        "approve": true,
+        "issues": "Approved with minor polish: (1) Make the heat sparks 3 solid #F7C600 cartoon sparks with black outlines. They are currently thin orange squiggles, and the left one is grayish, which reads as wispy smoke or haze. (2) Remove the flat blue-gray ground-shadow ellipse under the pepper; it is an off-palette element and looks muddy on the green hat. (3) Push the body to #D7261E with a darker red cel shade; it currently leans orange. (4) Add the small #F7C600 ring where the stem meets the pepper. (5) Add a bit more wrinkle and lobe detail and a thicker black outline. (6) Leave slightly more gap between the pepper's die-cut outline and the text line.",
+        "strengths": "Candidate 3 is the only one that reads as a scotch bonnet. It has a lantern shape with a pointed bottom, deep lobes, a short curly green stem and a white shine highlight. Candidates 1 and 2 look like a heart-shaped bell pepper and a tomato or pumpkin. The pepper is one chunky, centred subject, so it will read at cap size. \"BRING THE HEAT\" is spelled correctly, in bold yellow with a black outline, and is highly legible on the green. The yellow and green sit well on the product color, and the design has no face, no photo background and no flag."
+      },
+      "production": {
+        "blueprint_id": 1735,
+        "provider_id": 99,
+        "variant_id": 243676,
+        "product_name": "Foam Trucker Hat (OTTO Cap)",
+        "variant_name": "One size / Kelly/ White/ Kelly",
+        "quantity": 2,
+        "reason": "Printify Choice offers this printed foam-front trucker in a Kelly green variant with a large 1890x765 front print area, which suits the single bold scotch bonnet design, and Printify is the preferred POD route; the provider's US location isn't listed in the catalog data, so that still needs checking.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-green-foam-trucker-scotch-bonnet-hat-8416.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b14427a3b302037c70623b1/243676/109489/studio-green-foam-trucker-scotch-bonnet-hat.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b14427a3b302037c70623b1/243676/110282/studio-green-foam-trucker-scotch-bonnet-hat.jpg?camera_label=side",
+          "https://images-api.printify.com/mockup/6b14427a3b302037c70623b1/243676/110281/studio-green-foam-trucker-scotch-bonnet-hat.jpg?camera_label=person-2-front"
+        ],
+        "costs": {
+          "subtotal": 29.92,
+          "shipping": 7.68,
+          "tax": 0.0,
+          "total": 37.6
+        },
+        "order": {
+          "order_id": "6b14427c5001cbf83700c1d5",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 29.92,
+            "shipping": 7.68,
+            "tax": 0.0,
+            "total": 37.6
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Foam Trucker Hat (OTTO Cap)",
+      "sent_back": [
+        "1) The shape still reads as a bell pepper or tomato, not a scotch bonnet. Redraw it squat and lantern-shaped, with 3-4 deep wrinkly lobes, a slightly pointed bottom tip and a dimpled top where the stem sits. Say 'not a bell pepper, not a tomato' again. 2) The pepper is tilted so the stem points down and to the right, which looks like it is upside down. Draw it upright in side view with the stem on top, curling slightly. 3) The heat sparks are thin and orange with no black outline. Make exactly 3 solid #F7C600 sparks with black (#111111) outlines, popping off the top. 4) The outlines on the pep",
+        "1) The pepper is still not convincingly a scotch bonnet. It is tall and narrow like a habanero or chili, not squat and lantern-shaped. Ask for 'side view, wider than tall, 3-4 deep wrinkled lobes, puckered, with a small pointed tip at the bottom; not a bell pepper, not a pumpkin, not a long chili'. 2) Remove the grey oval shadow under the pepper. It is a soft smudge that will print as a grey blob on the green hat; ask for 'no ground shadow'. 3) The body is orange-red, not the brand #D7261E. Specify a flat #D7261E body with a darker red (#9E1A14) for the cel shading. 4) The heat sparks are oran"
+      ],
+      "product_issues": [],
+      "total": 37.6,
+      "no": 8,
+      "director_note": "Pay this first, since it's needed by Jan 10. It's the only candidate across two hat briefs that actually reads as a scotch bonnet, so lock this art in for future pepper designs."
     }
   ],
   "feedback": []
