@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "pitch, inbox or testmail"
+        description: "pitch, inbox, testmail, or remake 2,3"
         default: pitch
 
 permissions:

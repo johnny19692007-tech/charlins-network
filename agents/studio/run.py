@@ -105,11 +105,51 @@ def inbox_cycle():
         pitch_cycle(only_requests=True)
 
 
+def remake(nos):
+    """Re-run existing pitches' designs through the current print shop (e.g. move them to Printify)."""
+    import io
+    import requests
+    from PIL import Image
+    from network import images
+    memory = Memory(AGENT)
+    pitches = []
+    for no in [int(n) for n in nos.split(",") if n.strip()]:
+        old = next((p for p in memory.data["pitches"] if p["no"] == no), None)
+        if not old:
+            print(f"no pitch #{no}"); continue
+        brief = dict(old["brief"])
+        art = Image.open(io.BytesIO(requests.get(old["production"]["print_file"], timeout=60).content)).convert("RGBA")
+        art = art.crop(art.getbbox())
+        shape = "tall/portrait" if art.height > art.width * 1.3 else "wide/landscape" if art.width > art.height * 1.3 else "square-ish"
+        brief["design_brief"] = brief.get("design_brief", "") + f" (EXISTING ARTWORK is {shape}: pick a product whose print area has that shape)"
+        brief["fulfillment"] = "pod"
+        print(f"▶ remake #{no} {brief['title']}")
+        try:
+            selection = producer.select(brief)
+            new_no = memory.next_pitch_no()
+            slug = f"{date.today():%Y%m%d}-{new_no}-{slugify(brief['title'])}-remake"
+            production = producer.produce(brief, images.to_png(art), slug, selection)
+        except Exception:
+            traceback.print_exc(); continue
+        pitch = {**{k: old.get(k) for k in ("title", "use", "why", "needed_by", "critic")}, "no": new_no,
+                 "date": date.today().isoformat(), "brief": brief, "production": production, "status": "pitched",
+                 "product": production.get("product_name"), "total": (production.get("costs") or {}).get("total"),
+                 "remake_of": no}
+        memory.add_pitch(pitch)
+        pitches.append(pitch)
+    if pitches:
+        mail.send(f"Charlin's Studio — {len(pitches)} remade pitch{'es' if len(pitches) > 1 else ''}",
+                  pitcher.render(pitches, "Same designs, new print shop — compare the prices."))
+
+
 def testmail():
     mail.send("Charlin's Studio — test email",
               "<p>If you can read this, digests will reach you. — Charlin's Studio</p>")
 
 
 if __name__ == "__main__":
-    mode = sys.argv[1] if len(sys.argv) > 1 else "pitch"
-    {"pitch": pitch_cycle, "inbox": inbox_cycle, "testmail": testmail}[mode]()
+    args = (sys.argv[1] if len(sys.argv) > 1 else "pitch").split()
+    if args[0] == "remake":
+        remake(args[1] if len(args) > 1 else "")
+    else:
+        {"pitch": pitch_cycle, "inbox": inbox_cycle, "testmail": testmail}[args[0]]()
