@@ -11,6 +11,18 @@ def system():
     return team.skill("design")
 
 
+HAT_WORDS = ("hat", "cap", "trucker", "snapback", "visor")
+
+
+HAT_NOTE = """THIS IS A HAT: the layout is one big centred illustration with exactly ONE short text line
+underneath (max 16 characters). Draw ONE large, simple, chunky subject that reads from across a
+room — no small details, no busy scenes. text_lines must have exactly 1 entry."""
+
+
+def is_hat(brief):
+    return any(w in (str(brief.get("product_search", "")) + " " + brief.get("title", "")).lower() for w in HAT_WORDS)
+
+
 def write_spec(brief, brand, revision_notes=None, shape="square"):
     p = f"""BRIEF: {json.dumps(brief)}
 BRAND: {json.dumps(brand)}
@@ -20,7 +32,10 @@ Return {{
  "text_lines": [{{"text": "EXACT WORDS", "color": "#hex", "size": "xl" | "l" | "m"}}],
  "text_position": "below" | "above" | "none"
 }}
-The print area on the real product is {shape} — compose for that shape."""
+The print area on the real product is {shape} — compose for that shape.
+{HAT_NOTE if is_hat(brief) else ""}
+A thick white die-cut outline is added around the whole illustration in code afterwards: don't ask
+the image model for an outer outline; spend the prompt on the subject's shape and colours."""
     return llm.ask_json(system(), p, model=team.WORKER)
 
 
@@ -59,9 +74,12 @@ def _safe_generate(prompt, seed):
 
 
 def compose(art, spec, brief, company, aspect):
-    return images.compose(art, spec.get("text_lines") or [], spec.get("text_position", "below"),
+    hat = is_hat(brief)
+    lines = (spec.get("text_lines") or [])[:1] if hat else (spec.get("text_lines") or [])
+    return images.compose(art, lines, "below" if hat else spec.get("text_position", "below"),
                           aspect, config.ROOT / "assets/fonts/Anton-Regular.ttf",
-                          logo_path=(config.ROOT / company["brand"]["logo_file"]) if brief.get("include_logo") else None)
+                          logo_path=(config.ROOT / company["brand"]["logo_file"]) if brief.get("include_logo") else None,
+                          stack=hat)
 
 
 def make(brief, company, revision_notes=None, aspect=1.0):

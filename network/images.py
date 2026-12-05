@@ -126,11 +126,12 @@ def _text_block(lines, width, font_path):
     return block
 
 
-def compose(art_png, lines, position, aspect, font_path, logo_path=None):
+def compose(art_png, lines, position, aspect, font_path, logo_path=None, stack=False):
     """Put the AI illustration and perfectly-spelled text together on a transparent canvas
     shaped exactly like the product's print area (aspect = width / height).
     If a logo is given it gets its own reserved zone (top-left), never overlapping art or text."""
-    out = _compose(art_png, lines, position, aspect, font_path, reserve_top=bool(logo_path and logo_path.exists()))
+    out = _compose(art_png, lines, position, aspect, font_path, reserve_top=bool(logo_path and logo_path.exists()),
+                   stack=stack)
     if not (logo_path and logo_path.exists()):
         return out
     canvas = Image.open(io.BytesIO(out)).convert("RGBA")
@@ -153,7 +154,28 @@ def compose(art_png, lines, position, aspect, font_path, logo_path=None):
 LOGO_ZONE = 0.16  # share of canvas height reserved at the top for the logo
 
 
-def _compose(art_png, lines, position, aspect, font_path, reserve_top=False):
+OUTLINE = 0.035  # die-cut outline width as a share of the art's longest side
+
+
+def outline(art, color=(255, 255, 255, 255), frac=OUTLINE):
+    """Thick solid outline around the whole illustration (like a die-cut sticker border).
+    Drawn in code so it is exactly right every time, whatever the image model did."""
+    from PIL import ImageFilter
+    w = max(4, int(max(art.size) * frac))
+    m = w * 3  # margin wide enough that the grown outline never touches the edge
+    big = Image.new("RGBA", (art.width + 2 * m, art.height + 2 * m), (0, 0, 0, 0))
+    big.alpha_composite(art, (m, m))
+    a = big.getchannel("A").point(lambda v: 255 if v > 100 else 0)
+    # fast dilation: blur then threshold, then a light blur for a smooth edge
+    grown = a.filter(ImageFilter.GaussianBlur(w * 0.6)).point(lambda v: 255 if v > 6 else 0)
+    grown = grown.filter(ImageFilter.GaussianBlur(1.2))
+    band = Image.new("RGBA", big.size, color)
+    band.putalpha(grown)
+    band.alpha_composite(big)
+    return band.crop(band.getbbox() or (0, 0, *band.size))
+
+
+def _compose(art_png, lines, position, aspect, font_path, reserve_top=False, stack=False):
     art = Image.open(io.BytesIO(art_png)).convert("RGBA")
     bbox = art.getbbox()
     if bbox:
@@ -162,16 +184,29 @@ def _compose(art_png, lines, position, aspect, font_path, reserve_top=False):
     W, H = (int(1024 * aspect), 1024) if aspect >= 1 else (1024, int(1024 / aspect))
     if reserve_top:  # lay everything out in the area below the logo zone, then place it there
         top = int(H * LOGO_ZONE)
-        inner = _compose(art_png, lines, position, W / (H - top), font_path)
+        inner = _compose(art_png, lines, position, W / (H - top), font_path, stack=stack)
         inner_img = Image.open(io.BytesIO(inner)).convert("RGBA").resize((W, H - top), Image.LANCZOS)
         full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         full.alpha_composite(inner_img, (0, top))
         return to_png(full)
+    art = outline(art)
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     has_text = font_path.exists() and position != "none" and lines
     if not has_text:
         art.thumbnail((int(W * 0.92), int(H * 0.92)))
         canvas.alpha_composite(art, ((W - art.width) // 2, (H - art.height) // 2))
+        return to_png(canvas)
+    if stack:  # hats: one big centred illustration, one line of text underneath
+        text = _text_block(lines[:1], int(min(W * 0.92, H * 1.8)), font_path)
+        if text and text.height > H * 0.2:
+            text = text.resize((int(text.width * H * 0.2 / text.height), int(H * 0.2)), Image.LANCZOS)
+        th = text.height if text else 0
+        pad = int(H * 0.03)
+        art.thumbnail((int(W * 0.92), H - th - pad * 3))
+        top = (H - (art.height + pad + th)) // 2
+        canvas.alpha_composite(art, ((W - art.width) // 2, top))
+        if text:
+            canvas.alpha_composite(text, ((W - text.width) // 2, top + art.height + pad))
         return to_png(canvas)
     if aspect >= 1.4:  # wide: art left, text right
         text = _text_block(lines, int(W * 0.5), font_path)
