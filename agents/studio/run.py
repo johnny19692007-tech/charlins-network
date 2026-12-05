@@ -142,6 +142,33 @@ def remake(nos):
                   pitcher.render(pitches, "Same designs, new print shop — compare the prices."))
 
 
+def resend(nos):
+    """Email past pitches again. Stickers are converted to the StickerApp print-file route."""
+    import io
+    import requests
+    from PIL import Image
+    from network import images
+    memory = Memory(AGENT)
+    out = []
+    for no in [int(n) for n in nos.split(",") if n.strip()]:
+        p = next((x for x in memory.data["pitches"] if x["no"] == no), None)
+        if not p:
+            print(f"no pitch #{no}"); continue
+        if producer.is_sticker(p["brief"]) and p["production"].get("route") != "bulk":
+            art = Image.open(io.BytesIO(requests.get(p["production"]["print_file"], timeout=60).content)).convert("RGBA")
+            art = art.crop(art.getbbox())
+            brief = dict(p["brief"]); brief["bulk_size_in"] = brief.get("bulk_size_in") or [3, 3]
+            sel = producer.select(brief)
+            p["production"] = {**producer.produce(brief, images.to_png(art), f"{p['date'].replace('-', '')}-{no}-sticker", sel),
+                               "quantity": p["production"].get("quantity")}
+            p["brief"], p["total"] = brief, None
+            memory.save()
+        out.append(p)
+    if out:
+        mail.send(f"Charlin's Studio — pitch{'es' if len(out) > 1 else ''} #{', #'.join(str(p['no']) for p in out)}",
+                  pitcher.render(out))
+
+
 def testmail():
     mail.send("Charlin's Studio — test email",
               "<p>If you can read this, digests will reach you. — Charlin's Studio</p>")
@@ -151,5 +178,7 @@ if __name__ == "__main__":
     args = (sys.argv[1] if len(sys.argv) > 1 else "pitch").split()
     if args[0] == "remake":
         remake(args[1] if len(args) > 1 else "")
+    elif args[0] == "resend":
+        resend(args[1] if len(args) > 1 else "")
     else:
         {"pitch": pitch_cycle, "inbox": inbox_cycle, "testmail": testmail}[args[0]]()
