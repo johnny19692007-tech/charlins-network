@@ -163,6 +163,17 @@ def fit_to_printfile(png, width, height):
     return to_png(canvas)
 
 
+def on_color(png, hex_color):
+    """Preview the transparent design on the product's color."""
+    art = Image.open(io.BytesIO(png)).convert("RGBA")
+    try:
+        bg = Image.new("RGBA", art.size, _hex(hex_color))
+    except Exception:
+        bg = Image.new("RGBA", art.size, (255, 255, 255, 255))
+    bg.alpha_composite(art)
+    return to_png(bg)
+
+
 def thumb(png, max_side=768):
     img = Image.open(io.BytesIO(png)).convert("RGBA")
     img.thumbnail((max_side, max_side))

@@ -42,7 +42,7 @@ def build_one(brief, company, memory):
     notes, png, review = None, None, {}
     for attempt in range(MAX_REVISIONS + 1):
         png, spec = designer.make(brief, company, notes)
-        review = critic.review(png, brief, company)
+        review = critic.review(png, brief, company, spec)
         print(f"  critic: {review.get('score')}/10 approve={review.get('approve')}")
         if review.get("approve"):
             break

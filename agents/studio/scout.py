@@ -3,6 +3,7 @@ Decides WHAT Charlin's needs next and writes a brief for each product."""
 import json
 from datetime import date
 from network import config, llm
+from .rules import DESIGN_RULES
 
 SYSTEM = """You are the creative director of Charlin's Studio, the design agent for Charlin's,
 a Jamaican jerk chicken startup run by two Bentley University students. You decide which
@@ -15,7 +16,9 @@ print + shipping). Do not re-pitch things that were already pitched unless John 
 Learn from John's feedback. Products must be printable on Printful (apparel, aprons, hats,
 stickers, kiss-cut sticker sheets, labels, posters, banners, totes, mugs, etc).
 
-Use web search when useful (food-truck merch that works, local event timing, what sells)."""
+Use web search when useful (food-truck merch that works, local event timing, what sells).
+
+"""+DESIGN_RULES
 
 
 def plan(company, memory_summary, requests, n):
@@ -37,9 +40,10 @@ Produce exactly {n} product briefs as JSON:
   "why": "2-3 sentences: the business reason and which event/deadline it serves",
   "needed_by": "YYYY-MM-DD or null",
   "printful_search": "one catalog keyword, e.g. 'apron', 'sticker', 'trucker hat', 'poster', 'tote'",
-  "preferred_color": "garment/product color if relevant",
+  "preferred_color": "product color name, e.g. black, white, yellow",
+  "product_color_hex": "#hex of that product color",
   "quantity": integer,
-  "design_brief": "detailed visual direction: layout, text on the design (exact wording), style, which brand colors",
+  "design_brief": "the ONE illustration to draw, the exact text lines (max 3), and which brand colors — must fit the design rules",
   "include_logo": true/false,
   "from_request": "request id or null"
 }}]}}"""

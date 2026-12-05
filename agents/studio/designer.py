@@ -5,6 +5,7 @@ typesets the exact text itself with a real font (Anton). Spelling is always perf
 """
 import json
 from network import config, images, llm
+from .rules import DESIGN_RULES
 
 SYSTEM = """You art-direct PRINT artwork for Charlin's (Jamaican jerk chicken brand).
 You write a prompt for an image model that draws the ILLUSTRATION ONLY, and you separately
@@ -14,7 +15,9 @@ Image prompt rules: flat vector / screen-print illustration, bold shapes, thick 
 limited palette using the brand hex colors, centered single subject, NO words, NO letters,
 NO numbers, NO logos, NO product mockup. Under 900 characters.
 Text rules: short and punchy (max 3 lines, max ~28 characters per line), spelled exactly as
-the brief asks. Use brand colors that read well on the product color."""
+the brief asks. Use brand colors that contrast with the product color (product_color_hex).
+
+"""+DESIGN_RULES
 
 
 def write_spec(brief, brand, revision_notes=None):
