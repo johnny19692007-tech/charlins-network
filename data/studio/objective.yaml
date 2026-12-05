@@ -1,8 +1,6 @@
-# One-off goals. Each runs on the first scheduled morning on/after its date, then is marked done.
-# Add more any time; the agent also does its normal Monday/Thursday pitches.
 objectives:
 - active: true
-  run_on_or_after: '2026-12-05'
+  run_on_or_after: '2026-12-06'
   pitches: 5
   min_score: 8
   allowed_products:
@@ -14,6 +12,10 @@ objectives:
     \ different \u2014 vary the illustration, layout, hat color and hat style (trucker, snapback, dad\
     \ cap...). Fun, detailed, full of character. Hats: quantity 2 each. Hats must be PRINTED (printed\
     \ trucker front panel, sublimation, DTF) \u2014 never embroidered.\n"
+  original_pitches: 5
+  carry_overs: 1
+  history:
+  - '2026-12-05: 0/5 pitches at 8+/10'
 - active: true
   run_on_or_after: 2026-12-06
   pitches: 3
