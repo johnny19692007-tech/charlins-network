@@ -66,7 +66,7 @@ def objective():
 MAX_CARRY_OVERS = 2
 
 
-def finish_objective(obj, result, made=0, made_titles=()):
+def finish_objective(obj, result, made=0, made_titles=(), outage=False):
     """Mark a goal done — or, if the run fell short, keep the shortfall active for the next morning
     (at most MAX_CARRY_OVERS times, so a goal that keeps failing doesn't run forever)."""
     import yaml
@@ -75,7 +75,13 @@ def finish_objective(obj, result, made=0, made_titles=()):
         o = data["objectives"][obj["_index"]]
         need = int(o.get("pitches", 0)) - made
         carried = int(o.get("carry_overs", 0))
-        if need > 0 and carried < MAX_CARRY_OVERS:
+        if need > 0 and outage:  # not the goal's fault: keep it due, don't use up a carry-over
+            o["pitches"] = need
+            if made_titles:
+                o["focus"] = (o.get("focus") or "").rstrip() + (
+                    f"\nALREADY MADE: {', '.join(made_titles)}. Make the remaining {need}.")
+            print(f"[director] goal short by {need} because of the image outage — still due")
+        elif need > 0 and carried < MAX_CARRY_OVERS:
             o.setdefault("original_pitches", o.get("pitches"))
             o["pitches"] = need
             o["carry_overs"] = carried + 1
@@ -165,7 +171,10 @@ def check_product(brief, selection):
     pick = selection["pick"]
     want = (brief.get("product_search") or "").lower().rstrip("s")
     name = (pick.get("product_name", "") + " " + pick.get("variant_name", "")).lower()
-    if want and want.split()[-1] not in name:
+    same = [{"hat", "cap", "trucker", "snapback", "visor"}, {"shirt", "tee", "t-shirt"}]
+    last = want.split()[-1] if want else ""
+    group = next((g for g in same if last in g), {last})
+    if want and not any(w in name for w in group):
         errs.append(f"picked '{pick.get('product_name')}' but the brief wants a {want}")
     if int(pick.get("quantity") or 0) != int(brief.get("quantity") or 0):
         errs.append(f"quantity {pick.get('quantity')} but the brief says {brief.get('quantity')}")

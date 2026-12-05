@@ -15,12 +15,14 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 
-from network import bus, config, mail, printful, printify
+import threading
+from network import bus, config, images, mail, printful, printify
 from network.memory import Memory
 from . import critic, designer, director, inbox, pitcher, producer, team
 
 AGENT = "studio"
 MAX_REVISIONS = 2
+IMAGE_QUOTA_HIT = threading.Event()  # set when the free image allowance runs out mid-run
 MAX_WORKERS = int(config.env("STUDIO_WORKERS", "5"))  # products built at the same time
 
 
@@ -119,6 +121,10 @@ def build_batch(briefs, company, rejected, min_score, revisions):
             b = futures[f]
             try:
                 r = f.result()
+            except images.ImageQuotaError as e:
+                IMAGE_QUOTA_HIT.set()
+                r = None
+                print(f"[{b.get('title', '')[:24]}] stopped: {e}")
             except Exception as e:
                 traceback.print_exc()  # one failed product shouldn't kill the digest
                 r = None
@@ -151,6 +157,7 @@ def pitch_cycle(only_requests=False):
     # Haiku web research only for regular pitch days: goal days have a fixed internal brief
     notes = {} if (only_requests or obj) else director.research(company)
     rejected, results, avoid = [], [], []
+    IMAGE_QUOTA_HIT.clear()
     for rnd in range(3 if obj else 1):                                    # objective: replace failures
         need = n - len(results)
         if need <= 0:
@@ -163,6 +170,9 @@ def pitch_cycle(only_requests=False):
             avoid.append({"title": b.get("title"), "product": b.get("product_search"),
                           "result": "passed" if r else "failed"})
         print(f"[director] round {rnd + 1}: {len(results)}/{n} passed")
+        if IMAGE_QUOTA_HIT.is_set():
+            print("[director] free image allowance used up (resets 00:00 UTC) — stopping; the rest waits for the next run")
+            break
     results = results[:n]
 
     pitches = []
@@ -175,10 +185,12 @@ def pitch_cycle(only_requests=False):
         if p["production"].get("order"):
             bus.post("studio.order_drafted", AGENT, {"no": p["no"], **p["production"]["order"], "title": p["title"]})
 
-    review = director.verify(pitches, rejected)                          # Opus verifies + writes lessons
+    quota = IMAGE_QUOTA_HIT.is_set()
+    # Opus verifies + writes lessons (no lessons from an outage: nothing to learn about design)
+    review = director.verify(pitches, [] if quota else rejected) if (pitches or not quota) else {"notes": {}}
     if obj:
         team.finish_objective(obj, f"{len(pitches)}/{n} pitches at {min_score}+/10", len(pitches),
-                              [f"{p['title']} ({p.get('product')})" for p in pitches])
+                              [f"{p['title']} ({p.get('product')})" for p in pitches], outage=quota)
     for p in pitches:
         p["director_note"] = (review.get("notes") or {}).get(str(p["no"]))
     memory.save()
@@ -295,6 +307,8 @@ def scheduled():
             break
         pitch_cycle()
         ran = True
+        if IMAGE_QUOTA_HIT.is_set():
+            break
     if date.today().weekday() in (0, 3) and not ran:
         pitch_cycle()
     elif not ran:

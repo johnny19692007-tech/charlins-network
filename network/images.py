@@ -9,6 +9,10 @@ from . import config
 import requests
 
 
+class ImageQuotaError(RuntimeError):
+    """Cloudflare's free daily image allowance is used up (resets 00:00 UTC). Retrying is pointless."""
+
+
 def generate(prompt, size="1024x1024", transparent=True, _retry=False, seed=None):
     """Returns PNG bytes. Free: Cloudflare Workers AI (Flux) + local background removal."""
     if config.OFFLINE_IMAGES:
@@ -24,6 +28,8 @@ def generate(prompt, size="1024x1024", transparent=True, _retry=False, seed=None
                        ("raw", ""), ("meat", "chicken"), ("blood", ""), ("skin", "surface"), ("bare", ""), ("juicy", "")):
             safe = re.sub(w, rep, safe, flags=re.I)
         return generate("Family-friendly cartoon food illustration. " + safe, size, transparent, _retry=True, seed=seed)
+    if r.status_code == 429 or "daily free allocation" in r.text:
+        raise ImageQuotaError(f"Cloudflare free daily image allowance used up: {r.text[:200]}")
     if r.status_code >= 400:
         raise RuntimeError(f"Cloudflare image {r.status_code}: {r.text[:300]}")
     img = Image.open(io.BytesIO(base64.b64decode(r.json()["result"]["image"]))).convert("RGBA")

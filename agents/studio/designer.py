@@ -51,6 +51,8 @@ def _candidate_arts(prompt, brief):
 def _safe_generate(prompt, seed):
     try:
         return images.generate(prompt, seed=seed)
+    except images.ImageQuotaError:
+        raise  # stop the whole run, see run.pitch_cycle
     except Exception as e:
         print(f"[designer] image failed: {e}")
         return None
