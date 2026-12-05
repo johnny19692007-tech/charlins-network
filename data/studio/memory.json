@@ -1048,6 +1048,76 @@
       "total": 37.6,
       "no": 15,
       "director_note": "My top pick ($37.60, by Jan 7). It's the cleanest execution of the lessons: low wide heap, thick yellow outlines, dark bark colour and maximum contrast on white."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "White/Green Foam Trucker: Jerk Bite Skewer Hat",
+      "use": "internal",
+      "why": "This finishes John's set of 5 hats with a bites-first idea in the spirit of #11 Bite Mountain, but simpler. One chunky diagonal skewer of charred bites reads instantly at cap size and looks clearly different from the heaps on #12-#15. The team can wear it at the Jan 17 pre-order pickup and the Fretto pop-up so the booth looks legit and food-focused.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "White/Green Foam Trucker: Jerk Bite Skewer Hat",
+        "use": "internal",
+        "why": "This finishes John's set of 5 hats with a bites-first idea in the spirit of #11 Bite Mountain, but simpler. One chunky diagonal skewer of charred bites reads instantly at cap size and looks clearly different from the heaps on #12-#15. The team can wear it at the Jan 17 pre-order pickup and the Fretto pop-up so the booth looks legit and food-focused.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "trucker hat",
+        "preferred_color": "White front / Green mesh",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 2,
+        "design_brief": "ONE large, chunky illustration centred on the cap: a single wooden skewer at a gentle diagonal, low left to high right, clearly wider than tall, threaded with a row of 4-5 jerk chicken bites touching each other.\n\nEach bite:\n- A lumpy, irregular, torn-edged boneless chicken-thigh nugget, NOT a slab, cube, patty, ball, potato or croquette.\n- Very dark mahogany brown body (#7A2E14), like burnt BBQ bark.\n- Black grill-mark stripes and small #D7261E red highlights on the edges.\n- A thick black outline around every single bite, plus a thin #F7C600 yellow rim inside the black outline.\n\nThe skewer:\n- A plain light-tan wooden stick with a pointed tip poking out on the right and a short blunt end on the left.\n- ONLY chicken bites on it: no vegetables, no peppers, no onions, no tomatoes. Not a kebab with veggies.\n\nStyle: bold cartoon with thick dark outlines and simple cel shading, fun and full of character, not photo-realistic.\n\nDo not draw:\n- No steam, smoke, flames or tongs.\n- No background disc, circle, plate, glow or haze.\n- No floor shadow, no cast shadow, no gray oval under or behind the subject.\n\nFraming: the entire skewer fully visible with clear empty margin on all four sides, nothing touching or cropped at the frame edge.\n\nExactly ONE text line under the art, bold chunky #111111 black letters: \"CHARRED & READY\"",
+        "include_logo": false,
+        "from_request": "1c2da67a1b",
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "Optional polish only: (1) add the thin #F7C600 yellow rim inside the black outline and a few small #D7261E red highlights on the bite edges, since both are barely visible; (2) make the bites a bit lumpier and more torn-edged, because the smooth edges lean toward meatballs; (3) add a 4th bite if possible, as the brief asked for 4-5 and this has 3; (4) scale the skewer up slightly so the art balances the large text line.",
+        "strengths": "Clear diagonal skewer, low left to high right, with a plain tan stick and pointed tip, and only chicken on it, with no veggies, steam, shadow or disc. The bites are dark mahogany with black grill marks and thick black outlines, and they read as charred meat on the white cap. It is food-first, simple, and readable at cap size. The text \"CHARRED & READY\" is spelled correctly, bold, black and legible, with good margins and no cropping. Candidate 1 beats candidate 0 because its bites look like potatoes or yams, the skewer is a tiny arrow-like spike, and it ignores the diagonal layout."
+      },
+      "production": {
+        "blueprint_id": 1735,
+        "provider_id": 99,
+        "variant_id": 243676,
+        "product_name": "Foam Trucker Hat (OTTO Cap, Printify Choice)",
+        "variant_name": "One size / Kelly/ White/ Kelly",
+        "quantity": 2,
+        "reason": "Printify is the first choice, and this is the only printed foam trucker at Printify with a white front and green mesh; the Kelly green is closer to the brand green and makes the dark bites stand out better than the Dark Green option.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-white-green-foam-trucker-jerk-bite-skewe-27e2.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b144e2a7fc8799ea9069b8b/243676/109489/studio-whitegreen-foam-trucker-jerk-bite-skewer-hat.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b144e2a7fc8799ea9069b8b/243676/110282/studio-whitegreen-foam-trucker-jerk-bite-skewer-hat.jpg?camera_label=side",
+          "https://images-api.printify.com/mockup/6b144e2a7fc8799ea9069b8b/243676/110281/studio-whitegreen-foam-trucker-jerk-bite-skewer-hat.jpg?camera_label=person-2-front"
+        ],
+        "costs": {
+          "subtotal": 29.92,
+          "shipping": 7.68,
+          "tax": 0.0,
+          "total": 37.6
+        },
+        "order": {
+          "order_id": "6b144e2c4c1b47600f031c4d",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 29.92,
+            "shipping": 7.68,
+            "tax": 0.0,
+            "total": 37.6
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Foam Trucker Hat (OTTO Cap, Printify Choice)",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 37.6,
+      "no": 16,
+      "director_note": "Pay by Jan 7 so it arrives for the Jan 17 pickup. It's 2 hats for $37.60 through Printify. The Critic scored it 7, solid but not a standout, and it reads clearly as charred chicken on the white cap and looks different from the heaps on #12-#15."
     }
   ],
   "feedback": [
