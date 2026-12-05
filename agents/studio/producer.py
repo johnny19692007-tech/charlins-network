@@ -35,8 +35,7 @@ PRINTIFY_TOOLS = [
 
 # Bulk shops: no ordering API for new designs, so John uploads the file (2 minutes).
 BULK_SHOPS = {
-    "sticker": [("StickerApp — die cut stickers", "https://stickerapp.com/custom-stickers/die-cut-stickers"),
-                ("Sticker Mule — economy stickers", "https://www.stickermule.com/products/economy-stickers")],
+    "sticker": [("Order at StickerApp — die cut stickers", "https://stickerapp.com/custom-stickers/die-cut-stickers")],
     "label": [("StickerApp — labels", "https://stickerapp.com/custom-labels"),
               ("Sticker Mule — roll labels", "https://www.stickermule.com/products/roll-labels")],
     "flyer": [("Sticker Mule — flyers", "https://www.stickermule.com/products/flyers"),
@@ -44,7 +43,16 @@ BULK_SHOPS = {
 }
 
 
+def is_sticker(brief):
+    text = " ".join(str(brief.get(k, "")) for k in ("title", "product_search", "printful_search", "bulk_kind")).lower()
+    return "sticker" in text
+
+
 def route(brief):
+    # John's rule: stickers ALWAYS go to StickerApp (print file + link), never print-on-demand.
+    if is_sticker(brief):
+        brief["fulfillment"], brief["bulk_kind"] = "bulk", "sticker"
+        return "bulk"
     if brief.get("fulfillment") == "bulk":
         return "bulk"
     if config.PRINTIFY_TOKEN:

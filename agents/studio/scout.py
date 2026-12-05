@@ -16,7 +16,7 @@ print + shipping). Do not re-pitch things that were already pitched unless John 
 Learn from John's feedback. Printful is print-on-demand, so each unit is priced like a single
 item (a sticker is about $2-3, a tote $15-20). Keep quantities small and purposeful (giveaway
 runs of 15-50, internal items 1-4) unless John asks for more.
-FULFILLMENT: stickers, labels and flyers in quantities of 50+ go "bulk" (bulk print shops are
+FULFILLMENT: stickers ALWAYS go "bulk" (StickerApp), any quantity. Labels and flyers in quantities of 50+ go "bulk" (bulk print shops are
 5-10x cheaper per piece; e.g. ~100 3" die-cut stickers ≈ $70-90). Everything else, and small runs, goes "pod". Products must be printable on Printful (apparel, aprons, hats,
 stickers, kiss-cut sticker sheets, labels, posters, banners, totes, mugs, etc).
 
