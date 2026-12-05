@@ -1010,6 +1010,131 @@
       "total": 37.6,
       "no": 16,
       "director_note": "Pay by Jan 7 so it arrives for the Jan 17 pickup. It's 2 hats for $37.60 through Printify. The Critic scored it 7, solid but not a standout, and it reads clearly as charred chicken on the white cap and looks different from the heaps on #12-#15."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Bite Pile Die-Cut Sticker: Charred & Ready",
+      "use": "giveaway",
+      "why": "This remixes John's loved #6 bite pile and #12 grill-marked bites into a cheap bulk giveaway that crew can slap on every bag at the Jan 17 Copley North pickup and hand out at the Jan 31 Fretto pop-up. Each sticker sends people to @charlinsjerk and pre-orders, and builds the follower and sales numbers judges want for the Feb 4 E-Hub pitch. Stickers can't arrive in time for the Dec 7 hand-outs, so this run targets January and stays evergreen.",
+      "needed_by": "2027-01-12",
+      "brief": {
+        "title": "Bite Pile Die-Cut Sticker: Charred & Ready",
+        "use": "giveaway",
+        "why": "This remixes John's loved #6 bite pile and #12 grill-marked bites into a cheap bulk giveaway that crew can slap on every bag at the Jan 17 Copley North pickup and hand out at the Jan 31 Fretto pop-up. Each sticker sends people to @charlinsjerk and pre-orders, and builds the follower and sales numbers judges want for the Feb 4 E-Hub pitch. Stickers can't arrive in time for the Dec 7 hand-outs, so this run targets January and stays evergreen.",
+        "needed_by": "2027-01-12",
+        "fulfillment": "bulk",
+        "bulk_kind": "sticker",
+        "bulk_size_in": [
+          3,
+          3
+        ],
+        "bulk_est_total": 75,
+        "preferred_color": "white vinyl (transparent background, die-cut)",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 50,
+        "design_brief": "ONE illustration: a loose, low, wide heap of 5-7 charred jerk chicken bites, clearly wider than tall, with a flat-ish top and no point or swirl. Draw the entire pile fully visible, with a natural rounded base and clear empty margin on all four sides; nothing should be cropped. Each bite is a lumpy, irregular, torn-edged boneless chicken-thigh nugget, not a slab, cube, patty, ball, potato or tomato. Colour the bodies very dark mahogany brown like burnt BBQ bark (#7A2E14), with black grill-mark stripes, small #D7261E highlights only on the edges, and a THICK #F7C600 yellow outline plus a thick black outline around every single bite. For character, tuck one small scotch bonnet pepper against the side of the heap: squat, wrinkly, lantern-shaped, #D7261E red with a short green #0E8A3A stem, side view, not a jalape\u00f1o, pumpkin, tomato or bell pepper. Add 3-4 short chunky black-outlined yellow sizzle-spark marks popping off the top edges. No steam, no smoke, no flames under the pile. Use bold cartoon style with thick dark outlines and simple cel shading. Don't add a background disc, circle, plate or glow, and no floor shadow, cast shadow or gray oval under the subject. Text below the art, black #111111 bold block letters: line 1 \"CHARLIN'S\", line 2 \"CHARRED & READY\". Generate 4-5 candidates.",
+        "include_logo": true,
+        "from_request": "caba712f8e",
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 2,
+        "score": 7,
+        "approve": true,
+        "issues": "Minor fixes if a retry happens: (1) recolour the scotch bonnet to #D7261E red, since it reads orange-yellow now. (2) Remove the tiny steam wisps by the pepper, because the brief says no steam. (3) The bites lean toward dates or prunes, so add black grill-mark stripes and a thicker yellow #F7C600 outline around each bite to make them read as charred chicken. (4) Swap the small orange flecks for the 3-4 chunky yellow sizzle-spark marks the brief asked for.",
+        "strengths": "It is the only candidate that follows the brief's shape: a low, wide heap, wider than tall, with a flat-ish top and no swirl, fully visible with clear margin. The bites are lumpy, irregular and very dark mahogany with thick black outlines, so they won't look like orange steak slabs. The pepper is squat and lantern-shaped in side view with a green stem, and it sits against the side of the pile. There is no gray floor shadow, no background disc and no flames. The text is exact, bold and legible in #111111, and the rooster logo sits cleanly in its own zone. The heavy outlines and the dark pile on white should print well as a die-cut sticker."
+      },
+      "production": {
+        "route": "bulk",
+        "product_name": "3\" \u00d7 3\" stickers (bulk)",
+        "variant_name": "print-ready PNG, 300 DPI",
+        "quantity": 50,
+        "mockups": [
+          "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-bite-pile-die-cut-sticker-charred-ready-73d0.png"
+        ],
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-bite-pile-die-cut-sticker-charred-ready-73d0.png",
+        "costs": {
+          "total": 75
+        },
+        "shops": [
+          [
+            "Order at StickerApp \u2014 die cut stickers",
+            "https://stickerapp.com/custom-stickers/die-cut-stickers"
+          ]
+        ],
+        "order": null
+      },
+      "status": "pitched",
+      "product": "3\" \u00d7 3\" stickers (bulk)",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 75,
+      "no": 17,
+      "director_note": "Pay by mid-December to hit Jan 12. This goes to StickerApp only: email the 300 DPI die-cut file with the StickerApp link. It's the strongest heap yet at about $1.50 a sticker, but check that the dark pile isn't cropped by the die-cut line on the proof."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Crew Tote: 1 LB of Char",
+      "use": "internal",
+      "why": "Pickup-day crew need something to carry the 1 lb pouches, change and supplies at the Jan 17 Copley North pickup and the Jan 31 pop-up. A bite-pile tote makes the crew look legit and turns every carry into a walking ad. It continues John's loved #6/#12 food-led look on a practical item that doesn't need hanging, unlike the passed banner.",
+      "needed_by": "2027-01-10",
+      "brief": {
+        "title": "Crew Tote: 1 LB of Char",
+        "use": "internal",
+        "why": "Pickup-day crew need something to carry the 1 lb pouches, change and supplies at the Jan 17 Copley North pickup and the Jan 31 pop-up. A bite-pile tote makes the crew look legit and turns every carry into a walking ad. It continues John's loved #6/#12 food-led look on a practical item that doesn't need hanging, unlike the passed banner.",
+        "needed_by": "2027-01-10",
+        "fulfillment": "pod",
+        "product_search": "tote",
+        "preferred_color": "white",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 3,
+        "design_brief": "ONE illustration: a big, fun, low, wide heap of 5-7 charred jerk chicken bites, clearly wider than tall, with a flat-ish top and no point or swirl. Draw the entire pile fully visible, with a natural rounded base and clear empty margin on all sides; nothing should touch or be cropped at the frame edge. Each bite is a lumpy, irregular, torn-edged boneless chicken-thigh nugget, not a slab, cube, patty, ball, potato or croquette. Colour the bodies very dark mahogany brown like burnt BBQ bark (#7A2E14), darker than the outline, with bold black grill-mark stripes and small #D7261E highlights on the edges. Give every single bite a thick #F7C600 yellow outline plus a thick black outline. For personality, add 2 small chunky cartoon flame licks in #F7C600 and #D7261E with thick black outlines, peeking from the base of the heap like it just came off the grill. No steam, no smoke wisps, no tongs. Use bold cartoon style, thick dark outlines and simple cel shading, with no photo-realism. Don't add a background disc, circle, plate or glow, and no floor shadow, cast shadow or gray oval under the subject. Text below the art, black #111111 heavy block letters: line 1 \"1 LB OF CHAR\". Generate 4-5 candidates.",
+        "include_logo": true,
+        "from_request": "caba712f8e",
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "",
+        "strengths": "Candidate 0 is the better of the two. It has no gray oval floor shadow, which is a recurring failure, and candidate 1 has a clear gray oval under the pile. The heap reads as lumpy, torn-edged charred chicken bites with black grill marks and dark mahogany bodies. It is not a poop-emoji swirl, and the bites are not smooth potatoes or meatballs. The whole pile is visible with margin on all sides, and the base is rounded. The two flame licks in yellow, orange and red with black outlines sit at the base and add personality. The text '1 LB OF CHAR' is spelled correctly, in heavy black block letters, large and very readable on a white tote. The black outlines and dark bodies contrast well on the white product color. The layout is simple and print-safe, and the logo sits in its own top-left zone without touching the text. Minor, non-blocking notes: the yellow outline around each bite is not very visible, the pile is somewhat tall and could be wider, and the flames are small, but none of these block approval."
+      },
+      "production": {
+        "blueprint_id": 609,
+        "provider_id": 99,
+        "variant_id": 71926,
+        "product_name": "Organic Canvas Tote Bag (Econscious)",
+        "variant_name": "One size / Natural",
+        "quantity": 3,
+        "reason": "Provider 99 doesn't offer white for this blueprint (only Black, Natural, Navy), so Natural is the lightest, closest match to the white preference and suits the yellow-outlined bite heap, and variant 71926 is confirmed in get_variants for this provider.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-crew-tote-1-lb-of-char-189a.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b14551119c67176a40a01ac/71926/13780/studio-crew-tote-1-lb-of-char.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b14551119c67176a40a01ac/71926/13784/studio-crew-tote-1-lb-of-char.jpg?camera_label=back",
+          "https://images-api.printify.com/mockup/6b14551119c67176a40a01ac/71926/13787/studio-crew-tote-1-lb-of-char.jpg?camera_label=flatlay"
+        ],
+        "costs": {
+          "subtotal": 62.07,
+          "shipping": 10.15,
+          "tax": null,
+          "total": 72.22,
+          "estimate": true
+        },
+        "order": null,
+        "printify_product_id": "6b14551119c67176a40a01ac"
+      },
+      "status": "pitched",
+      "product": "Organic Canvas Tote Bag (Econscious)",
+      "sent_back": [],
+      "product_issues": [
+        "variant_id 73426 is not offered by print provider 99 for blueprint 609; pick a variant_id from get_variants for that provider"
+      ],
+      "total": 72.22,
+      "no": 18,
+      "director_note": "Order this first since it's needed by Jan 10. The product is already in Printify; place the order yourself, and only candidate 0 (no floor shadow). At about $24 a tote it's pricey for crew gear, so 2 may be enough if budget is tight."
     }
   ],
   "feedback": [
@@ -1048,6 +1173,18 @@
       "pitch_no": 10,
       "verdict": "pass",
       "text": "Neither Idea I like"
+    },
+    {
+      "date": "2026-12-05",
+      "pitch_no": 12,
+      "verdict": "love",
+      "text": "I like 12"
+    },
+    {
+      "date": "2026-12-05",
+      "pitch_no": null,
+      "verdict": "feedback",
+      "text": "I think all of these ideas are too boring and the hat needs some personality. You can keep it relatively simple while adding a lot of character. Make them fun."
     }
   ]
 }
