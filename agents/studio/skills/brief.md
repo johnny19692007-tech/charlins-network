@@ -20,3 +20,8 @@ matching hat), design it once — give the second brief "reuse_design_of": "<the
 title>". The approved artwork is re-laid-out for the second product's shape and re-checked by the
 Critic. Only do this when the products are meant to match; if John asks for every design to be
 different, leave it null.
+
+## REUSING A PAST DESIGN
+When John likes a past pitch and wants it on another product, bigger or cleaner ("I like 19, put it on the
+trucker"), set "reuse_pitch": 19 and keep the design_brief about that same artwork. Do NOT redraw it from
+scratch — he liked THAT drawing. A fresh design only if he asks for changes to the drawing itself.

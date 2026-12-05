@@ -70,7 +70,7 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
     notes, png, art, spec, review, sent_back = None, None, None, None, {}, []
     if reuse:                                                        # matching set: no new images
         spec, art = reuse["spec"], reuse["art"]
-        png = designer.compose(art, spec, brief, company, aspect)
+        png = reuse.get("png") or designer.compose(art, spec, brief, company, aspect)
         review = critic.review(png, brief, company, spec, min_score)
         team.log(t, f"critic {review.get('score')}/10 {'PASS' if review.get('approve') else 'FAIL'} (reused art)")
         if not review.get("approve"):
@@ -110,11 +110,31 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
             "_art": art, "_spec": spec}
 
 
+def past_art(no):
+    """A past pitch's finished artwork (from its print file), trimmed so it fills the new product's
+    print area as large as possible. Used when John says "I like #19, put it on the trucker"."""
+    import io
+    import requests
+    from PIL import Image
+    try:
+        old = next(p for p in Memory(AGENT).data["pitches"] if p["no"] == int(no))
+        im = Image.open(io.BytesIO(requests.get(old["production"]["print_file"], timeout=60).content)).convert("RGBA")
+        im = im.crop(im.getbbox())
+        spec = (old.get("brief") or {}).get("_spec") or {"text_lines": [], "text_position": "none",
+                                                          "image_prompt": old["title"]}
+        print(f"[reuse] #{no} artwork loaded ({im.width}x{im.height})")
+        return {"art": im, "spec": spec, "png": images.to_png(im)}
+    except Exception as e:
+        print(f"[reuse] #{no} artwork not available: {e}")
+        return None
+
+
 def build_batch(briefs, company, rejected, min_score, revisions):
     """Build every brief in parallel. Briefs that reuse another brief's design wait for it to pass,
     then re-lay-out its approved art (no new images, no new design rounds)."""
     by_title = {b["title"].lower(): b for b in briefs}
-    first = [b for b in briefs if not (b.get("reuse_design_of") and str(b["reuse_design_of"]).lower() in by_title)]
+    first = [b for b in briefs if not (b.get("reuse_design_of") and str(b["reuse_design_of"]).lower() in by_title)
+             or b.get("reuse_pitch")]
     second = [b for b in briefs if b not in first]
     done = {}
 
@@ -123,6 +143,8 @@ def build_batch(briefs, company, rejected, min_score, revisions):
         for b in wave:
             src = done.get(str(b.get("reuse_design_of") or "").lower())
             reuse = {"art": src["_art"], "spec": src["_spec"]} if src and src.get("_art") else None
+            if b.get("reuse_pitch"):
+                reuse = past_art(b["reuse_pitch"]) or reuse
             futures[pool.submit(build_one, b, company, rejected, min_score, revisions, reuse)] = b
         for f in as_completed(futures):
             b = futures[f]
