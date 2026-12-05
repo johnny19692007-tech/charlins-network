@@ -70,10 +70,15 @@ def get_variants(blueprint_id, provider_id):
 
 
 def print_area(blueprint_id, provider_id, variant_id):
-    for v in get_variants(blueprint_id, provider_id):
-        if v["variant_id"] == variant_id and v["print_area"]:
-            return v["print_area"]
-    raise RuntimeError("variant has no print area")
+    """Look through ALL variants (get_variants only shows the worker the first 60)."""
+    r = _get(f"/catalog/blueprints/{blueprint_id}/print_providers/{provider_id}/variants.json")
+    vs = r.get("variants", [])
+    v = next((x for x in vs if x["id"] == variant_id), None) or (vs[0] if vs else None)
+    phs = (v or {}).get("placeholders") or []
+    ph = next((p for p in phs if p.get("position") in ("front", "default")), phs[0] if phs else None)
+    if not ph:
+        raise RuntimeError("variant has no print area")
+    return {"position": ph["position"], "width": ph["width"], "height": ph["height"]}
 
 
 def create_product(title, blueprint_id, provider_id, variant_id, position, image_url):
