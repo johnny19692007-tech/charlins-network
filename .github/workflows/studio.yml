@@ -1,0 +1,72 @@
+name: Charlin's Studio agent
+
+on:
+  schedule:
+    - cron: "17 13 * * 1,4"   # Mon + Thu ~8:17am Boston (winter): full pitch digest
+    - cron: "7 * * * *"       # every hour: read John's emails
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "pitch or inbox"
+        default: pitch
+
+permissions:
+  contents: write              # agent commits its memory + designs back to the repo
+
+concurrency:
+  group: studio
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Cache Real-ESRGAN upscaler
+        uses: actions/cache@v4
+        with:
+          path: tools/realesrgan
+          key: realesrgan-ncnn-20220424
+      - name: Install Real-ESRGAN upscaler (CPU, software Vulkan)
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q mesa-vulkan-drivers libvulkan1 libgomp1 >/dev/null
+          if [ ! -x tools/realesrgan/realesrgan-ncnn-vulkan ]; then
+            mkdir -p tools/realesrgan && cd tools/realesrgan
+            curl -sSL -o esr.zip https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip
+            unzip -q esr.zip && rm -f esr.zip *.jpg *.mp4 && chmod +x realesrgan-ncnn-vulkan
+          fi
+      - name: Run Studio
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL_DIRECTOR: ${{ vars.MODEL_DIRECTOR }}
+          MODEL_HELPER: ${{ vars.MODEL_HELPER }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
+          PRINTFUL_STORE_ID: ${{ secrets.PRINTFUL_STORE_ID }}
+          AGENT_GMAIL_USER: ${{ secrets.AGENT_GMAIL_USER }}
+          AGENT_GMAIL_APP_PASSWORD: ${{ secrets.AGENT_GMAIL_APP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          SHIP_NAME: ${{ secrets.SHIP_NAME }}
+          SHIP_ADDRESS1: ${{ secrets.SHIP_ADDRESS1 }}
+          SHIP_CITY: ${{ secrets.SHIP_CITY }}
+          SHIP_STATE: ${{ secrets.SHIP_STATE }}
+          SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "7 * * * *" ]; then MODE=inbox; else MODE=pitch; fi
+          fi
+          python -m agents.studio.run "$MODE"
+      - name: Save memory
+        if: always()
+        run: |
+          git config user.name "charlins-studio-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git pull --rebase -q || true
+          git add data
+          if ! git diff --cached --quiet; then git commit -m "studio: update memory" && git push; fi

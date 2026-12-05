@@ -1,0 +1,97 @@
+"""Charlin's Studio — the design & merch agent.
+
+  python -m agents.studio.run pitch   # scheduled: plan, design, produce, email digest
+  python -m agents.studio.run inbox   # hourly: read John's emails; if he asked for something, pitch it now
+"""
+import re
+import sys
+import traceback
+from datetime import date
+
+from network import bus, config, mail, printful
+from network.memory import Memory
+from . import critic, designer, inbox, pitcher, producer, scout
+
+AGENT = "studio"
+MAX_REVISIONS = 2
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
+
+
+def sync_order_status(memory):
+    """Learn which drafts John paid for (Printful order moved past 'draft')."""
+    if config.OFFLINE_PRINTFUL:
+        return
+    for p in memory.data["pitches"]:
+        oid = (p.get("production") or {}).get("order", {}) or {}
+        oid = oid.get("order_id")
+        if oid and p.get("status") in ("pitched", None):
+            try:
+                st = printful.order_status(oid)
+            except Exception:
+                continue
+            if st != "draft":
+                p["status"] = "paid" if st != "canceled" else "canceled"
+                bus.post("studio.order_paid", AGENT, {"pitch_no": p["no"], "order_id": oid, "status": st})
+    memory.save()
+
+
+def build_one(brief, company, memory):
+    notes, png, review = None, None, {}
+    for attempt in range(MAX_REVISIONS + 1):
+        png, spec = designer.make(brief, company, notes)
+        review = critic.review(png, brief, company)
+        print(f"  critic: {review.get('score')}/10 approve={review.get('approve')}")
+        if review.get("approve"):
+            break
+        notes = review.get("issues")
+    no = memory.next_pitch_no()
+    slug = f"{date.today():%Y%m%d}-{no}-{slugify(brief['title'])}"
+    production = producer.produce(brief, png, slug)
+    pitch = {"no": no, "date": date.today().isoformat(), "title": brief["title"], "use": brief["use"],
+             "why": brief["why"], "needed_by": brief.get("needed_by"), "brief": brief,
+             "critic": review, "production": production, "status": "pitched",
+             "product": production.get("product_name"),
+             "total": (production.get("costs") or {}).get("total")}
+    memory.add_pitch(pitch)
+    bus.post("studio.pitch", AGENT, {"no": no, "title": brief["title"], "total": pitch["total"]})
+    if production.get("order"):
+        bus.post("studio.order_drafted", AGENT, {"no": no, **production["order"], "title": brief["title"]})
+    return pitch
+
+
+def pitch_cycle(only_requests=False):
+    company = config.company()
+    memory = Memory(AGENT)
+    sync_order_status(memory)
+    reqs = bus.read("studio.request", unhandled_by=AGENT)
+    req_view = [{"id": r["id"], "text": r["payload"]["text"]} for r in reqs]
+    n = max(len(reqs), 1) if only_requests else max(config.PITCHES_PER_DIGEST, len(reqs))
+    briefs = scout.plan(company, memory.summary(), req_view, n)
+    pitches = []
+    for b in briefs:
+        print(f"▶ {b['title']}")
+        try:
+            pitches.append(build_one(b, company, memory))
+        except Exception:
+            traceback.print_exc()  # one failed product shouldn't kill the digest
+    for r in reqs:
+        bus.mark_handled(AGENT, r["id"])
+    if pitches:
+        mail.send(f"Charlin's Studio — {len(pitches)} new product pitch{'es' if len(pitches) > 1 else ''}",
+                  pitcher.render(pitches, "Your requests, ready to order." if only_requests else None))
+    return pitches
+
+
+def inbox_cycle():
+    company = config.company()
+    memory = Memory(AGENT)
+    if inbox.process(memory, company):
+        pitch_cycle(only_requests=True)
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "pitch"
+    {"pitch": pitch_cycle, "inbox": inbox_cycle}[mode]()

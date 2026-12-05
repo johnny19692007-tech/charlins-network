@@ -1,0 +1,53 @@
+"""Helper 5 — Pitch Writer. Packages everything into the email digest."""
+import html
+from datetime import date
+
+C = {"black": "#111111", "yellow": "#F7C600", "green": "#0E8A3A", "red": "#D7261E"}
+
+
+def _money(costs):
+    if not costs:
+        return "Price shows once Printful is connected"
+    return (f"Product ${costs.get('subtotal')} + shipping ${costs.get('shipping')} + tax ${costs.get('tax', 0)}"
+            f" = <b>${costs.get('total')}</b>")
+
+
+def render(pitches, note=None):
+    cards = []
+    for p in pitches:
+        prod = p["production"]
+        img = prod["mockups"][0] if prod.get("mockups") else ""
+        order = prod.get("order")
+        button = (f'<a href="{order["pay_url"]}" style="display:inline-block;background:{C["green"]};color:#fff;'
+                  f'padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">Approve &amp; pay '
+                  f'(Printful order #{order["order_id"]})</a>' if order else
+                  '<i>Draft order will appear here once Printful is connected.</i>')
+        cards.append(f"""
+<div style="border:3px solid {C['black']};border-radius:14px;margin:22px 0;overflow:hidden">
+  <div style="background:{C['black']};color:{C['yellow']};padding:10px 16px;font-weight:800">
+    #{p['no']} · {html.escape(p['title'])} <span style="color:#fff;font-weight:400">· {p['use']}</span></div>
+  <div style="padding:16px">
+    {f'<img src="{img}" style="width:100%;max-width:520px;border-radius:8px">' if img else ''}
+    <p><b>Why:</b> {html.escape(p['why'])}</p>
+    <p><b>Needed by:</b> {p.get('needed_by') or 'flexible'} &nbsp; <b>Qty:</b> {prod.get('quantity')}</p>
+    <p><b>Product:</b> {html.escape(str(prod.get('product_name')))} — {html.escape(str(prod.get('variant_name')))}</p>
+    <p><b>Cost:</b> {_money(prod.get('costs'))}</p>
+    <p style="color:#555;font-size:13px">Brand critic: {p['critic'].get('score')}/10 — {html.escape(p['critic'].get('strengths', ''))}</p>
+    {button}
+  </div>
+</div>""")
+    return f"""<div style="font-family:Helvetica,Arial,sans-serif;max-width:640px;margin:auto;color:{C['black']}">
+  <div style="background:{C['yellow']};padding:18px 20px;border-radius:14px">
+    <div style="font-size:24px;font-weight:900">Charlin's Studio</div>
+    <div>{date.today().strftime('%A, %B %-d')} · {len(pitches)} new product pitch{'es' if len(pitches) != 1 else ''}</div>
+  </div>
+  {f'<p>{html.escape(note)}</p>' if note else ''}
+  {''.join(cards)}
+  <div style="background:#f3f3f3;padding:14px 18px;border-radius:10px;font-size:14px">
+    <b>Talk back by replying to this email:</b><br>
+    • <code>PASS 2 — too busy</code> skip a pitch and say why (it learns your taste)<br>
+    • <code>REDO 1 — make it green, bigger text</code> redesign a pitch<br>
+    • <code>NEXT: tote bags for the Fretto pop-up</code> request your next product any time<br>
+    Paying the Printful order is your approval — nothing prints until you pay.
+  </div>
+</div>"""

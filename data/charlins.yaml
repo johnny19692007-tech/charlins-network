@@ -1,0 +1,46 @@
+# Charlin's shared knowledge — every agent in the network reads this file.
+# Edit it any time; agents pick up changes on their next run.
+
+brand:
+  name: "Charlin's"
+  tagline: "Real Jamaican jerk, charred and ready"
+  instagram: "@charlinsjerk"
+  logo_file: assets/logo.png          # drop the rooster logo here (PNG, transparent background)
+  colors:
+    black: "#111111"
+    yellow: "#F7C600"
+    green: "#0E8A3A"
+    red: "#D7261E"
+  voice: >
+    Bold, warm, island-proud, a little playful. Food-truck energy, not corporate.
+    Jamaican flavor without cartoon stereotypes.
+  do_not:
+    - Use cartoon or stereotyped depictions of Jamaican people
+    - Use the Jamaican flag as the main graphic
+    - Promise health claims
+
+products:
+  - name: "Jerk Chicken Bites — Original"
+    format: "1 lb frozen bag (stand-up pouch), boneless skinless thigh bites"
+    price: 9.99
+  - name: "Jerk Chicken Bites — Mild"
+    format: "1 lb frozen bag (stand-up pouch)"
+    price: 9.99
+  - name: "Hot plate (pop-ups)"
+    format: "1/2 lb jerk bites, rice and peas, festival"
+
+events:
+  - date: 2027-01-16
+    name: "Kitchen access starts (Kitchen Local, Amesbury)"
+  - date: 2027-01-17
+    name: "Pre-order pickup day — Bentley Copley North, 1st floor"
+  - date: 2027-01-31
+    name: "Joint pop-up with Fretto on Bentley campus (date TBD)"
+  - date: 2027-02-04
+    name: "E-Hub Round 3 pitch ($10K) — judges want real sales data"
+  - date: null
+    name: "Boston Public Market vendor days (not booked yet)"
+
+# Who the agents take requests from (email senders)
+owners:
+  - johnranno48@gmail.com
