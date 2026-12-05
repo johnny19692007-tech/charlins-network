@@ -43,7 +43,7 @@ def research(company):
         return {}
 
 
-def plan(company, memory_summary, requests, n, notes, objective=None, avoid=None):
+def plan(company, memory_summary, requests, n, notes, objective=None, avoid=None, direction=None):
     system = team.skill("brief")
     obj = ""
     if objective:
@@ -58,8 +58,13 @@ keep each design simple, bold and clearly on-brand.
 ALREADY DONE OR FAILED THIS RUN — make {n} NEW, different briefs (learn from the failures):
 {json.dumps(avoid, indent=1)}
 """
+    rnd = f"""
+THIS WEEK'S DIRECTION FROM R&D (season, calendar and trends, checked against John's taste). Follow it
+unless John's request or this run's objective says otherwise:
+{json.dumps(direction, indent=1)}
+""" if direction else ""
     base = f"""Today is {date.today().isoformat()}.
-{obj}
+{obj}{rnd}
 
 COMPANY FILE:
 {json.dumps(company, indent=1, default=str)}

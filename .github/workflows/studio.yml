@@ -3,11 +3,12 @@ name: Charlin's Studio agent
 on:
   schedule:
     - cron: "17 13 * * *"     # every morning ~8:17am Boston: pitches Mon/Thu or when a one-off goal is due
+    - cron: "23 0 * * 1"      # Sunday ~7:23pm Boston (00:23 UTC Mon): R&D research for Monday's presentation
     - cron: "*/10 * * * *"    # every 10 minutes: read John's emails (light, free; GitHub may run it a bit late)
   workflow_dispatch:
     inputs:
       mode:
-        description: "pitch, scheduled, inbox, inbox-check, requests, testmail, remake 2,3, or resend 4"
+        description: "pitch, scheduled, rnd, inbox, inbox-check, requests, testmail, remake 2,3, or resend 4"
         default: pitch
 
 permissions:
@@ -20,6 +21,25 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MODEL_DIRECTOR: ${{ vars.MODEL_DIRECTOR }}
+      MODEL_HELPER: ${{ vars.MODEL_HELPER }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
+      PRINTFUL_STORE_ID: ${{ secrets.PRINTFUL_STORE_ID }}
+      PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
+      PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+      AGENT_GMAIL_USER: ${{ secrets.AGENT_GMAIL_USER }}
+      AGENT_GMAIL_APP_PASSWORD: ${{ secrets.AGENT_GMAIL_APP_PASSWORD }}
+      DIGEST_TO: ${{ secrets.DIGEST_TO }}
+      SHIP_NAME: ${{ secrets.SHIP_NAME }}
+      SHIP_ADDRESS1: ${{ secrets.SHIP_ADDRESS1 }}
+      SHIP_CITY: ${{ secrets.SHIP_CITY }}
+      SHIP_STATE: ${{ secrets.SHIP_STATE }}
+      SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Pick mode
@@ -27,7 +47,11 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then
-            if [ "${{ github.event.schedule }}" = "*/10 * * * *" ]; then MODE=inbox-check; else MODE=scheduled; fi
+            case "${{ github.event.schedule }}" in
+              "*/10 * * * *") MODE=inbox-check ;;
+              "23 0 * * 1") MODE=rnd ;;
+              *) MODE=scheduled ;;
+            esac
           fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
@@ -39,29 +63,13 @@ jobs:
       - name: Read inbox
         id: inbox
         if: steps.mode.outputs.mode == 'inbox-check'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MODEL_DIRECTOR: ${{ vars.MODEL_DIRECTOR }}
-          MODEL_HELPER: ${{ vars.MODEL_HELPER }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
-          PRINTFUL_STORE_ID: ${{ secrets.PRINTFUL_STORE_ID }}
-          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
-          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
-          AGENT_GMAIL_USER: ${{ secrets.AGENT_GMAIL_USER }}
-          AGENT_GMAIL_APP_PASSWORD: ${{ secrets.AGENT_GMAIL_APP_PASSWORD }}
-          DIGEST_TO: ${{ secrets.DIGEST_TO }}
-          SHIP_NAME: ${{ secrets.SHIP_NAME }}
-          SHIP_ADDRESS1: ${{ secrets.SHIP_ADDRESS1 }}
-          SHIP_CITY: ${{ secrets.SHIP_CITY }}
-          SHIP_STATE: ${{ secrets.SHIP_STATE }}
-          SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m agents.studio.run inbox-check
+      - name: R&D research + Monday deck
+        if: steps.mode.outputs.mode == 'rnd'
+        run: python -m agents.rnd.run
       - name: Install image tools
         id: heavy
-        if: steps.mode.outputs.mode != 'inbox-check' || steps.inbox.outputs.requests != '0'
+        if: (steps.mode.outputs.mode != 'inbox-check' && steps.mode.outputs.mode != 'rnd') || (steps.inbox.outputs.requests != '' && steps.inbox.outputs.requests != '0')
         run: pip install -q -r requirements.txt
       - name: Cache Real-ESRGAN upscaler
         if: steps.heavy.outcome == 'success'
@@ -80,25 +88,6 @@ jobs:
           fi
       - name: Run Studio
         if: steps.heavy.outcome == 'success'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MODEL_DIRECTOR: ${{ vars.MODEL_DIRECTOR }}
-          MODEL_HELPER: ${{ vars.MODEL_HELPER }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
-          PRINTFUL_STORE_ID: ${{ secrets.PRINTFUL_STORE_ID }}
-          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
-          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
-          AGENT_GMAIL_USER: ${{ secrets.AGENT_GMAIL_USER }}
-          AGENT_GMAIL_APP_PASSWORD: ${{ secrets.AGENT_GMAIL_APP_PASSWORD }}
-          DIGEST_TO: ${{ secrets.DIGEST_TO }}
-          SHIP_NAME: ${{ secrets.SHIP_NAME }}
-          SHIP_ADDRESS1: ${{ secrets.SHIP_ADDRESS1 }}
-          SHIP_CITY: ${{ secrets.SHIP_CITY }}
-          SHIP_STATE: ${{ secrets.SHIP_STATE }}
-          SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           MODE="${{ steps.mode.outputs.mode }}"
           if [ "$MODE" = "inbox-check" ]; then MODE=requests; fi

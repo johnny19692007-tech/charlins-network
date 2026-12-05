@@ -169,8 +169,10 @@ def pitch_cycle(only_requests=False):
     min_score = int((obj or {}).get("min_score", 7))
     revisions = 3 if (obj or only_requests) else MAX_REVISIONS
 
-    # Haiku web research only for regular pitch days: goal days have a fixed internal brief
-    notes = {} if (only_requests or obj) else director.research(company)
+    from agents.rnd.run import current as rnd_direction
+    direction = rnd_direction()                                           # R&D agent's weekly direction
+    # Haiku web research only on regular pitch days with no fresh R&D direction (R&D already searched)
+    notes = {} if (only_requests or obj or direction) else director.research(company)
     rejected, results, avoid = [], [], []
     IMAGE_QUOTA_HIT.clear()
     for rnd in range(3 if (obj or only_requests) else 1):  # goals + John's requests: replace failures (rule 8)
@@ -178,7 +180,7 @@ def pitch_cycle(only_requests=False):
         if need <= 0:
             break
         briefs = director.plan(company, memory.summary(), req_view if (rnd == 0 or only_requests) else [], need, notes,
-                               obj, avoid)                                # Opus plans → check gate
+                               obj, avoid, direction)                     # Opus plans → check gate
         for b, r in build_batch(briefs, company, rejected, min_score, revisions):   # workers in parallel
             if r:
                 results.append(r)
@@ -330,6 +332,11 @@ def scheduled():
         print("nothing scheduled today")
 
 
+def _rnd():
+    from agents.rnd.run import main
+    main()
+
+
 def testmail():
     mail.send("Charlin's Studio — test email",
               "<p>If you can read this, digests will reach you. — Charlin's Studio</p>")
@@ -343,4 +350,5 @@ if __name__ == "__main__":
         resend(args[1] if len(args) > 1 else "")
     else:
         {"pitch": pitch_cycle, "inbox": inbox_cycle, "inbox-check": inbox_check, "requests": requests_cycle,
+         "rnd": _rnd,
          "testmail": testmail, "scheduled": scheduled}[args[0]]()

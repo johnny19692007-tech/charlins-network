@@ -9,12 +9,16 @@ from email.utils import parseaddr
 from . import config
 
 
-def send(subject, html, to=None, reply_to_msgid=None):
+def send(subject, html, to=None, reply_to_msgid=None, attachments=None):
+    """attachments: list of (filename, bytes, mime e.g. 'application/pdf')."""
     to = to or config.DIGEST_TO
     if config.OFFLINE_MAIL:
         path = config.OUT / "digest.html"
         path.write_text(html)
-        print(f"[mail offline] would send '{subject}' to {to} -> saved {path}")
+        for name, data, _ in attachments or []:
+            (config.OUT / name).write_bytes(data)
+        print(f"[mail offline] would send '{subject}' to {to} -> saved {path}"
+              + (f" + {', '.join(a[0] for a in attachments)}" if attachments else ""))
         return
     msg = EmailMessage()
     msg["From"] = f"Charlin's Studio <{config.GMAIL_USER}>"
@@ -25,6 +29,9 @@ def send(subject, html, to=None, reply_to_msgid=None):
         msg["References"] = reply_to_msgid
     msg.set_content("This email needs an HTML-capable mail app.")
     msg.add_alternative(html, subtype="html")
+    for name, data, mime in attachments or []:
+        main, _, sub = mime.partition("/")
+        msg.add_attachment(data, maintype=main, subtype=sub, filename=name)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(config.GMAIL_USER, config.GMAIL_APP_PASSWORD)
         s.send_message(msg)

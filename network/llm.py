@@ -38,7 +38,7 @@ def _offline(system, prompt):
     raise RuntimeError("ANTHROPIC_API_KEY missing")
 
 
-def ask_json(system, prompt, model=None, web=False, images=None, max_tokens=6000):
+def ask_json(system, prompt, model=None, web=False, images=None, max_tokens=6000, web_uses=None):
     """Ask Claude for a JSON answer. images: list of PNG bytes for it to look at."""
     if config.OFFLINE_LLM:
         return _offline(system, prompt)
@@ -49,7 +49,7 @@ def ask_json(system, prompt, model=None, web=False, images=None, max_tokens=6000
     kw = dict(model=model or config.MODEL_HELPER, max_tokens=max_tokens, system=_cached(system),
               messages=[{"role": "user", "content": content}])
     if web:
-        kw["tools"] = [WEB_SEARCH]
+        kw["tools"] = [{**WEB_SEARCH, "max_uses": web_uses or WEB_SEARCH["max_uses"]}]
     resp = client().messages.create(**kw)
     return _extract_json("".join(b.text for b in resp.content if b.type == "text"))
 
