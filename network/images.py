@@ -49,7 +49,7 @@ def remove_background(img):
 
 # Brand palette (black, yellow, green, red) + white. Checked and snapped in code, before the Critic.
 PALETTE = ["#111111", "#F7C600", "#0E8A3A", "#D7261E", "#FFFFFF"]
-OFF_PALETTE_MAX = 0.45   # more than this share of the art far from the palette = reject for free
+OFF_PALETTE_MAX = 0.8    # only images almost entirely off-brand (photo look, neon, pastel) are dropped
 _FAR = 90                 # RGB distance that counts as "far" from every palette colour
 
 

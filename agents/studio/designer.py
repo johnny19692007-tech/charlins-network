@@ -25,11 +25,14 @@ The print area on the real product is {shape} — compose for that shape."""
 
 
 CANDIDATES = int(config.env("DESIGN_CANDIDATES", "3"))  # images per prompt; the Critic picks the best
+# Flatten art to exactly the 4 brand colours? Off by default: it kills shading and detail.
+PALETTE_SNAP = config.env("PALETTE_SNAP", "0") == "1"
 
 
 def _candidate_arts(prompt, brief):
-    """Generate a few variations of one prompt (different seeds), drop off-palette ones for free,
-    snap the rest to the brand palette. Always returns at least one."""
+    """Generate a few variations of one prompt (different seeds) and drop only the ones that are
+    almost entirely off-brand. Shading and detail are kept (snap only if PALETTE_SNAP=1).
+    Always returns at least one."""
     import random
     from concurrent.futures import ThreadPoolExecutor
     seeds = [random.randint(1, 2**31 - 1) for _ in range(max(1, CANDIDATES))]
@@ -42,7 +45,7 @@ def _candidate_arts(prompt, brief):
     dropped = len(arts) - len(keep)
     team.log(brief["title"], f"{len(arts)} images, {dropped} off-palette dropped"
              + (f" (best was {scored[0][0]:.0%} off)" if dropped == len(arts) - 1 and scored[0][0] > images.OFF_PALETTE_MAX else ""))
-    return [images.snap_to_palette(a) for a in keep]
+    return [images.snap_to_palette(a) for a in keep] if PALETTE_SNAP else keep
 
 
 def _safe_generate(prompt, seed):
