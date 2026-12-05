@@ -46,7 +46,13 @@ def build_one(brief, company, memory):
         print(f"  critic: {review.get('score')}/10 approve={review.get('approve')}")
         if review.get("approve"):
             break
-        notes = review.get("issues")
+        notes = (review.get("issues") or "")[:600]
+    if not review.get("approve"):
+        # Never pitch work the critic wouldn't sign off on — log it and move on.
+        bus.post("studio.rejected", AGENT, {"title": brief["title"], "score": review.get("score"),
+                                           "issues": review.get("issues")})
+        print(f"  dropped '{brief['title']}' — critic never approved it")
+        return None
     no = memory.next_pitch_no()
     slug = f"{date.today():%Y%m%d}-{no}-{slugify(brief['title'])}"
     production = producer.produce(brief, png, slug)
@@ -74,7 +80,9 @@ def pitch_cycle(only_requests=False):
     for b in briefs:
         print(f"▶ {b['title']}")
         try:
-            pitches.append(build_one(b, company, memory))
+            p = build_one(b, company, memory)
+            if p:
+                pitches.append(p)
         except Exception:
             traceback.print_exc()  # one failed product shouldn't kill the digest
     for r in reqs:

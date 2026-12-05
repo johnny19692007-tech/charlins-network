@@ -10,7 +10,9 @@ Score 1-10. Approve only at 8+."""
 
 
 def review(png, brief, company):
+    logo_ok = (config.ROOT / company["brand"]["logo_file"]).exists()
     p = f"""BRIEF: {json.dumps(brief)}
+{"" if logo_ok else "NOTE: the logo file isn't uploaded yet, so do NOT mark the design down for a missing logo."}
 BRAND: {json.dumps(company['brand'])}
 Return {{"score": int, "approve": bool, "issues": "specific fixes, empty if approved", "strengths": "..."}}"""
     if config.OFFLINE_LLM and llm.MOCK is None:

@@ -15,7 +15,7 @@ def generate(prompt, size="1024x1024", transparent=True):
     url = (f"https://api.cloudflare.com/client/v4/accounts/{config.CF_ACCOUNT_ID}"
            f"/ai/run/{config.IMAGE_MODEL}")
     r = requests.post(url, headers={"Authorization": f"Bearer {config.CF_API_TOKEN}"},
-                      json={"prompt": prompt + ". Plain solid white background, flat vector print artwork.",
+                      json={"prompt": (prompt[:1700] + ". Plain solid white background, flat vector print artwork, no text."),
                             "steps": 8}, timeout=120)
     if r.status_code >= 400:
         raise RuntimeError(f"Cloudflare image {r.status_code}: {r.text[:300]}")
@@ -25,13 +25,99 @@ def generate(prompt, size="1024x1024", transparent=True):
     return to_png(img)
 
 
+_rembg = None
+
+
 def remove_background(img):
-    """Free, runs on the GitHub server (rembg). Skips quietly if not installed."""
+    """Free, runs on the GitHub server (rembg, small isnet model). Skips quietly if not installed."""
+    global _rembg
     try:
-        from rembg import remove
+        from rembg import new_session, remove
     except ImportError:
         return img
-    return remove(img)
+    if _rembg is None:
+        _rembg = new_session("isnet-general-use")
+    return remove(img, session=_rembg)
+
+
+SIZES = {"xl": 0.16, "l": 0.11, "m": 0.075}  # text height as a share of canvas width
+
+
+def _hex(c):
+    c = (c or "#111111").lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+
+
+def _text_block(lines, width, font_path):
+    """Render text lines centered, each shrunk to fit the width. Returns RGBA image."""
+    rendered = []
+    for ln in lines:
+        txt = str(ln.get("text", "")).strip()
+        if not txt:
+            continue
+        size = int(width * SIZES.get(ln.get("size", "l"), 0.11))
+        while True:
+            font = ImageFont.truetype(str(font_path), size)
+            box = font.getbbox(txt, stroke_width=max(2, size // 25))
+            if box[2] - box[0] <= width * 0.94 or size < 20:
+                break
+            size = int(size * 0.92)
+        color = _hex(ln.get("color"))
+        stroke = (17, 17, 17, 255) if color[:3] != (17, 17, 17) else (255, 255, 255, 255)
+        sw = max(2, size // 25)
+        w, h = box[2] - box[0], box[3] - box[1]
+        im = Image.new("RGBA", (w + 4, h + 4), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((2 - box[0], 2 - box[1]), txt, font=font, fill=color,
+                                stroke_width=sw, stroke_fill=stroke)
+        rendered.append(im)
+    if not rendered:
+        return None
+    gap = int(width * 0.02)
+    block = Image.new("RGBA", (width, sum(r.height for r in rendered) + gap * (len(rendered) - 1)), (0, 0, 0, 0))
+    y = 0
+    for r in rendered:
+        block.alpha_composite(r, ((width - r.width) // 2, y))
+        y += r.height + gap
+    return block
+
+
+def compose(art_png, lines, position, layout, font_path):
+    """Put the AI illustration and perfectly-spelled text together on a transparent canvas."""
+    art = Image.open(io.BytesIO(art_png)).convert("RGBA")
+    bbox = art.getbbox()
+    if bbox:
+        art = art.crop(bbox)  # trim empty space around the illustration
+    W = 1024
+    if not font_path.exists() or position == "none" or not lines:
+        canvas = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+        art.thumbnail((int(W * 0.92), int(W * 0.92)))
+        canvas.alpha_composite(art, ((W - art.width) // 2, (W - art.height) // 2))
+        return to_png(canvas)
+    if layout == "wide":
+        W, H = 1536, 768
+        text = _text_block(lines, int(W * 0.5), font_path)
+        art.thumbnail((int(W * 0.44), int(H * 0.9)))
+        canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        canvas.alpha_composite(art, (int(W * 0.03), (H - art.height) // 2))
+        if text:
+            canvas.alpha_composite(text, (int(W * 0.48), (H - text.height) // 2))
+        return to_png(canvas)
+    H = 1536 if layout == "tall" else 1024
+    text = _text_block(lines, int(W * 0.92), font_path)
+    th = text.height if text else 0
+    pad = int(W * 0.04)
+    art.thumbnail((int(W * 0.9), H - th - pad * 3))
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    total = art.height + pad + th
+    top = (H - total) // 2
+    if position == "above" and text:
+        canvas.alpha_composite(text, ((W - text.width) // 2, top))
+        canvas.alpha_composite(art, ((W - art.width) // 2, top + th + pad))
+    else:
+        canvas.alpha_composite(art, ((W - art.width) // 2, top))
+        if text:
+            canvas.alpha_composite(text, ((W - text.width) // 2, top + art.height + pad))
+    return to_png(canvas)
 
 
 def _placeholder(prompt, size):
