@@ -67,6 +67,11 @@ jobs:
         run: |
           git config user.name "charlins-studio-agent"
           git config user.email "agent@users.noreply.github.com"
-          git pull --rebase -q || true
           git add data
-          if ! git diff --cached --quiet; then git commit -m "studio: update memory" && git push; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "studio: update memory"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
