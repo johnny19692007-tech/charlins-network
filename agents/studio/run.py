@@ -72,10 +72,13 @@ def build_one(brief, company, rejected, min_score=7, revisions=None, reuse=None)
     if reuse:                                                        # matching set: no new images
         spec, art = reuse["spec"], reuse["art"]
         if reuse.get("pitch_no"):                                    # John's liked past design, bigger
-            png = images.big_layout(art, reuse.get("text"), aspect)
+            keep = brief.get("reuse_keep_text", True) not in (False, "false", "no")
+            png = images.big_layout(art, reuse.get("text") if keep else None, aspect)
             brief = dict(brief, design_brief=brief.get("design_brief", "") + f" NOTE FOR THE CRITIC: this is "
                          f"John's own pick, pitch #{reuse['pitch_no']}'s artwork unchanged, enlarged to fill the print "
-                         "area (wordmark beside it on wide hat areas). The drawing is ALREADY APPROVED: do not "
+                         "area" + (" (wordmark beside it on wide hat areas)" if keep else ", with its old text REMOVED as John asked")
+                         + (f"; the back gets '{brief['back_print']}' + the rooster logo in code" if brief.get("back_print") else "")
+                         + ". The drawing is ALREADY APPROVED: do not "
                          "score the concept or style. Score only print problems: clipping, blur, unreadable text.")
         else:
             png = designer.compose(art, spec, brief, company, aspect)

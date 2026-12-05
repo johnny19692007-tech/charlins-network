@@ -28,6 +28,9 @@ BRIEF_SCHEMA = """{"briefs": [{
   "from_request": "request id or null",
   "reuse_pitch": "number of a PAST pitch whose finished artwork goes on this product as-is (e.g. John: 'I like 19,
      put it on the trucker, bigger') — the art is reused and fills the new print area; null otherwise",
+  "reuse_keep_text": "with reuse_pitch: false to drop the old design's words and keep only the illustration",
+  "back_print": "words for a SECOND print on the BACK of the product (e.g. back of a hat), drawn in code with the
+     rooster logo beside them, e.g. \"CHARLIN'S\"; null otherwise",
   "reuse_design_of": "exact title of ANOTHER brief in this batch whose approved artwork this product should
      reuse (e.g. a hat that matches a shirt with the same theme) — saves a whole design round; null otherwise"
 }]}"""

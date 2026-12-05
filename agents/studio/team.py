@@ -180,4 +180,9 @@ def check_product(brief, selection):
         errs.append(f"quantity {pick.get('quantity')} but the brief says {brief.get('quantity')}")
     if "embroider" in name:
         errs.append("embroidered product — not allowed")
+    areas = (selection.get("pf") or {}).get("areas") or {}
+    if brief.get("back_print") and selection["route"] == "printify" and areas \
+            and not any("back" in k.lower() for k in areas):
+        errs.append(f"the brief needs a BACK print but this variant only has print areas {list(areas)}: pick a "
+                    "blueprint/provider whose variant has a back placeholder (check get_variants)")
     return errs

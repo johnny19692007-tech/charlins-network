@@ -73,7 +73,8 @@ Return {{"blueprint_id": int, "provider_id": int, "variant_id": int, "product_na
                            "get_variants": printify.get_variants}, model=team.WORKER)
         area = printify.print_area(p["blueprint_id"], p["provider_id"], p["variant_id"])
         return {"route": r, "pick": p, "pf": {"placement": area["position"], "width": area["width"],
-                                               "height": area["height"]}, "aspect": area["width"] / area["height"]}
+                                               "height": area["height"], "areas": area.get("all", {})},
+                "aspect": area["width"] / area["height"]}
     if r == "printful":
         p = llm.run_tools(system(), f"""BRIEF: {json.dumps(brief)}
 Return {{"product_id": int, "variant_id": int, "product_name": "...", "variant_name": "...",
@@ -108,12 +109,23 @@ def produce(brief, png, slug, selection):
     print_png = images.fit_to_printfile(png, pf["width"], pf["height"])
     url = assets.publish(print_png, f"{slug}.png")
     if r == "printify":
+        extra, back_note = {}, None
+        if brief.get("back_print"):
+            back = next((k for k in (pf.get("areas") or {}) if "back" in k.lower()), None)
+            if back:
+                bw, bh = pf["areas"][back]
+                bpng = images.fit_to_printfile(images.name_and_logo(brief["back_print"], config.ROOT / "assets/logo.png",
+                                                                    config.ROOT / "assets/fonts/Anton-Regular.ttf", bw / bh), bw, bh)
+                extra[back] = assets.publish(bpng, f"{slug}-{back}.png")
+            else:
+                back_note = (f"This product has no back print area at this print shop "
+                             f"(it has: {', '.join(pf.get('areas') or {}) or 'front only'}), so the back print was left off.")
         prod = printify.create_product(brief["title"], pick["blueprint_id"], pick["provider_id"],
-                                       pick["variant_id"], pf["placement"], url)
+                                       pick["variant_id"], pf["placement"], url, extra)
         costs = printify.estimate(prod["product_id"], pick["variant_id"], pick["quantity"], prod["unit_cost_cents"])
         return {**pick, "route": r, "placement": pf["placement"], "print_file": url,
                 "mockups": prod["mockups"] or [url], "costs": costs, "order": None,
-                "printify_product_id": prod["product_id"]}
+                "printify_product_id": prod["product_id"], "extra_prints": extra, "back_note": back_note}
     mocks = printful.mockups(pick["product_id"], pick["variant_id"], pf["placement"], url, pf["width"], pf["height"])
     order = printful.draft_order(pick["variant_id"], pick["quantity"], pf["placement"], url, slug)
     costs = order.get("costs") or printful.estimate(pick["variant_id"], pick["quantity"], pf["placement"], url)

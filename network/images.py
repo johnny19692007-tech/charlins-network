@@ -339,3 +339,14 @@ def big_layout(art, text, aspect):
     canvas.alpha_composite(art, ((canvas.width - art.width) // 2, pad))
     canvas.alpha_composite(t, ((canvas.width - t.width) // 2, art.height + 3 * pad))
     return to_png(canvas)
+
+
+def name_and_logo(text, logo_path, font_path, aspect):
+    """Back-of-product print: the real rooster logo with the name beside it (wide areas) or under it."""
+    logo = Image.open(logo_path).convert("RGBA")
+    logo = logo.crop(logo.getbbox())
+    logo = logo.resize((int(logo.width * 600 / logo.height), 600), Image.LANCZOS)
+    logo = outline(logo)
+    txt = _text_block([{"text": text, "color": "#111111", "size": "xl"}], 1400, font_path)
+    txt = txt.crop(txt.getbbox())
+    return big_layout(logo, txt, aspect)

@@ -81,20 +81,25 @@ def print_area(blueprint_id, provider_id, variant_id):
     ph = next((p for p in phs if p.get("position") in ("front", "default")), phs[0] if phs else None)
     if not ph:
         raise RuntimeError("variant has no print area")
-    return {"position": ph["position"], "width": ph["width"], "height": ph["height"]}
+    return {"position": ph["position"], "width": ph["width"], "height": ph["height"],
+            "all": {x["position"]: [x["width"], x["height"]] for x in phs}}
 
 
-def create_product(title, blueprint_id, provider_id, variant_id, position, image_url):
+def create_product(title, blueprint_id, provider_id, variant_id, position, image_url, extra=None):
+    """extra: {position: image_url} for more print areas, e.g. {"back": url}."""
     img = _post("/uploads/images.json", {"file_name": title[:40] + ".png", "url": image_url})
     sid = shop_id()
+    placeholders = [{"position": position, "images": [{"id": img["id"], "x": 0.5, "y": 0.5, "scale": 1, "angle": 0}]}]
+    for pos, u in (extra or {}).items():
+        im2 = _post("/uploads/images.json", {"file_name": f"{title[:34]}-{pos}.png", "url": u})
+        placeholders.append({"position": pos, "images": [{"id": im2["id"], "x": 0.5, "y": 0.5, "scale": 1, "angle": 0}]})
     prod = _post(f"/shops/{sid}/products.json", {
         "title": f"[Studio] {title}", "description": "Made by Charlin's Studio agent",
         "blueprint_id": blueprint_id, "print_provider_id": provider_id,
         "variants": [{"id": variant_id, "price": 3000, "is_enabled": True}],
-        "print_areas": [{"variant_ids": [variant_id], "placeholders": [{
-            "position": position, "images": [{"id": img["id"], "x": 0.5, "y": 0.5, "scale": 1, "angle": 0}]}]}],
+        "print_areas": [{"variant_ids": [variant_id], "placeholders": placeholders}],
     })
-    mocks = [i["src"] for i in prod.get("images", []) if variant_id in i.get("variant_ids", [])][:3]
+    mocks = [i["src"] for i in prod.get("images", []) if variant_id in i.get("variant_ids", [])][:3 + len(extra or {})]
     cost = next((v.get("cost") for v in prod.get("variants", []) if v["id"] == variant_id), None)
     return {"product_id": prod["id"], "mockups": mocks, "unit_cost_cents": cost}
 
