@@ -1,50 +1,112 @@
-"""Helper 4 — Producer. Picks the real Printful product, makes mockups, prices it,
-and creates a DRAFT order John only has to pay for."""
-import json
-from network import assets, config, images, llm, printful
+"""Helper 4 — Producer. Picks the real product, makes mockups, prices it, and sets up the order
+John only has to pay for.
 
-SYSTEM = """You pick the best real product from the Printful catalog for a design.
-Use the tools to search the catalog and look at variants. Prefer good quality at a sensible
+Three routes:
+  printify  cheapest print-on-demand (default when PRINTIFY_TOKEN is set) — order created on hold
+  printful  print-on-demand fallback — draft order
+  bulk      stickers/labels/flyers in quantity — print-ready file + best bulk shop link (5-10x cheaper)
+"""
+import json
+from network import assets, config, images, llm, printful, printify
+
+SYSTEM = """You pick the best real product from a print-on-demand catalog for a design.
+Use the tools to search the catalog and look at options. Prefer good quality at a sensible
 cost, in stock, a color that makes the brand colors pop. For apparel pick a sensible single
 size (L) unless the brief says otherwise; quantity comes from the brief.
 Only printed products (DTG, sublimation, UV, sticker print) — never embroidered ones."""
 
-TOOLS = [
+PRINTFUL_TOOLS = [
     {"name": "search_catalog", "description": "Search Printful catalog by keyword",
      "input_schema": {"type": "object", "properties": {"keyword": {"type": "string"}}, "required": ["keyword"]}},
     {"name": "get_variants", "description": "List variants (size/color/base price) of a product",
      "input_schema": {"type": "object", "properties": {"product_id": {"type": "integer"}}, "required": ["product_id"]}},
 ]
 
+PRINTIFY_TOOLS = [
+    {"name": "search_catalog", "description": "Search Printify catalog (blueprints) by keyword",
+     "input_schema": {"type": "object", "properties": {"keyword": {"type": "string"}}, "required": ["keyword"]}},
+    {"name": "get_providers", "description": "Print providers (factories) for a blueprint; prefer US-based ones",
+     "input_schema": {"type": "object", "properties": {"blueprint_id": {"type": "integer"}}, "required": ["blueprint_id"]}},
+    {"name": "get_variants", "description": "Variants (size/color) + print area for a blueprint at a provider",
+     "input_schema": {"type": "object", "properties": {"blueprint_id": {"type": "integer"},
+                                                       "provider_id": {"type": "integer"}},
+                      "required": ["blueprint_id", "provider_id"]}},
+]
 
-def choose(brief):
-    p = f"""BRIEF: {json.dumps(brief)}
-Return {{"product_id": int, "variant_id": int, "product_name": "...", "variant_name": "...",
-"quantity": int, "reason": "one sentence"}}"""
-    return llm.run_tools(SYSTEM, p, TOOLS, {"search_catalog": printful.search_catalog,
-                                            "get_variants": printful.get_variants})
+# Bulk shops: no ordering API for new designs, so John uploads the file (2 minutes).
+BULK_SHOPS = {
+    "sticker": [("StickerApp — die cut stickers", "https://stickerapp.com/custom-stickers/die-cut-stickers"),
+                ("Sticker Mule — economy stickers", "https://www.stickermule.com/products/economy-stickers")],
+    "label": [("StickerApp — labels", "https://stickerapp.com/custom-labels"),
+              ("Sticker Mule — roll labels", "https://www.stickermule.com/products/roll-labels")],
+    "flyer": [("Sticker Mule — flyers", "https://www.stickermule.com/products/flyers"),
+              ("Vistaprint — flyers", "https://www.vistaprint.com/marketing-materials/flyers")],
+}
+
+
+def route(brief):
+    if brief.get("fulfillment") == "bulk":
+        return "bulk"
+    if config.PRINTIFY_TOKEN:
+        return "printify"
+    if config.PRINTFUL_TOKEN:
+        return "printful"
+    return "offline"
 
 
 def select(brief):
     """Pick the real product first so the design can match its print-area shape."""
-    if config.OFFLINE_PRINTFUL:
-        return None
-    pick = choose(brief)
-    pf = printful.printfile_for(pick["product_id"], pick["variant_id"])
-    return {"pick": pick, "pf": pf, "aspect": pf["width"] / pf["height"]}
+    r = route(brief)
+    if r == "printify":
+        p = llm.run_tools(SYSTEM, f"""BRIEF: {json.dumps(brief)}
+Return {{"blueprint_id": int, "provider_id": int, "variant_id": int, "product_name": "...",
+"variant_name": "...", "quantity": int, "reason": "one sentence"}}""", PRINTIFY_TOOLS,
+                          {"search_catalog": printify.search_catalog, "get_providers": printify.get_providers,
+                           "get_variants": printify.get_variants})
+        area = printify.print_area(p["blueprint_id"], p["provider_id"], p["variant_id"])
+        return {"route": r, "pick": p, "pf": {"placement": area["position"], "width": area["width"],
+                                               "height": area["height"]}, "aspect": area["width"] / area["height"]}
+    if r == "printful":
+        p = llm.run_tools(SYSTEM, f"""BRIEF: {json.dumps(brief)}
+Return {{"product_id": int, "variant_id": int, "product_name": "...", "variant_name": "...",
+"quantity": int, "reason": "one sentence"}}""", PRINTFUL_TOOLS,
+                          {"search_catalog": printful.search_catalog, "get_variants": printful.get_variants})
+        pf = printful.printfile_for(p["product_id"], p["variant_id"])
+        return {"route": r, "pick": p, "pf": pf, "aspect": pf["width"] / pf["height"]}
+    if r == "bulk":
+        w, h = brief.get("bulk_size_in") or [3, 3]
+        return {"route": r, "aspect": w / h, "size_in": [w, h]}
+    return {"route": "offline", "aspect": 1.0}
 
 
 def produce(brief, png, slug, selection):
-    if selection is None:
+    r = selection["route"]
+    if r == "offline":
         url = assets.publish(png, f"{slug}.png")
-        return {"product_name": f"(offline) {brief['printful_search']}", "variant_name": "-",
+        return {"product_name": f"(offline) {brief.get('product_search') or brief.get('printful_search')}", "variant_name": "-",
                 "quantity": brief.get("quantity", 1), "mockups": [url], "costs": None,
-                "order": None, "print_file": url, "reason": "Printful not connected yet"}
+                "order": None, "print_file": url, "reason": "No print shop connected yet"}
+    if r == "bulk":
+        w, h = selection["size_in"]
+        print_png = images.fit_to_printfile(png, int(w * 300), int(h * 300))  # 300 DPI print file
+        url = assets.publish(print_png, f"{slug}.png")
+        kind = brief.get("bulk_kind", "sticker")
+        return {"route": "bulk", "product_name": f"{w}\" × {h}\" {kind}s (bulk)", "variant_name": "print-ready PNG, 300 DPI",
+                "quantity": brief.get("quantity"), "mockups": [url], "print_file": url,
+                "costs": {"total": brief.get("bulk_est_total")} if brief.get("bulk_est_total") else None,
+                "shops": BULK_SHOPS.get(kind, BULK_SHOPS["sticker"]), "order": None}
     pick, pf = selection["pick"], selection["pf"]
     print_png = images.fit_to_printfile(png, pf["width"], pf["height"])
     url = assets.publish(print_png, f"{slug}.png")
+    if r == "printify":
+        prod = printify.create_product(brief["title"], pick["blueprint_id"], pick["provider_id"],
+                                       pick["variant_id"], pf["placement"], url)
+        order = printify.create_order(prod["product_id"], pick["variant_id"], pick["quantity"], slug)
+        return {**pick, "route": r, "placement": pf["placement"], "print_file": url,
+                "mockups": prod["mockups"] or [url], "costs": order["costs"], "order": order}
     mocks = printful.mockups(pick["product_id"], pick["variant_id"], pf["placement"], url, pf["width"], pf["height"])
     order = printful.draft_order(pick["variant_id"], pick["quantity"], pf["placement"], url, slug)
     costs = order.get("costs") or printful.estimate(pick["variant_id"], pick["quantity"], pf["placement"], url)
-    return {**pick, "placement": pf["placement"], "print_file": url, "mockups": mocks,
+    order["provider"] = "Printful"
+    return {**pick, "route": r, "placement": pf["placement"], "print_file": url, "mockups": mocks,
             "costs": costs, "order": order}

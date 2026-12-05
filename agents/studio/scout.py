@@ -15,7 +15,9 @@ or looking legit to judges and customers. Time products to upcoming events (allo
 print + shipping). Do not re-pitch things that were already pitched unless John asked for it.
 Learn from John's feedback. Printful is print-on-demand, so each unit is priced like a single
 item (a sticker is about $2-3, a tote $15-20). Keep quantities small and purposeful (giveaway
-runs of 15-50, internal items 1-4) unless John asks for more. Products must be printable on Printful (apparel, aprons, hats,
+runs of 15-50, internal items 1-4) unless John asks for more.
+FULFILLMENT: stickers, labels and flyers in quantities of 50+ go "bulk" (bulk print shops are
+5-10x cheaper per piece; e.g. ~100 3" die-cut stickers ≈ $70-90). Everything else, and small runs, goes "pod". Products must be printable on Printful (apparel, aprons, hats,
 stickers, kiss-cut sticker sheets, labels, posters, banners, totes, mugs, etc).
 
 Use web search when useful (food-truck merch that works, local event timing, what sells).
@@ -41,7 +43,11 @@ Produce exactly {n} product briefs as JSON:
   "use": "giveaway" | "internal",
   "why": "2-3 sentences: the business reason and which event/deadline it serves",
   "needed_by": "YYYY-MM-DD or null",
-  "printful_search": "one catalog keyword, e.g. 'apron', 'sticker', 'trucker hat', 'poster', 'tote'",
+  "fulfillment": "pod" | "bulk",
+  "product_search": "one catalog keyword, e.g. 'apron', 'tote', 'trucker hat', 'poster', 'mug' (pod only)",
+  "bulk_kind": "sticker" | "label" | "flyer" (bulk only),
+  "bulk_size_in": [width_inches, height_inches] (bulk only, e.g. [3, 3]),
+  "bulk_est_total": estimated USD total at a bulk shop like StickerApp/Sticker Mule (bulk only),
   "preferred_color": "product color name, e.g. black, white, yellow",
   "product_color_hex": "#hex of that product color",
   "quantity": integer,

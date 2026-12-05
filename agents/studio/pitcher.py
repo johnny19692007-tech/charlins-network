@@ -25,10 +25,19 @@ def render(pitches, note=None):
         prod = p["production"]
         img = prod["mockups"][0] if prod.get("mockups") else ""
         order = prod.get("order")
-        button = (f'<a href="{order["pay_url"]}" style="display:inline-block;background:{C["green"]};color:#fff;'
-                  f'padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">Approve &amp; pay '
-                  f'(Printful order #{order["order_id"]})</a>' if order else
-                  '<i>Draft order will appear here once Printful is connected.</i>')
+        if prod.get("route") == "bulk":
+            links = " ".join(f'<a href="{u}" style="display:inline-block;margin:4px 6px 0 0;background:{C["green"]};color:#fff;'
+                             f'padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700">{html.escape(n)}</a>'
+                             for n, u in prod.get("shops", []))
+            button = (f'<p><a href="{prod["print_file"]}">⬇ Download print file</a> — upload it at one of these '
+                      f'(bulk is 5-10× cheaper per piece):</p>{links}')
+        elif order:
+            prov = order.get("provider", "Printful")
+            button = (f'<a href="{order["pay_url"]}" style="display:inline-block;background:{C["green"]};color:#fff;'
+                      f'padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">Approve &amp; pay '
+                      f'({prov} order #{order["order_id"]})</a>')
+        else:
+            button = '<i>Order will appear here once a print shop is connected.</i>'
         cards.append(f"""
 <div style="border:3px solid {C['black']};border-radius:14px;margin:22px 0;overflow:hidden">
   <div style="background:{C['black']};color:{C['yellow']};padding:10px 16px;font-weight:800">
@@ -55,6 +64,6 @@ def render(pitches, note=None):
     • <code>PASS 2 — too busy</code> skip a pitch and say why (it learns your taste)<br>
     • <code>REDO 1 — make it green, bigger text</code> redesign a pitch<br>
     • <code>NEXT: tote bags for the Fretto pop-up</code> request your next product any time<br>
-    Paying the Printful order is your approval — nothing prints until you pay.
+    Paying the order is your approval — nothing prints until you pay (Printify: "Send to production").
   </div>
 </div>"""

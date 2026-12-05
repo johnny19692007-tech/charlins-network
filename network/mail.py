@@ -27,6 +27,8 @@ def send(subject, html, to=None, reply_to_msgid=None):
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(config.GMAIL_USER, config.GMAIL_APP_PASSWORD)
         s.send_message(msg)
+    user, _, domain = to.partition("@")
+    print(f"[mail] sent '{subject}' to {user[:3]}…({len(user)} chars)@{domain}")
 
 
 def _body(m):

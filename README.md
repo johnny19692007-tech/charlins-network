@@ -21,6 +21,8 @@ and it answers within the hour. See `NETWORK.md` for how future agents plug in.
 | `CF_ACCOUNT_ID`, `CF_API_TOKEN` | dash.cloudflare.com → free account → Workers AI → "Use REST API" (makes the token, shows the account ID) |
 | `PRINTFUL_TOKEN` | printful.com → free account, add your card (charged only when you pay an order) → Stores → add a "Manual order / API" store → developers.printful.com → Private token |
 | `PRINTFUL_STORE_ID` | only if your token covers several stores |
+| `PRINTIFY_TOKEN` | printify.com → free account → add a store of type **API** → Account → Connections → Generate token. When set, Studio uses Printify (cheaper) instead of Printful |
+| `PRINTIFY_SHOP_ID` | optional — only if you have more than one Printify store |
 | `AGENT_GMAIL_USER` | the agent's inbox, e.g. your charlinsjerk Gmail |
 | `AGENT_GMAIL_APP_PASSWORD` | that Google account → Security → 2-Step Verification on → App passwords |
 | `DIGEST_TO` | johnranno48@gmail.com |
@@ -33,6 +35,15 @@ and it answers within the hour. See `NETWORK.md` for how future agents plug in.
 3. **Logo** — put the rooster as `assets/logo.png` (transparent background). The agent stamps the
    real logo on designs, since image AI can't copy a logo exactly.
 4. **First run** — Actions tab → *Charlin's Studio agent* → *Run workflow* → mode `pitch`.
+
+## Where things get printed
+- **Printify** (default when connected): cheapest print-on-demand for apparel, totes, mugs, banners. Orders are
+  created on hold; open Printify → Orders → *Send to production* to pay. Set the store's order approval to **manual**.
+- **Printful**: fallback print-on-demand (draft orders).
+- **Bulk mode**: stickers, labels and flyers in quantities of 50+. The digest gives you a 300 DPI print file and
+  links to StickerApp / Sticker Mule — upload and pay there (5-10x cheaper per piece than print-on-demand).
+
+Test email: Actions → Charlin's Studio agent → Run workflow → mode `testmail`.
 
 ## Running costs
 - Claude API: roughly $1–3 per pitch digest (~$10–25/month at 2 digests a week). Set a monthly spend limit

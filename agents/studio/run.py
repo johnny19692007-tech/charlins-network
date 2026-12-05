@@ -2,6 +2,7 @@
 
   python -m agents.studio.run pitch   # scheduled: plan, design, produce, email digest
   python -m agents.studio.run inbox   # hourly: read John's emails; if he asked for something, pitch it now
+  python -m agents.studio.run testmail  # send a test email to DIGEST_TO
 """
 import re
 import sys
@@ -25,8 +26,10 @@ def sync_order_status(memory):
     if config.OFFLINE_PRINTFUL:
         return
     for p in memory.data["pitches"]:
-        oid = (p.get("production") or {}).get("order", {}) or {}
-        oid = oid.get("order_id")
+        order = (p.get("production") or {}).get("order") or {}
+        if order.get("provider") == "Printify":
+            continue
+        oid = order.get("order_id")
         if oid and p.get("status") in ("pitched", None):
             try:
                 st = printful.order_status(oid)
@@ -102,6 +105,11 @@ def inbox_cycle():
         pitch_cycle(only_requests=True)
 
 
+def testmail():
+    mail.send("Charlin's Studio — test email",
+              "<p>If you can read this, digests will reach you. — Charlin's Studio</p>")
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "pitch"
-    {"pitch": pitch_cycle, "inbox": inbox_cycle}[mode]()
+    {"pitch": pitch_cycle, "inbox": inbox_cycle, "testmail": testmail}[mode]()
