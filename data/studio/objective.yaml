@@ -1,11 +1,22 @@
-# One-off goal for the next pitch run on/after this date. The run marks it done when finished.
-active: true
-run_on_or_after: 2026-12-07
-pitches: 10
-min_score: 8
-allowed_products: [shirt, tee, t-shirt, hat, cap, trucker, snapback, beanie]
-focus: >
-  Company apparel for the Charlin's team (internal use): T-shirts and hats ONLY, about 5 shirts and
-  5 hats, 10 total. Every design different — vary the illustration, layout, garment color and hat
-  style (trucker, dad hat, snapback, etc). Shirts: quantity 2, size L. Hats: quantity 2.
-  Hats must be PRINTED (e.g. printed trucker front panel, sublimation, DTF) — never embroidered.
+# One-off goals. Each runs on the first scheduled morning on/after its date, then is marked done.
+# Add more any time; the agent also does its normal Monday/Thursday pitches.
+objectives:
+  - active: true
+    run_on_or_after: 2026-12-06
+    pitches: 5
+    min_score: 8
+    allowed_products: [shirt, tee, t-shirt, hat, cap, trucker, snapback, beanie]
+    focus: >
+      Company apparel for the Charlin's team (internal use), part 1 of 2: 3 T-shirts and 2 hats.
+      Every design different — vary the illustration, layout, garment color and hat style.
+      Shirts: quantity 2, size L. Hats: quantity 2. Hats must be PRINTED (printed trucker front
+      panel, sublimation, DTF) — never embroidered.
+  - active: true
+    run_on_or_after: 2026-12-07
+    pitches: 5
+    min_score: 8
+    allowed_products: [shirt, tee, t-shirt, hat, cap, trucker, snapback, beanie]
+    focus: >
+      Company apparel for the Charlin's team (internal use), part 2 of 2: 2 T-shirts and 3 hats.
+      Must look different from part 1 (see recent pitches) — new illustrations, layouts, colors and
+      hat styles. Shirts: quantity 2, size L. Hats: quantity 2. Hats must be PRINTED — never embroidered.

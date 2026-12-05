@@ -45,24 +45,30 @@ def add_lessons(new):
 OBJECTIVE = config.DATA / "studio" / "objective.yaml"
 
 
+def _load():
+    import yaml
+    data = yaml.safe_load(OBJECTIVE.read_text()) if OBJECTIVE.exists() else {}
+    data = data or {}
+    if "objectives" not in data:  # old single-goal format
+        data = {"objectives": [data]} if data else {"objectives": []}
+    return data
+
+
 def objective():
-    """Active one-off goal for this run, if any (e.g. 'Monday: 10 shirts + hats, all 8/10+')."""
-    import yaml
-    if not OBJECTIVE.exists():
-        return None
-    o = yaml.safe_load(OBJECTIVE.read_text()) or {}
-    if not o.get("active"):
-        return None
-    if o.get("run_on_or_after") and date.today() < date.fromisoformat(str(o["run_on_or_after"])):
-        return None
-    return o
+    """The first active one-off goal that is due today, if any."""
+    for i, o in enumerate(_load()["objectives"]):
+        due = not o.get("run_on_or_after") or date.today() >= date.fromisoformat(str(o["run_on_or_after"]))
+        if o.get("active") and due:
+            return {**o, "_index": i}
+    return None
 
 
-def finish_objective(result):
+def finish_objective(obj, result):
     import yaml
-    o = yaml.safe_load(OBJECTIVE.read_text()) or {}
+    data = _load()
+    o = data["objectives"][obj["_index"]]
     o.update({"active": False, "completed": date.today().isoformat(), "result": result})
-    OBJECTIVE.write_text(yaml.safe_dump(o, sort_keys=False))
+    OBJECTIVE.write_text(yaml.safe_dump(data, sort_keys=False, width=100))
 
 
 def log(title, msg):

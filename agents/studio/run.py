@@ -128,7 +128,7 @@ def pitch_cycle(only_requests=False):
 
     review = director.verify(pitches, rejected)                          # Opus verifies + writes lessons
     if obj:
-        team.finish_objective(f"{len(pitches)}/{n} pitches at {min_score}+/10")
+        team.finish_objective(obj, f"{len(pitches)}/{n} pitches at {min_score}+/10")
     for p in pitches:
         p["director_note"] = (review.get("notes") or {}).get(str(p["no"]))
     memory.save()
@@ -212,6 +212,14 @@ def resend(nos):
                   pitcher.render(out))
 
 
+def scheduled():
+    """Daily morning run: pitch on Mondays/Thursdays, or any day a one-off goal is due."""
+    if date.today().weekday() in (0, 3) or team.objective():
+        pitch_cycle()
+    else:
+        print("nothing scheduled today")
+
+
 def testmail():
     mail.send("Charlin's Studio — test email",
               "<p>If you can read this, digests will reach you. — Charlin's Studio</p>")
@@ -224,4 +232,4 @@ if __name__ == "__main__":
     elif args[0] == "resend":
         resend(args[1] if len(args) > 1 else "")
     else:
-        {"pitch": pitch_cycle, "inbox": inbox_cycle, "testmail": testmail}[args[0]]()
+        {"pitch": pitch_cycle, "inbox": inbox_cycle, "testmail": testmail, "scheduled": scheduled}[args[0]]()
