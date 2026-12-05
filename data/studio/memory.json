@@ -68,7 +68,7 @@
           }
         }
       },
-      "status": "paid",
+      "status": "passed",
       "product": "Organic Cotton Apron | SOL'S 03569",
       "total": 55.59
     },
@@ -141,7 +141,7 @@
           }
         }
       },
-      "status": "pitched",
+      "status": "passed",
       "product": "Kiss-Cut Stickers",
       "total": 241.47
     },
@@ -697,6 +697,79 @@
       "total": 36.86,
       "no": 10,
       "director_note": "Pay this first: it's your favourite #6 bite pile in a new form, needed by Jan 10 ($36.86 for 2). One concern: the reviewer said the dark bites had no yellow outline at one point, so check on the mockup that they stand out against the green cap."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Black Foam Trucker: Bite Mountain Hat (No Text)",
+      "use": "internal",
+      "why": "This answers John's request for a no-text hat that is just a fun take on the bites, and builds on #6, the charred bite pile he loved. The founders would wear it at the Jan 17 pre-order pickup and the Jan 31 Fretto pop-up, where a wordless food graphic draws questions and gives people a reason to come to the table. Ordering by Jan 7 leaves about 10 days for print and shipping.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "Black Foam Trucker: Bite Mountain Hat (No Text)",
+        "use": "internal",
+        "why": "This answers John's request for a no-text hat that is just a fun take on the bites, and builds on #6, the charred bite pile he loved. The founders would wear it at the Jan 17 pre-order pickup and the Jan 31 Fretto pop-up, where a wordless food graphic draws questions and gives people a reason to come to the table. Ordering by Jan 7 leaves about 10 days for print and shipping.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "trucker hat",
+        "preferred_color": "Black",
+        "product_color_hex": "#111111",
+        "quantity": 2,
+        "design_brief": "TEXT LINES: NONE. Zero text, per John's request; do not add any words, letters or numbers. ONE big, chunky, centred illustration that fills the cap front: a playful heaped 'mountain' of 9-10 charred jerk chicken bites stacked in a pyramid, building on the approved pile from the Sizzling Bites hat (pitch 6). BITES: each is a lumpy, irregular, torn-edged boneless chicken-thigh nugget, not a slab, cube, patty, ball, egg or tomato. Colour them very dark mahogany brown, like burnt BBQ bark (body #7A2E14), with black grill marks and small #D7261E glints only as highlights. They should be darker than their thick yellow (#F7C600) outlines, and must not be orange-red or golden-fried. CHARACTER: give 3 of the bites in the pile simple cartoon faces: one grinning wide, one with tongue out and sweat drops from the heat, one with eyes shut in bliss. The top bite has a clean half-moon bite taken out of it, with a juicy lighter interior. PROPS: one scotch bonnet tucked at the base of the pile, described as a squat, wrinkly, lantern-shaped red (#D7261E) pepper with a short green (#0E8A3A) stem, not a pumpkin, tomato, bell pepper or jalape\u00f1o. Above the pile, add steam drawn as 3 overlapping cloud puffs touching each other in one cluster, each solid opaque white inside with a thick black outline, never hollow, with no lines or wisps. STYLE: bold cartoon, thick dark outlines, simple cel shading, fun and full of character. Avoid photo-realism, haze and glow. Do not draw a background disc, circle, plate, ring or glow behind the subject. Do not draw a floor shadow, cast shadow, or gray oval under or behind the subject. Do not draw an outer outline; the white die-cut outline is added in code. Transparent background on a black cap.",
+        "include_logo": false,
+        "from_request": "da0bfbe2e8",
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "Approved, with optional polish: (1) The steam puffs sit at the base of the pile, but the brief asks for them above it. Move them above or reduce them. One puff has a stray black blob inside. (2) The brief asks for one bite with its tongue out and sweat drops, and that is missing. The faces are a wide grin, a smile and eyes shut in bliss. (3) The scotch bonnet is a little glossy and bell-pepper-like. Make it squatter, more wrinkled and lantern-shaped. (4) Some bites look slightly round, like meatballs. More torn, irregular edges would help.",
+        "strengths": "This is the only candidate with the right bite colour: dark mahogany, burnt-BBQ bark with a thick yellow-orange outline that stands out on a black cap. It is a clear pyramid pile built from lumpy bites, with fun character faces. The top bite has a bite taken out with a lighter juicy interior, as briefed. The scotch bonnet is red with a green stem at the base. There is no text, no floor shadow, no background disc and no stereotyping. It reads well at cap size. The other two candidates drew bright orange or red-orange bites and long chili peppers instead of a scotch bonnet. They also have gray or purple floor shadows, which the brief forbids."
+      },
+      "production": {
+        "blueprint_id": 1735,
+        "provider_id": 99,
+        "variant_id": 118542,
+        "product_name": "Foam Trucker Hat (OTTO Cap)",
+        "variant_name": "One size / Black",
+        "quantity": 2,
+        "reason": "Printify Choice (Printify first, per the rules) offers the OTTO Foam Trucker in Black with a printed 1890x765 front print area, which suits the single large bite-mountain illustration and the black #111111 brand colour; the provider's location isn't listed, so US base still needs confirming, with Printful (provider 410, same variant 118542) as the backup.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-black-foam-trucker-bite-mountain-hat-no--8f03.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b144826720128ec65049d65/118542/109489/studio-black-foam-trucker-bite-mountain-hat-no-text.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b144826720128ec65049d65/118542/110282/studio-black-foam-trucker-bite-mountain-hat-no-text.jpg?camera_label=side",
+          "https://images-api.printify.com/mockup/6b144826720128ec65049d65/118542/110281/studio-black-foam-trucker-bite-mountain-hat-no-text.jpg?camera_label=person-2-front"
+        ],
+        "costs": {
+          "subtotal": 29.92,
+          "shipping": 7.68,
+          "tax": 0.0,
+          "total": 37.6
+        },
+        "order": {
+          "order_id": "6b144828a0067b90ed093cb9",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 29.92,
+            "shipping": 7.68,
+            "tax": 0.0,
+            "total": 37.6
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Foam Trucker Hat (OTTO Cap)",
+      "sent_back": [
+        "1) The pepper is a bell pepper: tall, glossy, smooth, with lobes and a curly stem. The brief says explicitly not a bell pepper. Redraw it as a squat, wrinkly, lantern-shaped scotch bonnet with a short green stem, in side view. 2) The steam is wrong. It is thin gray wisps at the top left and by the pepper, not 3 overlapping solid white cloud puffs with a thick black outline. Ask for one cluster of 3 opaque white puffs above the pile and remove the wisps. 3) A gray oval floor shadow shows under the bottom left of the pile. Add 'no floor shadow, no cast shadow, no gray oval' and remove it. 4) The",
+        "1) The brief asks for 3 steam puffs above the pile and there are none; add 3 overlapping, solid opaque white cloud puffs in one cluster with a thick black outline, never hollow. 2) The bottom of the pile is cut off flat, and the white outline is clipped at the bottom-left and bottom-right; redraw the whole pile with a natural, complete base. 3) There is a gray scribbly floor shadow at the bottom-left under the pile; say 'no floor shadow, no cast shadow, no gray marks under the subject'. 4) The bites are a medium orange-brown with a thin dark-orange edge. Make them very dark mahogany (#7A2E14, "
+      ],
+      "product_issues": [],
+      "total": 37.6,
+      "no": 11,
+      "director_note": "Order by Jan 7 ($37.60 for 2). It's the only candidate with properly dark mahogany bites and a real scotch bonnet. It scored 7, so check the mockup for leftover floor-shadow marks and a fully drawn base before paying."
     }
   ],
   "feedback": [
@@ -717,6 +790,24 @@
       "pitch_no": 8,
       "verdict": "pass",
       "text": "Passed: only the bites design (#6) was one I liked."
+    },
+    {
+      "date": "2026-12-05",
+      "pitch_no": 1,
+      "verdict": "pass",
+      "text": "I don't like how it needs to be hung up. It's not very practical for outdoor events and I don't see a use for it. I like the image and concept, but the item itself is useless to me."
+    },
+    {
+      "date": "2026-12-05",
+      "pitch_no": 1,
+      "verdict": "pass",
+      "text": "Neither Idea I like"
+    },
+    {
+      "date": "2026-12-05",
+      "pitch_no": 2,
+      "verdict": "pass",
+      "text": "Neither Idea I like"
     }
   ]
 }
