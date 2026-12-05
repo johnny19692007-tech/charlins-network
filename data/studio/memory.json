@@ -283,6 +283,72 @@
       "product": "Kiss-Cut Stickers",
       "total": 180.1,
       "remake_of": 2
+    },
+    {
+      "title": "Charlin's Booth Banner",
+      "use": "internal",
+      "why": "Right now the pickup table at Copley North (Jan 17) and the Fretto pop-up (Jan 31) have no signage. A bold banner makes us visible from across the floor and looks legit in photos for the pitch deck. We can reuse it at Boston Public Market vendor days once those are booked.",
+      "needed_by": "2027-01-07",
+      "critic": {
+        "score": 7,
+        "approve": true,
+        "issues": "Minor only. (1) The brief asked for a wide layout with the illustration on the left and text on the right, but this is a tall/portrait stack, so confirm the banner template matches this orientation or re-lay it out wide. (2) The brief called for red #D7261E flames, but the flames are yellow only. Adding a few red tongues would match the brief and give more depth. (3) The green @CHARLINSJERK on black has lower contrast than the other lines and is the smallest text, so it may be hard to read from across the floor. Bump the size or use a brighter green. (4) Faint white smoke wisps are thin, but acceptable at banner scale.",
+        "strengths": "Text is spelled exactly right (CHARLIN'S / REAL JAMAICAN JERK / @CHARLINSJERK) and uses the correct brand colors in a clear size hierarchy. The bold condensed type is very legible. The flat vector jerk pan with charred, grill-marked chicken, smoke curls and flames is appetizing and on-brand, with no stereotypes, flags or photo backgrounds. It sits cleanly on the black product color, has good spacing, and has a strong food-truck feel that is visible from a distance."
+      },
+      "no": 5,
+      "date": "2026-12-05",
+      "brief": {
+        "title": "Charlin's Booth Banner",
+        "use": "internal",
+        "why": "Right now the pickup table at Copley North (Jan 17) and the Fretto pop-up (Jan 31) have no signage. A bold banner makes us visible from across the floor and looks legit in photos for the pitch deck. We can reuse it at Boston Public Market vendor days once those are booked.",
+        "needed_by": "2027-01-07",
+        "printful_search": "banner",
+        "preferred_color": "black",
+        "product_color_hex": "#111111",
+        "quantity": 1,
+        "design_brief": "Wide layout. Illustration on the left: a smoking jerk pan full of charred chicken bites, with curls of white-gray smoke and yellow #F7C600 / red #D7261E flames underneath, in flat vector style. Text to the right, stacked: line 1 'CHARLIN'S' in big yellow #F7C600, line 2 'REAL JAMAICAN JERK' in white, line 3 '@CHARLINSJERK' in green #0E8A3A. The rooster logo goes above the text. (EXISTING ARTWORK is tall/portrait: pick a product whose print area has that shape)",
+        "include_logo": true,
+        "from_request": null,
+        "fulfillment": "pod"
+      },
+      "production": {
+        "blueprint_id": 1212,
+        "provider_id": 99,
+        "variant_id": 92228,
+        "product_name": "Matte Banner",
+        "variant_name": "36\" x 48\" (Vertical)",
+        "quantity": 1,
+        "reason": "The brief says the existing artwork is tall/portrait, so I picked the Matte Banner in a vertical 36x48 size. That's big enough to read from across the floor and still fits a pickup table or pop-up. The print area is 10950x14550 and prints the full design on a banner that can be reused at later vendor days. I didn't check price or stock. The banner has no color options, so the black background has to be part of the artwork.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-5-charlin-s-booth-banner-remake.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b13c993a69a837c430786a7/92228/63322/studio-charlins-booth-banner.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b13c993a69a837c430786a7/92228/67614/studio-charlins-booth-banner.jpg?camera_label=context-1",
+          "https://images-api.printify.com/mockup/6b13c993a69a837c430786a7/92228/69525/studio-charlins-booth-banner.jpg?camera_label=context-2"
+        ],
+        "costs": {
+          "subtotal": 26.55,
+          "shipping": 18.29,
+          "tax": 0.0,
+          "total": 44.84
+        },
+        "order": {
+          "order_id": "6b13c994b809964b16089847",
+          "provider": "Printify",
+          "pay_url": "https://printify.com/app/store/orders",
+          "costs": {
+            "subtotal": 26.55,
+            "shipping": 18.29,
+            "tax": 0.0,
+            "total": 44.84
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Matte Banner",
+      "total": 44.84,
+      "remake_of": 3
     }
   ],
   "feedback": []
