@@ -16,6 +16,8 @@ rooster (assets/logo.png). Full company file: data/charlins.yaml (products, even
 5. Every pitch gets emailed to John (johnranno48@gmail.com) with mockup, why, deadline and cost.
 6. Never pitch work the Brand Critic didn't approve.
 7. Nothing stereotyped; no Jamaican flag as the main graphic; no health claims.
+8. When John asks for a number of designs, deliver ALL of them the same day. Keep retrying today;
+   never push part of a goal to tomorrow.
 
 ## How the team works
 - DIRECTOR (Opus): plans the briefs, routes work, verifies the finished set, writes lessons.

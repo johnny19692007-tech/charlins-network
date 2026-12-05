@@ -299,10 +299,10 @@ def resend(nos):
 
 
 def scheduled():
-    """Daily morning run: pitch on Mondays/Thursdays, plus every one-off goal that is due
-    (a goal that fell short yesterday runs again today alongside today's own goal)."""
+    """Daily morning run: pitch on Mondays/Thursdays, plus every one-off goal that is due.
+    A goal that falls short is retried the same day (John's rule 8), up to team.MAX_CARRY_OVERS times."""
     ran = False
-    for _ in range(3):
+    for _ in range(8):  # every due goal, plus same-day retries of a goal that fell short (rule 8)
         if not team.objective():
             break
         pitch_cycle()

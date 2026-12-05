@@ -63,7 +63,7 @@ def objective():
     return None
 
 
-MAX_CARRY_OVERS = 2
+MAX_CARRY_OVERS = 3  # extra same-day attempts before a goal is closed short
 
 
 def finish_objective(obj, result, made=0, made_titles=(), outage=False):
@@ -85,13 +85,13 @@ def finish_objective(obj, result, made=0, made_titles=(), outage=False):
             o.setdefault("original_pitches", o.get("pitches"))
             o["pitches"] = need
             o["carry_overs"] = carried + 1
-            o["run_on_or_after"] = (date.today() + __import__("datetime").timedelta(days=1)).isoformat()
+            o["run_on_or_after"] = date.today().isoformat()  # John's rule 8: finish it TODAY, never tomorrow
             o["history"] = (o.get("history") or []) + [f"{date.today().isoformat()}: {result}"]
             if made_titles:
                 o["focus"] = (o.get("focus") or "").rstrip() + (
-                    f"\nCARRY-OVER {carried + 1}: already made {', '.join(made_titles)}. "
+                    f"\nRETRY {carried + 1}: already made {', '.join(made_titles)}. "
                     f"Make the remaining {need} so the full set above is complete.")
-            print(f"[director] goal short by {need} — carried over to tomorrow")
+            print(f"[director] goal short by {need} — trying again today")
         else:
             o.update({"active": False, "completed": date.today().isoformat(), "result": result})
         OBJECTIVE.write_text(yaml.safe_dump(data, sort_keys=False, width=100))

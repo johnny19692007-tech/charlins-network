@@ -475,7 +475,7 @@
           }
         }
       },
-      "status": "pitched",
+      "status": "passed",
       "product": "Snapback Trucker Cap (Yupoong, Printify Choice)",
       "sent_back": [],
       "product_issues": [],
@@ -545,7 +545,7 @@
           }
         }
       },
-      "status": "pitched",
+      "status": "passed",
       "product": "Foam Trucker Hat (OTTO Cap)",
       "sent_back": [
         "1) The shape still reads as a bell pepper or tomato, not a scotch bonnet. Redraw it squat and lantern-shaped, with 3-4 deep wrinkly lobes, a slightly pointed bottom tip and a dimpled top where the stem sits. Say 'not a bell pepper, not a tomato' again. 2) The pepper is tilted so the stem points down and to the right, which looks like it is upside down. Draw it upright in side view with the stem on top, curling slightly. 3) The heat sparks are thin and orange with no black outline. Make exactly 3 solid #F7C600 sparks with black (#111111) outlines, popping off the top. 4) The outlines on the pep",
@@ -557,5 +557,24 @@
       "director_note": "Pay this first, since it's needed by Jan 10. It's the only candidate across two hat briefs that actually reads as a scotch bonnet, so lock this art in for future pepper designs."
     }
   ],
-  "feedback": []
+  "feedback": [
+    {
+      "date": "2026-12-05",
+      "pitch_no": 6,
+      "verdict": "love",
+      "text": "Loved this one: the pile of charred jerk bites. It's the only design I actually liked."
+    },
+    {
+      "date": "2026-12-05",
+      "pitch_no": 7,
+      "verdict": "pass",
+      "text": "Passed: only the bites design (#6) was one I liked."
+    },
+    {
+      "date": "2026-12-05",
+      "pitch_no": 8,
+      "verdict": "pass",
+      "text": "Passed: only the bites design (#6) was one I liked."
+    }
+  ]
 }
