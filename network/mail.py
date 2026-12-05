@@ -1,6 +1,7 @@
 """Agent inbox: send digests and read requests over Gmail (app password)."""
 import email
 import imaplib
+import re
 import smtplib
 from email.header import decode_header, make_header
 from email.message import EmailMessage
@@ -104,6 +105,10 @@ def fetch_new(allowed_senders):
                 if not mid or mid in done:
                     continue
                 done.add(mid)
+                full = _body(m)
+                quoted = full[len(_strip_quoted(full)):]
+                # pitch numbers shown in the email he is replying to ("#9 · Title")
+                nos = list(dict.fromkeys(int(n) for n in re.findall(r"#(\d+)\s*[·•]", quoted)))
                 out.append({"from": addr, "subject": str(make_header(decode_header(m["Subject"] or ""))),
-                            "body": _strip_quoted(_body(m))[:4000], "message_id": mid})
+                            "body": _strip_quoted(full)[:4000], "message_id": mid, "replying_to_pitches": nos})
     return out

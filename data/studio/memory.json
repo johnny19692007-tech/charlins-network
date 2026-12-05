@@ -68,7 +68,7 @@
           }
         }
       },
-      "status": "passed",
+      "status": "paid",
       "product": "Organic Cotton Apron | SOL'S 03569",
       "total": 55.59
     },
@@ -141,7 +141,7 @@
           }
         }
       },
-      "status": "passed",
+      "status": "pitched",
       "product": "Kiss-Cut Stickers",
       "total": 241.47
     },
@@ -334,7 +334,7 @@
           }
         }
       },
-      "status": "pitched",
+      "status": "passed",
       "product": "Matte Banner",
       "total": 44.84,
       "remake_of": 3
@@ -618,7 +618,7 @@
           }
         }
       },
-      "status": "pitched",
+      "status": "passed",
       "product": "Foam Trucker Hat (OTTO Cap), Printify Choice",
       "sent_back": [
         "1) Remove the pale cream disc behind the bite and the gray oval shadow under it. The brief bans any background disc, circle, plate or ring, and the disc reads as haze on the white cap. 2) The bite mark is a tiny notch at the top-left with almost no interior showing. Redraw it as a clean scalloped bite out of the TOP-RIGHT corner, with a visible lighter #C9773E interior. 3) The drip at the bottom is yellow and looks like a cheese blob or a foot. Replace it with 2-3 fat #D7261E sauce drips running off the bottom edge. 4) Add the 3 solid white-filled cartoon steam puffs with a thick black outline"
@@ -688,7 +688,7 @@
           }
         }
       },
-      "status": "pitched",
+      "status": "passed",
       "product": "Classic Dad Hat (ValuCap, Duplium)",
       "sent_back": [
         "1) Steam is wrong. Two empty outlined bubbles read as speech or thought bubbles, and there are thin gray wisps beside them. Redraw as exactly 3 solid white-filled cartoon cloud puffs with a black outline, clustered together above the pile, with no wisps, no lines and nothing that looks like a speech bubble. 2) Two or three bites are bright yellow-orange discs with a ring, and they look like orange slices, cookies or plantain. Make every bite the same very dark mahogany #7A2E14 with black grill marks, and no round yellow bites. 3) The bites have no thick yellow #F7C600 outline, and the dark bro"
@@ -793,19 +793,19 @@
     },
     {
       "date": "2026-12-05",
-      "pitch_no": 1,
+      "pitch_no": 5,
       "verdict": "pass",
       "text": "I don't like how it needs to be hung up. It's not very practical for outdoor events and I don't see a use for it. I like the image and concept, but the item itself is useless to me."
     },
     {
       "date": "2026-12-05",
-      "pitch_no": 1,
+      "pitch_no": 9,
       "verdict": "pass",
       "text": "Neither Idea I like"
     },
     {
       "date": "2026-12-05",
-      "pitch_no": 2,
+      "pitch_no": 10,
       "verdict": "pass",
       "text": "Neither Idea I like"
     }

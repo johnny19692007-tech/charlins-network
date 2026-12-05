@@ -34,11 +34,16 @@ def quick_parse(body):
     return actions
 
 
-def parse(e):
+def parse(e, recent=None):
     quick = quick_parse(e.get("body"))
     if quick:
         return quick
-    p = f"""EMAIL subject: {e['subject']}\nbody:\n{e['body']}
+    shown = e.get("replying_to_pitches") or []
+    ctx = (f"He is REPLYING TO AN EMAIL THAT SHOWED PITCHES {shown} (in that order). 'First', 'second', "
+           f"'both', 'neither', 'this one' etc. refer to THOSE pitch numbers.\n" if shown else "")
+    ctx += f"RECENT PITCHES (no, title): {json.dumps(recent or [])}\n"
+    ctx += "pitch_no must be a real pitch number from these lists, or null. Never number by position.\n"
+    p = f"""{ctx}EMAIL subject: {e['subject']}\nbody:\n{e['body']}
 Return {{"actions": [{{"type": "request" | "pass" | "redo" | "approved" | "love" | "feedback",
 "pitch_no": int or null, "text": "what he wants or why, in his words"}}]}}"""
     return llm.ask_json(system(), p, model=team.WORKER)["actions"]
@@ -48,7 +53,15 @@ def process(memory, company):
     """Returns number of new requests queued."""
     new = 0
     for e in mail.fetch_new(company.get("owners", [])):
-        actions = parse(e)
+        recent = [[p["no"], p["title"]] for p in memory.data["pitches"][-15:]]
+        actions = parse(e, recent)
+        shown, known = e.get("replying_to_pitches") or [], {p["no"] for p in memory.data["pitches"]}
+        for a in actions:  # guard: a positional number ("1", "2") in a reply maps to the pitches shown
+            n = a.get("pitch_no")
+            if shown and n is not None and n not in shown and 1 <= n <= len(shown):
+                a["pitch_no"] = shown[n - 1]
+            elif n is not None and n not in known:
+                a["pitch_no"] = None
         for a in actions:
             t = a["type"]
             if t in ("request", "redo"):
@@ -58,7 +71,8 @@ def process(memory, company):
             if t in ("pass", "approved", "feedback", "redo", "love"):
                 memory.add_feedback(a["text"], a.get("pitch_no"), t)
                 for p in memory.data["pitches"]:
-                    if p["no"] == a.get("pitch_no") and t in ("pass", "approved"):
+                    if p["no"] == a.get("pitch_no") and t in ("pass", "approved") \
+                            and p.get("status") not in ("paid", "canceled"):  # never undo a real order
                         p["status"] = "passed" if t == "pass" else "approved"
                 memory.save()
         summary = "; ".join(f"{a['type']}{' #' + str(a['pitch_no']) if a.get('pitch_no') else ''}" for a in actions)
