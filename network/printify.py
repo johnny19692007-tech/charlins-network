@@ -99,33 +99,25 @@ def create_product(title, blueprint_id, provider_id, variant_id, position, image
     return {"product_id": prod["id"], "mockups": mocks, "unit_cost_cents": cost}
 
 
+def estimate(product_id, variant_id, quantity, unit_cost_cents):
+    """Price estimate WITHOUT creating an order (John orders himself). Shipping is best-effort."""
+    sub = round((unit_cost_cents or 0) * quantity / 100, 2)
+    ship = None
+    try:
+        s = config.SHIP_TO
+        r = _post(f"/shops/{shop_id()}/orders/shipping.json", {
+            "line_items": [{"product_id": product_id, "variant_id": variant_id, "quantity": quantity}],
+            "address_to": {"country": "US", "region": s["state_code"], "address1": s["address1"],
+                           "city": s["city"], "zip": s["zip"]}})
+        ship = round(r.get("standard") / 100, 2) if r.get("standard") is not None else None
+    except Exception as e:
+        print(f"[printify] shipping estimate failed: {e}")
+    return {"subtotal": sub, "shipping": ship, "tax": None,
+            "total": round(sub + (ship or 0), 2), "estimate": True}
+
+
 def order_status(order_id):
     """on-hold (waiting for John), pending / sending-to-production / in-production / fulfilled
     (paid), canceled ..."""
     return _get(f"/shops/{shop_id()}/orders/{order_id}.json").get("status")
 
-
-def create_order(product_id, variant_id, quantity, label):
-    s = config.SHIP_TO
-    first, _, last = (s["name"] or "John Ranno").partition(" ")
-    sid = shop_id()
-    order = _post(f"/shops/{sid}/orders.json", {
-        "external_id": f"{label[:30]}-{int(time.time())}", "label": label[:40],
-        "line_items": [{"product_id": product_id, "variant_id": variant_id, "quantity": quantity}],
-        "shipping_method": 1, "send_shipping_notification": False,
-        "address_to": {"first_name": first, "last_name": last or "-", "email": s["email"],
-                       "country": "US", "region": s["state_code"], "address1": s["address1"],
-                       "city": s["city"], "zip": s["zip"]},
-    })  # created on hold — NOT sent to production
-    oid = order["id"]
-    detail = {}
-    for _ in range(6):  # totals are calculated a few seconds after creation
-        time.sleep(4)
-        detail = _get(f"/shops/{sid}/orders/{oid}.json")
-        if detail.get("total_price"):
-            break
-    c = lambda k: round((detail.get(k) or 0) / 100, 2)
-    costs = {"subtotal": c("total_price"), "shipping": c("total_shipping"), "tax": c("total_tax"),
-             "total": round(c("total_price") + c("total_shipping") + c("total_tax"), 2)}
-    return {"order_id": oid, "provider": "Printify",
-            "pay_url": "https://printify.com/app/store/orders", "costs": costs}

@@ -8,6 +8,10 @@ C = {"black": "#111111", "yellow": "#F7C600", "green": "#0E8A3A", "red": "#D7261
 def _money(costs):
     if not costs:
         return "Price shows once Printful is connected"
+    if costs.get("estimate"):
+        ship = f"${costs['shipping']:.2f}" if costs.get("shipping") is not None else "shown at checkout"
+        return (f"About ${costs.get('subtotal'):.2f} + shipping {ship} + tax at checkout"
+                f" ≈ <b>${costs.get('total'):.2f}</b>")
     return (f"Product ${costs.get('subtotal')} + shipping ${float(costs.get('shipping') or 0):.2f} + tax ${costs.get('tax', 0)}"
             f" = <b>${costs.get('total')}</b>")
 
@@ -36,6 +40,11 @@ def render(pitches, note=None):
             button = (f'<a href="{order["pay_url"]}" style="display:inline-block;background:{C["green"]};color:#fff;'
                       f'padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">Approve &amp; pay '
                       f'({prov} order #{order["order_id"]})</a>')
+        elif prod.get("route") == "printify":
+            button = (f'<a href="https://printify.com/app/store/products" style="display:inline-block;background:{C["green"]};'
+                      f'color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">'
+                      f'Order it yourself in Printify</a><p style="color:#555;font-size:13px">It\'s in your store as '
+                      f'"[Studio] {html.escape(p["title"])}". No order was created — your cart stays clear.</p>')
         else:
             button = '<i>Order will appear here once a print shop is connected.</i>'
         cards.append(f"""
@@ -66,6 +75,6 @@ def render(pitches, note=None):
     • <code>PASS 2 — too busy</code> skip a pitch and say why (it learns your taste)<br>
     • <code>REDO 1 — make it green, bigger text</code> redesign a pitch<br>
     • <code>NEXT: tote bags for the Fretto pop-up</code> request your next product any time<br>
-    Paying the order is your approval — nothing prints until you pay (Printify: "Send to production").
+    Nothing is ordered for you: Printify designs are saved as products in your store. Order the ones you want yourself.
   </div>
 </div>"""

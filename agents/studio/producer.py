@@ -1,8 +1,8 @@
-"""Helper 4 — Producer. Picks the real product, makes mockups, prices it, and sets up the order
-John only has to pay for.
+"""Helper 4 — Producer. Picks the real product, makes mockups and prices it. On Printify it only
+creates the PRODUCT in John's store — never an order (John orders it himself).
 
 Three routes:
-  printify  cheapest print-on-demand (default when PRINTIFY_TOKEN is set) — order created on hold
+  printify  cheapest print-on-demand (default when PRINTIFY_TOKEN is set) — product only, no order
   printful  print-on-demand fallback — draft order
   bulk      stickers/labels/flyers in quantity — print-ready file + best bulk shop link (5-10x cheaper)
 """
@@ -110,9 +110,10 @@ def produce(brief, png, slug, selection):
     if r == "printify":
         prod = printify.create_product(brief["title"], pick["blueprint_id"], pick["provider_id"],
                                        pick["variant_id"], pf["placement"], url)
-        order = printify.create_order(prod["product_id"], pick["variant_id"], pick["quantity"], slug)
+        costs = printify.estimate(prod["product_id"], pick["variant_id"], pick["quantity"], prod["unit_cost_cents"])
         return {**pick, "route": r, "placement": pf["placement"], "print_file": url,
-                "mockups": prod["mockups"] or [url], "costs": order["costs"], "order": order}
+                "mockups": prod["mockups"] or [url], "costs": costs, "order": None,
+                "printify_product_id": prod["product_id"]}
     mocks = printful.mockups(pick["product_id"], pick["variant_id"], pf["placement"], url, pf["width"], pf["height"])
     order = printful.draft_order(pick["variant_id"], pick["quantity"], pf["placement"], url, slug)
     costs = order.get("costs") or printful.estimate(pick["variant_id"], pick["quantity"], pf["placement"], url)
