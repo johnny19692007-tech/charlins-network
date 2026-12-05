@@ -1454,6 +1454,73 @@
       "total": 37.6,
       "no": 23,
       "director_note": "Order by Jan 7 ($37.60 for 2), but check the mockup first. The Critic scored it only 6/10 and called the art 'unchanged', so it's #19 as-is rather than the refined version you asked for. Also confirm the mascot is centred with the single CHARLIN'S line underneath, not the old side-by-side lockup."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "White Foam Trucker: Dancing Jerk Bite Mascot, Front Only, No Text (#19 art, enlarged)",
+      "use": "internal",
+      "why": "John asked to redo #23 with only the #19 dancing jerk bite mascot, enlarged, and no text. He liked #19 a lot and wants it on the white foam trucker we've been using. The crew will wear it at the Jan 17 pre-order pickup at Copley North and the Jan 31 Fretto pop-up. A big, fun mascot makes the booth look legit and gives customers something to photograph for Instagram.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "White Foam Trucker: Dancing Jerk Bite Mascot, Front Only, No Text (#19 art, enlarged)",
+        "use": "internal",
+        "why": "John asked to redo #23 with only the #19 dancing jerk bite mascot, enlarged, and no text. He liked #19 a lot and wants it on the white foam trucker we've been using. The crew will wear it at the Jan 17 pre-order pickup at Copley North and the Jan 31 Fretto pop-up. A big, fun mascot makes the booth look legit and gives customers something to photograph for Instagram.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "trucker hat",
+        "preferred_color": "White",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 2,
+        "design_brief": "REUSE the exact approved #19 dancing jerk bite mascot illustration and do NOT redraw it. John liked that specific drawing, so this is a reuse of art he asked for, not a new bite-as-mascot concept (that concept is retired for new designs).\n\nSTEP 0 (required before layout): no illustration-only master exists for #19, which is why earlier attempts dragged the CHARLIN'S lockup along. First create the master in code: crop the #19 file to the mascot artwork only, mask out the baked-in wordmark and all text, and save it as a transparent-background, illustration-only master.\n\nLAYOUT (code layout step, not the worker):\n- Re-centre the mascot horizontally and vertically on the foam front panel.\n- Scale it as large as the print area allows, filling roughly 85-90% of the printable height, with a clear margin on all four sides so the white die-cut outline isn't clipped.\n- TEXT LINES: NONE. This is intentional per John, so the Critic should not flag the missing hat text line, and no wordmark should remain anywhere.\n- Strip any near-gray floor shadow or small detached marks before the die-cut.\n- White die-cut outline is added in code.\n\nBACK PRINT: none. Printify has no back print area on this hat, and John is being asked about that separately.\n\nPITCH NOTE: say plainly that the drawing itself is unchanged from #19. Only the text was removed, and the size and placement were enlarged and centred. NOTE FOR THE CRITIC: this is John's own pick, pitch #19's artwork unchanged, enlarged to fill the print area, with its old text REMOVED as John asked. The drawing is ALREADY APPROVED: do not score the concept or style. Score only print problems: clipping, blur, unreadable text.",
+        "include_logo": false,
+        "from_request": "c27404ca7c",
+        "reuse_pitch": 19,
+        "reuse_keep_text": false,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 8,
+        "approve": true,
+        "issues": "",
+        "strengths": "The mascot is fully visible, with clear margin on all sides: the gloved hands, feet and comb are not clipped. Line work is crisp and clean, with no blur, smudges, stray marks or gray floor shadow. No text or wordmark remains, as John asked. The thick black outlines keep the white wings and gloves readable on the white foam trucker. The brown body, red comb and yellow beak and feet fit the brand colors. The art is large and bold enough to read at cap size and to photograph well at the pickup and pop-up events."
+      },
+      "production": {
+        "blueprint_id": 1735,
+        "provider_id": 99,
+        "variant_id": 118549,
+        "product_name": "Foam Trucker Hat (OTTO Cap), Printify Choice",
+        "variant_name": "One size / White",
+        "quantity": 2,
+        "reason": "Printify Choice is the Printify provider for the OTTO foam trucker, and the White variant (118549) matches the requested white foam trucker with a front print area of 1890x765, so the enlarged #19 mascot can be placed front-only with no back print.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-white-foam-trucker-dancing-jerk-bite-mas-ed8b.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b1465fd80d471b0d30e95fa/118549/109489/studio-white-foam-trucker-dancing-jerk-bite-mascot-front-only-no-text-19-art-enlarged.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b1465fd80d471b0d30e95fa/118549/110282/studio-white-foam-trucker-dancing-jerk-bite-mascot-front-only-no-text-19-art-enlarged.jpg?camera_label=side",
+          "https://images-api.printify.com/mockup/6b1465fd80d471b0d30e95fa/118549/110281/studio-white-foam-trucker-dancing-jerk-bite-mascot-front-only-no-text-19-art-enlarged.jpg?camera_label=person-2-front"
+        ],
+        "costs": {
+          "subtotal": 29.92,
+          "shipping": 7.68,
+          "tax": null,
+          "total": 37.6,
+          "estimate": true
+        },
+        "order": null,
+        "printify_product_id": "6b1465fd80d471b0d30e95fa",
+        "extra_prints": {},
+        "back_note": null
+      },
+      "status": "pitched",
+      "product": "Foam Trucker Hat (OTTO Cap), Printify Choice",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 37.6,
+      "no": 24,
+      "director_note": "Place this order by Jan 7: 2 hats at $37.60 total (about $18.80 each), and the product is already set up in the Printify store. This is your #19 art exactly as approved, just enlarged with the text removed. The team has stopped drawing new bite mascots, but this one stays because you picked it. Before you buy, check the mockup: the brown bite body leaned a little meatball-like on #19."
     }
   ],
   "feedback": [
