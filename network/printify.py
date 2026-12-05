@@ -71,6 +71,8 @@ def get_variants(blueprint_id, provider_id):
 
 def print_area(blueprint_id, provider_id, variant_id):
     """Look through ALL variants (get_variants only shows the worker the first 60)."""
+    if not (blueprint_id and provider_id and variant_id):
+        raise ValueError("blueprint_id, provider_id and variant_id are all required: look them up with the tools")
     r = _get(f"/catalog/blueprints/{blueprint_id}/print_providers/{provider_id}/variants.json")
     vs = r.get("variants", [])
     v = next((x for x in vs if x["id"] == variant_id), None)
@@ -131,3 +133,23 @@ def order_status(order_id):
     (paid), canceled ..."""
     return _get(f"/shops/{shop_id()}/orders/{order_id}.json").get("status")
 
+
+
+def find_back_hats():
+    """Hats/caps whose print provider offers a BACK print area (for two-sided hats)."""
+    bps = _get("/catalog/blueprints.json")
+    hats = [b for b in bps if any(w in b["title"].lower() for w in ("hat", "cap", "trucker", "snapback", "beanie"))]
+    out = []
+    for b in hats:
+        try:
+            for pr in _get(f"/catalog/blueprints/{b['id']}/print_providers.json"):
+                vs = _get(f"/catalog/blueprints/{b['id']}/print_providers/{pr['id']}/variants.json").get("variants", [])
+                pos = sorted({ph["position"] for v in vs[:5] for ph in v.get("placeholders", [])})
+                line = f"{b['id']} | {b['title']} | provider {pr['id']} {pr.get('title')} | {pos}"
+                print(line)
+                if any("back" in x for x in pos):
+                    out.append(line)
+        except Exception as e:
+            print(f"{b['id']} {b['title']}: {e}")
+    print("\nWITH A BACK PRINT AREA:\n" + "\n".join(out))
+    return out

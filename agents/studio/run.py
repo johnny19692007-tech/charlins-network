@@ -446,6 +446,6 @@ if __name__ == "__main__":
     elif args[0] == "resend":
         resend(args[1] if len(args) > 1 else "")
     else:
-        {"pitch": pitch_cycle, "inbox": inbox_cycle, "inbox-check": inbox_check, "inbox-peek": inbox_peek, "requests": requests_cycle,
+        {"pitch": pitch_cycle, "inbox": inbox_cycle, "inbox-check": inbox_check, "inbox-peek": inbox_peek, "hat-areas": printify.find_back_hats, "requests": requests_cycle,
          "rnd": _rnd, "cancel-orders": cancel_orders,
          "testmail": testmail, "scheduled": scheduled}[args[0]]()
