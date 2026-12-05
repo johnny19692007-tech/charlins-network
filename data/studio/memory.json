@@ -1,0 +1,77 @@
+{
+  "pitches": [
+    {
+      "no": 1,
+      "date": "2026-12-05",
+      "title": "Charlin's Crew Apron",
+      "use": "internal",
+      "why": "Both founders need a uniform that looks legit for the Jan 17 pre-order pickup and the Jan 31 Fretto pop-up. Those events will also produce the photos and video for the Feb 4 E-Hub pitch deck. Branded aprons make two students handing out bags look like a real food brand to customers and judges.",
+      "needed_by": "2027-01-10",
+      "brief": {
+        "title": "Charlin's Crew Apron",
+        "use": "internal",
+        "why": "Both founders need a uniform that looks legit for the Jan 17 pre-order pickup and the Jan 31 Fretto pop-up. Those events will also produce the photos and video for the Feb 4 E-Hub pitch deck. Branded aprons make two students handing out bags look like a real food brand to customers and judges.",
+        "needed_by": "2027-01-10",
+        "printful_search": "apron",
+        "preferred_color": "black",
+        "quantity": 2,
+        "design_brief": "Black apron with the print centered on the chest. Put the Charlin's logo in full color, about 8 in wide. Directly below it, the tagline 'Real Jamaican jerk, charred and ready' in a clean bold sans-serif, colored yellow #F7C600. Near the bottom hem, small text in white that says '@charlinsjerk'. Keep it minimal and high-contrast so it reads well in photos and video. No extra graphics, no flag.",
+        "include_logo": true,
+        "from_request": null
+      },
+      "critic": {
+        "score": 1,
+        "approve": false,
+        "issues": "1) Misspelling: the text reads 'Jamiian' instead of 'Jamaican', so the brand tagline is wrong. Must read exactly 'Real Jamaican jerk, charred and ready'. 2) Missing logo: no Charlin's logo (assets/logo.png) in full color, about 8 in wide, which the brief requires. 3) Missing handle: no '@charlinsjerk' in white near the bottom hem. 4) Wrong colors: the tagline is black text on a white background. It should be yellow #F7C600 on a black apron (the design file should have a transparent background, not white). Black text would be invisible on a black apron. 5) Wrong typography: it's a thin, light serif, but the brief calls for a clean, bold sans-serif. 6) Inconsistent text: the two lines are different sizes and not centered with each other, so it looks accidental rather than designed. 7) Layout: the text sits in the lower part of a large white canvas, with no chest-centered composition or hierarchy of logo, tagline, then handle. 8) Brand energy: it's a bare text file with no personality, so it wouldn't make two students look like a real food brand in photos, video, or the pitch deck. Rebuild from scratch: transparent background, logo on top, correctly spelled yellow bold sans-serif tagline below, white small @charlinsjerk near the hem, with high contrast and no extra graphics.",
+        "strengths": "Nothing is stereotyped, and there are no flag graphics, photo backgrounds, or tiny details. The two-line tagline break is a reasonable idea, but the content is wrong."
+      },
+      "production": {
+        "product_id": 565,
+        "variant_id": 14453,
+        "product_name": "Organic Cotton Apron | SOL'S 03569",
+        "variant_name": "SOL's 03569 (Black / One size)",
+        "quantity": 2,
+        "reason": "This is the black organic cotton bib apron. It's in stock at a sensible price ($24.25), and it suits a full-color logo, yellow tagline and small white text. The cheaper Liberty 5502 is embroidery-only, which handles fine text and a full-color 8 in logo poorly. The other aprons are either white only or all-over print.",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261205-1-charlin-s-crew-apron.png",
+        "mockups": [
+          "https://printful-upload.s3-accelerate.amazonaws.com/tmp/ecc8541514b2d45fd91b68a872341a45/organic-cotton-apron-black-front-6b13b63baa8e1.jpg"
+        ],
+        "costs": {
+          "currency": "USD",
+          "subtotal": 48.5,
+          "discount": 0.0,
+          "shipping": 7.090000000000001,
+          "digitization": 0.0,
+          "additional_fee": 0.0,
+          "fulfillment_fee": 0.0,
+          "retail_delivery_fee": "0.00",
+          "tax": "0.00",
+          "vat": 0.0,
+          "total": 55.59
+        },
+        "order": {
+          "order_id": 192512416,
+          "pay_url": "https://www.printful.com/dashboard?order_id=192512416",
+          "costs": {
+            "currency": "USD",
+            "subtotal": 48.5,
+            "discount": 0.0,
+            "shipping": 7.090000000000001,
+            "digitization": 0.0,
+            "additional_fee": 0.0,
+            "fulfillment_fee": 0.0,
+            "retail_delivery_fee": "0.00",
+            "tax": "0.00",
+            "vat": 0.0,
+            "total": 55.59
+          }
+        }
+      },
+      "status": "pitched",
+      "product": "Organic Cotton Apron | SOL'S 03569",
+      "total": 55.59
+    }
+  ],
+  "feedback": []
+}
