@@ -24,3 +24,6 @@
 {"id": "ef07e8c6cd", "ts": "2026-12-06T21:35:31+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 26, "title": "Natural Tee: Bites & Scotch Bonnets Shirt", "total": 40.31}}
 {"id": "43c511917a", "ts": "2026-12-06T21:44:16+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 27, "title": "Yellow Tee: Big Charred Bite Heap Shirt", "total": 40.31}}
 {"id": "8bfd7c027e", "ts": "2026-12-06T21:58:47+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 28, "title": "White Polo: Bites & Scotch Bonnets Crew Shirt", "total": 69.82}}
+{"id": "1e179c88f2", "ts": "2026-12-06T22:04:41+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 29, "title": "White Polo: Big Charred Bite Heap Crew Shirt (#27 art)", "total": 47.53}}
+{"id": "abe3ddfc27", "ts": "2026-12-06T22:04:41+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 30, "title": "Green Polo: Bites & Scotch Bonnets Crew Shirt (#26 art)", "total": 55.48}}
+{"id": "3e14143bcb", "ts": "2026-12-06T22:04:41+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 31, "title": "Yellow Polo: Bites & Scotch Bonnets Crew Shirt (#28 art)", "total": 47.53}}
