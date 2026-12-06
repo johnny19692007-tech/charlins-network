@@ -19,9 +19,9 @@ objectives:
   original_pitches: 5
   completed: '2026-12-05'
   result: 2/2 pitches at 7+/10
-- active: true
-  run_on_or_after: 2026-12-06
-  pitches: 3
+- active: false
+  run_on_or_after: '2026-12-06'
+  pitches: 1
   min_score: 8
   allowed_products:
   - shirt
@@ -30,7 +30,18 @@ objectives:
   focus: "Company apparel for the Charlin's team (internal use), part 1 of 2: 3 T-shirts (the hats were\
     \ already done on Dec 5 \u2014 see recent pitches; shirts may echo their themes but not copy them).\
     \ Every design different \u2014 vary the illustration, layout and garment color. Quantity 2, size\
-    \ L.\n"
+    \ L.\nRETRY 2: already made Natural Tee: Bites & Scotch Bonnets Shirt (Adult Staple Tee (AS Colour),\
+    \ Printify Choice). Make the remaining 2 so the full set above is complete.\nRETRY 3: already made\
+    \ Yellow Tee: Big Charred Bite Heap Shirt (Adult Staple Tee (AS Colour, Printify Choice)). Make the\
+    \ remaining 1 so the full set above is complete."
+  original_pitches: 3
+  carry_overs: 3
+  history:
+  - '2026-12-06: 0/3 pitches at 8+/10'
+  - '2026-12-06: 1/3 pitches at 8+/10'
+  - '2026-12-06: 1/2 pitches at 8+/10'
+  completed: '2026-12-06'
+  result: 0/1 pitches at 8+/10
 - active: true
   run_on_or_after: 2026-12-07
   pitches: 2

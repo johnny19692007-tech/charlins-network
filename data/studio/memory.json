@@ -1591,6 +1591,147 @@
       "total": 76.16,
       "no": 25,
       "director_note": "Pay by Jan 7 if you like the renders, about $38 a cap for 2. The Critic only gave it 6/10, so check the front mockup for two known #19 issues: the bite body can read as a meatball, and the wing tip or hand can sit too close to the die-cut edge."
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Natural Tee: Bites & Scotch Bonnets Shirt",
+      "use": "internal",
+      "why": "This is a food-first crew shirt built on the bite-heap wording that passed first try on the white sticker and tote. Bright red and yellow scotch bonnets tucked into the heap add colour and personality, so it doesn't read as another plain pile. The natural cream garment gives the set a third, warmer colour that still keeps the dark bites readable for pickup day and January events. Quantity 2, size L.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "Natural Tee: Bites & Scotch Bonnets Shirt",
+        "use": "internal",
+        "why": "This is a food-first crew shirt built on the bite-heap wording that passed first try on the white sticker and tote. Bright red and yellow scotch bonnets tucked into the heap add colour and personality, so it doesn't read as another plain pile. The natural cream garment gives the set a third, warmer colour that still keeps the dark bites readable for pickup day and January events. Quantity 2, size L.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "t-shirt",
+        "preferred_color": "Natural",
+        "product_color_hex": "#F3EBDD",
+        "quantity": 2,
+        "design_brief": "ONE illustration: a big, low, wide loose heap of 5-7 charred jerk chicken bites, clearly wider than tall, with a flat-ish top and no point or swirl. The bites are very dark mahogany brown, lumpy with torn edges, with black grill marks and a thick black outline around every single bite. Two whole scotch bonnet peppers are tucked into the heap at the sides. Draw them as short, squat, wrinkled lantern-shaped peppers with green stems, not long chilies: one red #D7261E and one yellow #F7C600, each with a thick black outline. The entire heap is fully visible with a natural rounded base, scaled to about 85% of the print width, with at least 5% empty margin on all four sides. Nothing touches or is cropped at the frame edge. No flames, no steam, no smoke, no wisps or squiggle lines, no fur or fuzzy texture, clean hard edges. No background disc, plate or glow, and no floor shadow or gray oval under the subject. Transparent background. ONE text line centred directly under the art, in bold green #0E8A3A: \"CHARLIN'S\".",
+        "include_logo": false,
+        "from_request": null,
+        "reuse_pitch": null,
+        "reuse_keep_text": null,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 8,
+        "approve": true,
+        "issues": "",
+        "strengths": "Candidate 0 follows the brief: a low, wide heap, clearly wider than tall, with no poop-emoji swirl and no flames, steam or floor shadow. The bites are dark mahogany with black grill marks and a thick black outline on each one, so they read as charred jerk chicken and not as dates or nuts. Both the red and the yellow scotch bonnet are present. They are short, squat and wrinkled with green stems, in the brand red and yellow, and they pop against the brown. The heap is large and centred with clear margins, and the die-cut outline closes cleanly. CHARLIN'S is spelled correctly, bold, in brand green, and readable on the natural cream. Minor, non-blocking notes: there are about 9-10 bites instead of 5-7, and the peppers sit on top of the heap instead of at the sides. Candidate 1 was weaker. Its bites look like dates or walnuts, and it has only one pepper."
+      },
+      "production": {
+        "blueprint_id": 440,
+        "provider_id": 99,
+        "variant_id": 62844,
+        "product_name": "Adult Staple Tee (AS Colour), Printify Choice",
+        "variant_name": "Natural / L",
+        "quantity": 2,
+        "reason": "The Adult Staple Tee has a Natural colourway in size L with a printed front area (4494x5100), and Printify Choice is the provider that carries it; its location isn't listed, so US origin is unconfirmed.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261206-natural-tee-bites-scotch-bonnets-shirt-17b5.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b15d49eed944e3ff20f0f56/62844/98936/studio-natural-tee-bites-scotch-bonnets-shirt.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b15d49eed944e3ff20f0f56/62844/98957/studio-natural-tee-bites-scotch-bonnets-shirt.jpg?camera_label=back",
+          "https://images-api.printify.com/mockup/6b15d49eed944e3ff20f0f56/62844/98958/studio-natural-tee-bites-scotch-bonnets-shirt.jpg?camera_label=lifestyle"
+        ],
+        "costs": {
+          "subtotal": 32.56,
+          "shipping": 7.75,
+          "tax": null,
+          "total": 40.31,
+          "estimate": true
+        },
+        "order": null,
+        "printify_product_id": "6b15d49eed944e3ff20f0f56",
+        "extra_prints": {},
+        "back_note": null
+      },
+      "status": "pitched",
+      "product": "Adult Staple Tee (AS Colour), Printify Choice",
+      "sent_back": [
+        "1) A gray, low-saturation floor-shadow smudge sits at the lower left, under and behind the yellow pepper, and along the heap's lower left edge. Strip it in code before the die-cut, flood-filling from the outer edge only. 2) The brief asks for two scotch bonnets and this shows three (two red, one yellow). Ask for exactly one red and one yellow, or accept the extra red and say so in the pitch. 3) Some bites are long, flat, ribbed strips that read as steak or rib pieces, especially the diagonal one at top centre. Ask for chunky, lumpy, torn-edged bites of similar size. 4) The heap's top is lumpy ",
+        "1) The heap is a tall pyramid, clearly taller than wide, tapering to a rounded top. Together with the dark brown colour it risks reading as a poop emoji. The brief asked for a low, wide heap, wider than tall, with a flat-ish top and no point. Regenerate it as a wide mound of 5-7 chunky bites, or have code do the layout. 2) The red pepper is a long, narrow chili, not the squat, wrinkled, lantern-shaped scotch bonnet the brief asked for. Only the yellow one is close. Both need to be short and squat with green stems. 3) A gray oval floor shadow sits under the right side of the base, and there are",
+        "Candidate 2 is the closest to the brief, but it still has these problems. (1) The bites are a medium reddish brown with big flat black blotches, not the requested very dark mahogany with grill marks. The blotches read as burnt patches or chocolate chunks, and some look like faces. Use the full heap wording again, with grill-mark lines and a lumpy torn-edge texture, and no smooth blotches. (2) There are roughly 12-15 bites, not the 5-7 asked for. Ask for a looser heap of fewer, larger bites so they read as jerk chicken pieces. (3) The scotch bonnets are tucked in at the very edges and are small"
+      ],
+      "product_issues": [],
+      "total": 40.31,
+      "no": 26,
+      "director_note": "Place this order first ($40.31 for 2, size L, needed by Jan 7). It scored 8/10, but the heap has about 9-10 bites rather than 5-7, and the peppers sit on top instead of at the sides. The product is already in the Printify store; you place the order yourself."
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Yellow Tee: Big Charred Bite Heap Shirt",
+      "use": "internal",
+      "why": "This tee remixes John's favourite #6 bite pile as crew wear, following R&D's direction to make the bite heap our signature. 2 shirts in size L for John and Charlie to wear at the Jan 17 pre-order pickup at Copley North and the Jan 31 Fretto pop-up. It's the set's yellow shirt, so it stands apart from the natural #26 tee and the white pouch tee.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "Yellow Tee: Big Charred Bite Heap Shirt",
+        "use": "internal",
+        "why": "This tee remixes John's favourite #6 bite pile as crew wear, following R&D's direction to make the bite heap our signature. 2 shirts in size L for John and Charlie to wear at the Jan 17 pre-order pickup at Copley North and the Jan 31 Fretto pop-up. It's the set's yellow shirt, so it stands apart from the natural #26 tee and the white pouch tee.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "t-shirt",
+        "preferred_color": "Yellow",
+        "product_color_hex": "#F7C600",
+        "quantity": 2,
+        "design_brief": "ONE big illustration scaled to about 80-90% of the chest print width, with at least 5% empty margin on every side. Subject: a low, wide heap of 6-8 boneless jerk chicken thigh bites, clearly wider than tall, with a flat-ish top and no point or swirl. The bites are very dark mahogany brown, lumpy and torn-edged, with black char grill marks and a few red #D7261E char highlights. Draw a THICK HEAVY BLACK #111111 OUTLINE around every single bite so each one reads separately against the yellow shirt. Boneless: no bones, no knob ends, no drumsticks or wings. The entire heap is fully visible with clear empty margin on all four sides and a natural rounded base, nothing touching or cropped at the frame edge. No plate, no tray, no dish, no slab or base under the food. No floor shadow, no cast shadow, no gray oval under or behind the subject. No flames, no steam, no smoke, no wisps or squiggle lines, no fur or fuzzy texture, clean hard edges. No scotch bonnets, no tongs, no single bite. ONE text line centred directly under the art in bold black #111111 condensed caps: \"CHARRED & READY\". Brand colors only: black, red, a green #0E8A3A accent allowed. Generate 4-5 candidates, because bites on coloured garments tend to come back glossy and potato-like.",
+        "include_logo": false,
+        "from_request": null,
+        "reuse_pitch": null,
+        "reuse_keep_text": null,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 1,
+        "score": 8,
+        "approve": true,
+        "issues": "",
+        "strengths": "Candidate 1 fails the brief: several bites have bone-knob ends and read as drumsticks, the heap is taller and more pointed, and the outlines are thin. Candidate 2 matches the brief. It is a low, wide heap clearly wider than tall, with a flat-ish top and no point or swirl. Every bite has a thick black outline, so each reads separately against the yellow shirt. The dark mahogany bites have strong black grill marks and a few red char flecks, with good contrast on yellow. There are no bones, plate, floor shadow, steam, flames or tongs. The heap sits fully inside the frame with a clean white die-cut outline and clear margins. 'CHARRED & READY' is spelled correctly, set in bold black condensed caps, centred under the art and easy to read at print size. The colours are on-brand, nothing is stereotyped, and there is no flag or health claim. It reads as a signature Charlin's bite pile."
+      },
+      "production": {
+        "blueprint_id": 440,
+        "provider_id": 99,
+        "variant_id": 62843,
+        "product_name": "Adult Staple Tee (AS Colour, Printify Choice)",
+        "variant_name": "Mustard / L",
+        "quantity": 2,
+        "reason": "Adult Staple Tee from Printify Choice in Mustard is the closest yellow to #F7C600 that the catalog offers in a printed tee (the Gildan blueprints I checked had no true yellow), and L has the largest front print area (4494x5100) for the 80-90% chest-width layout.",
+        "route": "printify",
+        "placement": "front",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261206-yellow-tee-big-charred-bite-heap-shirt-f349.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b15d72fd19229c65205d7df/62843/98936/studio-yellow-tee-big-charred-bite-heap-shirt.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b15d72fd19229c65205d7df/62843/98957/studio-yellow-tee-big-charred-bite-heap-shirt.jpg?camera_label=back",
+          "https://images-api.printify.com/mockup/6b15d72fd19229c65205d7df/62843/98958/studio-yellow-tee-big-charred-bite-heap-shirt.jpg?camera_label=lifestyle"
+        ],
+        "costs": {
+          "subtotal": 32.56,
+          "shipping": 7.75,
+          "tax": null,
+          "total": 40.31,
+          "estimate": true
+        },
+        "order": null,
+        "printify_product_id": "6b15d72fd19229c65205d7df",
+        "extra_prints": {},
+        "back_note": null
+      },
+      "status": "pitched",
+      "product": "Adult Staple Tee (AS Colour, Printify Choice)",
+      "sent_back": [
+        "Candidate 0 is the only one that follows the brief's hard rules, and it still falls short. (1) Several bites read as dates, figs or chestnuts instead of boneless jerk chicken thigh. They are smooth, glossy chocolate-brown with few real char marks, and only 2-3 of the 8 bites show black grill marks. Ask for visible grill-mark stripes on every bite, torn, ragged edges, and a matte seared meat texture. (2) The bottom-centre and bottom-right bites have small knobby, fleshy ends that could pass for bone or gristle stubs. Ask for 'boneless, no knob ends, no protruding stubs'. (3) The red #D7261E cha",
+        "Candidate 1 is the only one that follows the brief's structure, but the bites don't read as jerk chicken. The smooth, rounded, wrinkled lumps look like dates, walnuts or baked potatoes, and the cluster verges on a brown-lump emoji. Fixes: (1) Give the bites torn, ragged edges and visible meaty thigh texture, with irregular chunky shapes instead of uniform ovals. (2) Make the grill marks heavier and black so they read as char; the current curved wrinkles look like fruit skin. (3) Change the small orange flecks to red #D7261E char highlights, because orange is off-palette. (4) Keep the thick bla"
+      ],
+      "product_issues": [],
+      "total": 40.31,
+      "no": 27,
+      "director_note": "Order this first: 2 L tees for $40.31, needed by Jan 7 for the Jan 17 Copley pickup and Jan 31 Fretto pop-up. Only the third candidate passed (the earlier ones had drumstick knobs and date-like bites), so check the mockup before paying."
     }
   ],
   "feedback": [
