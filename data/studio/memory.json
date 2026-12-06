@@ -1732,6 +1732,73 @@
       "total": 40.31,
       "no": 27,
       "director_note": "Order this first: 2 L tees for $40.31, needed by Jan 7 for the Jan 17 Copley pickup and Jan 31 Fretto pop-up. Only the third candidate passed (the earlier ones had drumstick knobs and date-like bites), so check the mockup before paying."
+    },
+    {
+      "date": "2026-12-06",
+      "title": "White Polo: Bites & Scotch Bonnets Crew Shirt",
+      "use": "internal",
+      "why": "John asked for a polo version of #26, kept just as simple. A printed crew polo looks more professional than a tee behind the table at the Jan 17 pre-order pickup at Copley North, the Fretto pop-up and the Feb 4 E-Hub pitch, and it carries the bite-heap look John loves. Needed by Jan 7 to leave about 10 days for print and shipping.",
+      "needed_by": "2027-01-07",
+      "brief": {
+        "title": "White Polo: Bites & Scotch Bonnets Crew Shirt",
+        "use": "internal",
+        "why": "John asked for a polo version of #26, kept just as simple. A printed crew polo looks more professional than a tee behind the table at the Jan 17 pre-order pickup at Copley North, the Fretto pop-up and the Feb 4 E-Hub pitch, and it carries the bite-heap look John loves. Needed by Jan 7 to leave about 10 days for print and shipping.",
+        "needed_by": "2027-01-07",
+        "fulfillment": "pod",
+        "product_search": "polo",
+        "preferred_color": "White",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 3,
+        "design_brief": "REUSE the approved #26 artwork as-is. Do not redraw it, because freshly generated tee bites have failed every time. The art is the low, wide heap of dark charred boneless jerk bites with thick black outlines and black grill stripes, plus the squat red #D7261E and yellow #F7C600 scotch bonnets with green stems. Start from the #26 illustration-only master (transparent background, no wordmark). The Director must confirm that master exists before this runs. If it is missing, create it first in code by cropping to the art and masking out any text. Send it through the code layout step. Centre the illustration and scale it to fill the polo's chest print area, keeping at least 5% margin on every side. Set ONE text line centred directly under it, the exact line used on #26, pulled from memory.json. Nothing else: no logo, no extra elements and no text effects. The heavy black outlines keep the bites readable on white. The polo must be PRINTED (DTG/DTF), never embroidered. If the picker finds only embroidery polo blueprints, send the concept back with that reason rather than substituting. Confirm blueprint_id and print_provider_id are set and pull the full variant list before any Printify call. Render a real Printify polo mockup for the Critic, not a bare flat file. If the polo's front print area is a small left-chest zone, say so in the pitch and show the scale. NOTE FOR THE CRITIC: this is John's own pick, pitch #26's artwork unchanged, enlarged to fill the print area (wordmark beside it on wide hat areas). The drawing is ALREADY APPROVED: do not score the concept or style. Score only print problems: clipping, blur, unreadable text.",
+        "include_logo": false,
+        "from_request": "8181f4616a",
+        "reuse_pitch": 26,
+        "reuse_keep_text": true,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "Approved on print quality. Two things to fix or confirm before this goes to John: (1) This is a flat file, not a Printify polo mockup, so chest-print scale and placement can't be checked. Render the real polo mockup, and if the front print area is a small left-chest zone, say so in the pitch and show the scale. (2) A tiny stray black tick sits at the far left edge of the heap, around x=50, y=207. Strip it in the code cleanup before the die-cut. The heap and wordmark sit close to the left and right edges, so check the 5% margin once the file is placed in the print area.",
+        "strengths": "Crisp, clean linework with no blur, smudges or clipping. The thick black outlines keep the dark bites readable on white. The grill stripes, the squat red and yellow scotch bonnets with green stems, and the low, wide heap match the approved #26 art. The CHARLIN'S wordmark is spelled correctly, bold and highly legible, in brand green with a black outline. It is one centred line directly under the art, with no extra elements or text effects. The colors are on-brand, and nothing is stereotyped or flag-based."
+      },
+      "production": {
+        "blueprint_id": 1750,
+        "provider_id": 99,
+        "variant_id": 118932,
+        "product_name": "Unisex Pique Polo Shirt (Gildan), Printify Choice",
+        "variant_name": "White / L",
+        "quantity": 3,
+        "reason": "Gildan Unisex Pique Polo at Printify Choice (provider 99) is a printed front_left_chest polo with a 1200x1200 print area and White / L in stock, so the #26 art can be reused on a white polo; the print area is a left-chest zone, so the pitch should show the scale.",
+        "route": "printify",
+        "placement": "front_left_chest",
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261206-white-polo-bites-scotch-bonnets-crew-shi-0770.png",
+        "mockups": [
+          "https://images-api.printify.com/mockup/6b15da96d9ea75410d033ee4/118932/109621/studio-white-polo-bites-scotch-bonnets-crew-shirt.jpg?camera_label=front",
+          "https://images-api.printify.com/mockup/6b15da96d9ea75410d033ee4/118932/110220/studio-white-polo-bites-scotch-bonnets-crew-shirt.jpg?camera_label=front-2",
+          "https://images-api.printify.com/mockup/6b15da96d9ea75410d033ee4/118932/110223/studio-white-polo-bites-scotch-bonnets-crew-shirt.jpg?camera_label=person-1-front"
+        ],
+        "costs": {
+          "subtotal": 59.67,
+          "shipping": 10.15,
+          "tax": null,
+          "total": 69.82,
+          "estimate": true
+        },
+        "order": null,
+        "printify_product_id": "6b15da96d9ea75410d033ee4",
+        "extra_prints": {},
+        "back_note": null
+      },
+      "status": "pitched",
+      "product": "Unisex Pique Polo Shirt (Gildan), Printify Choice",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 69.82,
+      "no": 28,
+      "director_note": "Order this by Jan 7: 3 printed (not embroidered) polos for $69.82, about $23.27 each, built from the approved #26 heap art and wearable at the Jan 17 pickup, the Fretto pop-up and the Feb 4 E-Hub pitch."
     }
   ],
   "feedback": [
