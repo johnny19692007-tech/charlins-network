@@ -42,8 +42,8 @@ objectives:
   - '2026-12-06: 1/2 pitches at 8+/10'
   completed: '2026-12-06'
   result: 0/1 pitches at 8+/10
-- active: true
-  run_on_or_after: 2026-12-07
+- active: false
+  run_on_or_after: '2026-12-08'
   pitches: 2
   min_score: 8
   allowed_products:
@@ -53,3 +53,9 @@ objectives:
   focus: "Company apparel for the Charlin's team (internal use), part 2 of 2: 2 T-shirts. Must look different\
     \ from part 1 and the hats (see recent pitches) \u2014 new illustrations, layouts and colors. Quantity\
     \ 2, size L.\n"
+  original_pitches: 2
+  carry_overs: 1
+  history:
+  - '2026-12-08: 0/2 pitches at 8+/10'
+  completed: '2026-12-08'
+  result: 2/2 pitches at 8+/10
