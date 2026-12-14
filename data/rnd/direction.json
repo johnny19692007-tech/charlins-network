@@ -1,180 +1,182 @@
 {
-  "week_of": "2026-12-07",
-  "headline": "Fun, characterful designs with CHARLIN'S on every one: lead with John's picks #12, #19, #28. Get pre-orders by Dec 16",
-  "season": "Undergrad finals run Dec 9-15, the make-up day is Dec 16, and campus is empty until Wintersession starts Dec 28. Boston is staying mild and wet: showers Dec 7, rain again Dec 10-11, and no reliable snow in the forecast. The mood shifts from late-night studying to being home for the holidays.",
+  "week_of": "2026-12-14",
+  "headline": "Fix the pipeline first: no reuse briefs until code passes a smoke test. Push #34, #28, #12 for Jan 17",
+  "season": "Finals end Dec 15, the make-up day is Dec 16, then campus empties until Wintersession starts Dec 28. Boston hits 64-68\u00b0F Mon-Tue, then drops to about 31\u00b0F with snow chances. December is running warm and wet, with only a 30% chance of a white Christmas.",
   "calendar": [
     {
-      "date": "Dec 8",
-      "event": "Reading Day (no classes)",
-      "why": "Students study on campus: drop pre-order QR flyers in the library and study spots"
-    },
-    {
-      "date": "Dec 9-15",
-      "event": "Undergrad finals week",
-      "why": "Late-night study crowd. Pitch the Jan 17 pre-order as a freezer stock-up, with no health claims"
-    },
-    {
-      "date": "Dec 10",
-      "event": "Patriots vs Vikings, Thursday Night Football, home, 8:15pm",
-      "why": "Game-night bites post during finals. No NFL logos or team marks"
+      "date": "Dec 14-15",
+      "event": "Last finals days, unusually warm (64-68\u00b0F)",
+      "why": "Last good outdoor flyer window: QR for the Jan 17 pre-order at study spots"
     },
     {
       "date": "Dec 16",
       "event": "Finals make-up day; semester ends",
-      "why": "Last day to reach students in person. After this, everything goes through Instagram"
+      "why": "Last in-person reach. After this, all pre-order pushes run on Instagram"
     },
     {
       "date": "Dec 21",
-      "event": "Patriots at Chiefs, Monday Night Football",
-      "why": "Students are home: game-night pre-order reminder online"
+      "event": "Patriots at Chiefs, MNF 8:15pm",
+      "why": "Students home: 'stock the freezer for January' story. No NFL marks"
     },
     {
       "date": "Dec 25",
       "event": "Christmas",
-      "why": "Push the gift-a-bag IOU, redeemable at the Jan 17 Copley North pickup"
+      "why": "Gift-a-bag IOU, redeemable at the Jan 17 Copley North pickup"
+    },
+    {
+      "date": "Dec 28",
+      "event": "Bentley Wintersession starts (3-week intensive)",
+      "why": "Small crowd back on campus; flyer refresh and countdown posts restart"
+    },
+    {
+      "date": "Jan 2",
+      "event": "Broncos at Patriots, home (Jan 2 or 3, listings differ)",
+      "why": "Game-night pre-order reminder, two weeks before pickup"
     }
   ],
   "trends": [
     {
-      "trend": "Holiday 2026 meal deals come with free merch (McDonald's socks, BK beanies)",
-      "implication": "Tie a small hat giveaway to pre-orders: the first 15 pre-orders are entered to win a trucker",
-      "source": "https://www.fastcompany.com/91644902/mcdonalds-home-alone-meal-deal"
+      "trend": "Trucker is still 2026's top hat; graphic caps bring humour",
+      "implication": "Keep truckers as our hero item. The #34 mascot trucker is the flagship, not more new hats",
+      "source": "https://custombrandgear.com/blogs/news/trending-hat-styles-in-america-2026"
     },
     {
-      "trend": "Wendy's first merch shop (Dec 2026) leans retro and vintage",
-      "implication": "Retro foam truckers with chunky CHARLIN'S lettering. Keep the bites as the hero, the way Wendy's uses its menu items",
-      "source": "https://www.inc.com/olivia-bria/wendys-new-merch-store-holiday-drop-customer-backlash/91447445"
+      "trend": "Holiday meal boxes include a hat (Wendy's knit hat, BK Snoopy beanie)",
+      "implication": "The trucker is a pre-order prize, not a store item: first 15 pre-orders entered to win #34",
+      "source": "https://www.snacktraphouse.com/blog/fast-food-holiday-menus-2026"
     },
     {
-      "trend": "About 20% of restaurants now sell merch, often as holiday drops",
-      "implication": "Frame our merch as a small limited 'crew drop' for the Jan 17 pickup, not a store",
-      "source": "https://www.restobiz.ca/holiday-merch-is-making-its-way-onto-menus/"
+      "trend": "'Wrapped'-style 2026 recaps (Vaseline Wrapped, ChatGPT Wrapped)",
+      "implication": "'Charlin's Wrapped 2026' carousel: first sale, first apron, John's fave hat, ends on Jan 17",
+      "source": "https://socialbee.com/blog/latest-instagram-trends/"
     },
     {
-      "trend": "Chili's streetwear line uses a small pepper detail as a subtle fan nod",
-      "implication": "Use scotch bonnets as the accent next to bites, as on #28. Source is 69 days old, so evidence is thin",
-      "source": "https://www.trendhunter.com/trends/streetwear-inspired-restaurant-merch"
+      "trend": "Very niche gift guides beat generic lists this December",
+      "implication": "'For the friend who's always hungry after the game' guide that ends on the gift-a-bag IOU",
+      "source": "https://later.com/blog/instagram-reels-trends/"
     },
     {
-      "trend": "December Reels: raw content and 'my coffee sounded weird' holiday audio gag",
-      "implication": "Make a 'my sizzle sounded weird' phone reel. The track is licensed, so check it works on our account",
+      "trend": "'I feel like I haven't done much this year' month-by-month recap reel",
+      "implication": "Phone-clip recap of our year. The audio is licensed, so check it works on a business account",
       "source": "https://newengen.com/insights/instagram-trends/"
     }
   ],
   "our_results": {
     "worked": [
-      "#6 and #12 bite-heap truckers: John loved both. The charred heap is our signature",
-      "#28 white polo with bites and scotch bonnets: 'I like this a lot', our crew shirt pick",
-      "#19 dancing bite mascot: John liked it a lot and wants it bigger on the trucker, with name and rooster on the back",
-      "#1 Crew Apron is the only paid item so far: practical crew gear wins"
+      "#34 white trucker, mascot front + name/rooster back: 'perfect first design'. Our flagship",
+      "#28 white polo with bites and bonnets: 'I like this a lot'. Our crew shirt",
+      "#12 yellow grill-marked heap trucker: John liked it",
+      "#1 Crew Apron is still the only paid item: practical crew gear wins"
     ],
     "didnt": [
-      "John said the overall set was too boring: hats need personality and fun, even when the design is simple",
-      "Our name has to be on every item. Fronts with no text need CHARLIN'S on the back",
-      "#5 banner: John liked the art, but the item is impractical to hang outdoors",
-      "#7-#10: passed on non-bite subjects, the single bite and the bite boat"
+      "#32/#33 tees: 'way too busy for shirts'. Keep tees very simple",
+      "Reuse path failed 3 runs in a row (12-08, 12-10, 12-14): a code problem, not a taste problem",
+      "Sets felt boring, and items without CHARLIN'S don't count",
+      "#5 banner: art was fine, but the item was impractical outdoors"
     ]
   },
   "studio_direction": {
     "themes": [
-      "Personality first: characters and big poses, with CHARLIN'S on everything",
-      "Countdown to the Jan 17 pre-order pickup at Copley North",
+      "Pipeline before new art: fix the reuse bugs, prove them on one design",
+      "Sell what John already loves: #34 trucker, #28 polo, #12 trucker",
       "Gift a bag: holiday IOU for the Jan 17 pickup",
-      "Crew uniform for Jan 17, the Jan 31 pop-up and the Feb 4 E-Hub pitch"
+      "Countdown to the Jan 17 Copley North pickup"
     ],
     "make": [
       {
-        "product": "white foam trucker",
-        "idea": "#19 mascot from its master, enlarged, no front text; CHARLIN'S + rooster on back. Bite-mascot retired: no regen",
-        "when": "Pitch Dec 8; 15-25 for Jan 17"
+        "product": "code-fix checklist (email to John)",
+        "idea": "4 reuse bugs + sticker die-cut render + master alpha check; Director ticks each with proof",
+        "when": "Dec 14-15"
       },
       {
-        "product": "yellow foam trucker",
-        "idea": "#12 grill-marked heap from its master, centred, with one line under it: CHARLIN'S",
-        "when": "Pitch Dec 8; giveaway for first 15 pre-orders"
+        "product": "white foam trucker #34",
+        "idea": "No new art. Send John the existing store listing for a 15-25 hat giveaway run; he orders",
+        "when": "Aim to order by Jan 2"
       },
       {
-        "product": "white foam trucker",
-        "idea": "#20 white rooster, wings flung wide, bursting from a wide heap; one line CHARLIN'S underneath",
-        "when": "Pitch Dec 8"
+        "product": "white crew polo #28",
+        "idea": "No new art. Re-send the listing for 2-4 crew units; first check CHARLIN'S shows in its render",
+        "when": "Aim to order by Jan 2"
       },
       {
-        "product": "die-cut sticker (StickerApp)",
-        "idea": "#26 heap with red and yellow scotch bonnets, CHARLIN'S under it, thick white die-cut border; 50 pcs",
-        "when": "Email Dec 8; bag inserts Jan 17"
+        "product": "yellow foam trucker #12 (smoke test)",
+        "idea": "The ONE reuse, only after fixes are built: alpha master, centred, CHARLIN'S under, at least 5% margin",
+        "when": "After checklist passes"
       },
       {
-        "product": "crew polo (white)",
-        "idea": "#28 art unchanged on the white Gildan polo; confirm CHARLIN'S shows in the render",
-        "when": "2-4 units before Jan 17"
+        "product": "die-cut sticker #26 (StickerApp)",
+        "idea": "Hold until the sticker die-cut render step exists and #12 passes; then 50 pcs",
+        "when": "Email by Dec 23"
+      },
+      {
+        "product": "digital gift-a-bag IOU card",
+        "idea": "Rooster logo + CHARLIN'S + 'Good for 1 bag, Jan 17' on yellow. No generated food art",
+        "when": "Post Dec 18"
       }
     ],
     "do": [
-      "Put CHARLIN'S on every item: one line under the art or on the hat back",
-      "Show personality through big shapes (pose, flung wings, open beak), not tiny accents",
-      "Start from approved masters (#12, #19, #20, #26, #28); don't regenerate bites",
-      "One big centred illustration, one text line, at least 5% margin on every side",
-      "On white products, use a thick black outline and black grill stripes on every bite"
+      "CHARLIN'S on every item: one line under the art or on the hat back",
+      "Smoke test one reuse first: code confirms text, one render per print area, 5% margin",
+      "Tees: one big illustration plus one text line, nothing else",
+      "Write pitch copy from the actual render and text list, not from the brief"
     ],
     "dont": [
-      "Dropped from last week: the steam-puff white trucker and yellow per-bite outlines",
-      "No steam, flames, props, plates or skewers regenerated next to the heap",
-      "No snowflakes or Santa: December is mild and wet, and John passed on winter art",
-      "No embroidered beanies or fronts: embroidery is allowed only on hat backs",
-      "No NFL logos or team marks in game-night posts"
+      "No batch of reuse briefs until every checklist item passes (changed from last week)",
+      "Don't freshly generate bites, roosters, peppers, props or flames",
+      "No busy tees like #32/#33",
+      "No snow, Santa or NFL marks; no black caps"
     ],
-    "colors": "Lead with white and yellow foam truckers with black mesh, plus white polos. Use green and red only as scotch-bonnet accents. No black caps."
+    "colors": "White and yellow foam truckers with black mesh, plus white polos. Green and red only as scotch-bonnet accents."
   },
   "marketing": [
     {
-      "idea": "QR flyers for the Jan 17 pre-order in the library and study spots during finals",
+      "idea": "Last-chance QR flyers on the warm days, outside the library and dining hall",
       "channel": "campus",
-      "when": "Dec 8-15",
+      "when": "Dec 14-16",
       "effort": "low"
     },
     {
-      "idea": "First 15 pre-orders are entered to win a CHARLIN'S trucker; announce with a hat-reveal story",
-      "channel": "Instagram / campus",
-      "when": "Dec 8-16",
-      "effort": "low"
-    },
-    {
-      "idea": "'My sizzle sounded weird' phone reel: bites hit the pan, hook in the first 3 seconds",
-      "channel": "Instagram / TikTok",
-      "when": "Dec 10-14",
-      "effort": "low"
-    },
-    {
-      "idea": "Game-night story on Dec 21: 'stock the freezer for January', with the pre-order link",
+      "idea": "#34 hat-reveal story: first 15 pre-orders entered to win it",
       "channel": "Instagram",
-      "when": "Dec 21",
+      "when": "Dec 17-20",
       "effort": "low"
     },
     {
-      "idea": "Digital gift-a-bag IOU card, redeemable at the Jan 17 pickup",
+      "idea": "Niche gift guide ending on the gift-a-bag IOU",
       "channel": "Instagram",
       "when": "Dec 18-24",
       "effort": "medium"
+    },
+    {
+      "idea": "Game-night 'stock the freezer' stories with the pre-order link",
+      "channel": "Instagram",
+      "when": "Dec 21, Jan 2",
+      "effort": "low"
+    },
+    {
+      "idea": "'Charlin's Wrapped 2026' carousel ending on the Jan 17 date",
+      "channel": "Instagram",
+      "when": "Dec 28-31",
+      "effort": "low"
     }
   ],
   "experiments": [
-    "Story poll: #19 mascot hat vs #12 bite-heap hat. The winner (more votes) becomes the giveaway hat",
-    "Separate QR codes on flyers and Instagram. Whichever brings more pre-orders by Dec 16 gets the push in January",
-    "Sizzle reel vs a still hat photo: if the reel gets 2x the saves and shares, go video-first for January"
+    "Separate links for the IOU and the normal pre-order. If the IOU gets 5+ by Dec 25, reuse it for Valentine's",
+    "Wrapped carousel vs recap reel: whichever gets more saves and shares in 48h sets January's format"
   ],
   "sources": [
+    "https://www.boston25news.com/news/local/will-boston-have-white-christmas-2026-heres-what-forecasters-say/UDHMG6Q2CRFGTLFNCXVSACUKXY/",
+    "https://www.travelinglifestyle.net/boston-could-hit-68-degrees-in-december-before-temperatures-plummet-to-freezing-lows/",
     "https://www.bentley.edu/offices/registrar/semesterdates",
-    "https://events.bentley.edu/academic_calendar/calendar",
     "https://acadcalendar.com/bentley-academic-calendar/",
-    "https://www.boston.com/weather/local-news/2026/12/04/boston-ma-weather-weekend-forecast-rain-december-2026/",
-    "https://www.weathertab.com/en/c/12/united-states/massachusetts/boston/",
-    "https://thebostonreport.com/patriots/schedule/",
+    "https://events.bentley.edu/academic_calendar",
     "https://www.sportsmediawatch.com/tv-schedules/nfl-tv-schedule/new-england-patriots/",
-    "https://www.fastcompany.com/91644902/mcdonalds-home-alone-meal-deal",
-    "https://www.inc.com/olivia-bria/wendys-new-merch-store-holiday-drop-customer-backlash/91447445",
-    "https://www.restobiz.ca/holiday-merch-is-making-its-way-onto-menus/",
-    "https://www.trendhunter.com/trends/streetwear-inspired-restaurant-merch",
+    "https://teamcalendar.com/nfl/new-england-patriots/schedule",
+    "https://custombrandgear.com/blogs/news/trending-hat-styles-in-america-2026",
+    "https://www.snacktraphouse.com/blog/fast-food-holiday-menus-2026",
+    "https://socialbee.com/blog/latest-instagram-trends/",
+    "https://later.com/blog/instagram-reels-trends/",
     "https://newengen.com/insights/instagram-trends/"
   ],
-  "generated": "2026-12-07"
+  "generated": "2026-12-14"
 }
