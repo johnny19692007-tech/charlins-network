@@ -30,3 +30,6 @@
 {"id": "40c8eb1946", "ts": "2026-12-08T03:12:24+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 32, "title": "Black Tee: Rooster Portrait Crew Shirt", "total": 27.95}}
 {"id": "52b268aea3", "ts": "2026-12-08T03:12:24+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 33, "title": "White Tee: Big Diagonal Jerk Skewer Crew Shirt (#16 skewer art)", "total": 27.95}}
 {"id": "6562ac961e", "ts": "2026-12-08T03:31:09+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 34, "title": "White Foam Trucker: #19 Dancing Bite Mascot, Enlarged Front + CHARLIN'S & Rooster on Back", "total": 71.9}}
+{"id": "da4d098642", "ts": "2026-12-17T18:30:37+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 35, "title": "Pre-Order Bag Labels: Reserved for Jan 17", "total": 45}}
+{"id": "1b22b692b1", "ts": "2026-12-17T18:30:37+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 36, "title": "Gift-a-Bag IOU Card: Good for 1 Bag", "total": 30}}
+{"id": "a0c83f9779", "ts": "2026-12-17T18:30:37+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 37, "title": "Wintersession Countdown Flyer: Pickup Jan 17", "total": 40}}

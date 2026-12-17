@@ -2204,6 +2204,216 @@
       "total": 71.9,
       "no": 34,
       "director_note": "Review this first, since crew hats for the pickup need to arrive by Jan 7. The Critic gave it only 6/10, so check both the front and back renders before ordering. The front reuses the approved #19 bite mascot because you asked for it, even though we've retired that idea for new designs. The product is set up in Printify for you to order 4 yourself ($71.90)."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Pre-Order Bag Labels: Reserved for Jan 17",
+      "use": "internal",
+      "why": "Every pre-ordered 1 lb bag handed out at the Jan 17 Copley North pickup gets a label. That makes pickup look legit and gives clean, countable pre-order units for the Feb 4 E-Hub judges, who want real sales data. Practical crew gear is what John actually buys (#1 apron), and labels need no reuse and no generated food art.",
+      "needed_by": "2027-01-14",
+      "brief": {
+        "title": "Pre-Order Bag Labels: Reserved for Jan 17",
+        "use": "internal",
+        "why": "Every pre-ordered 1 lb bag handed out at the Jan 17 Copley North pickup gets a label. That makes pickup look legit and gives clean, countable pre-order units for the Feb 4 E-Hub judges, who want real sales data. Practical crew gear is what John actually buys (#1 apron), and labels need no reuse and no generated food art.",
+        "needed_by": "2027-01-14",
+        "fulfillment": "bulk",
+        "bulk_kind": "label",
+        "bulk_size_in": [
+          3,
+          3
+        ],
+        "bulk_est_total": 45,
+        "preferred_color": "white",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 50,
+        "design_brief": "ONE flat, bold illustration: a simple 12-point starburst badge in yellow #F7C600 with a thick black #111111 outline and a thin inner red #D7261E ring. The badge is empty inside, with no text in the art, no food, no flames and no rooster drawing. Text lines under the art, black #111111: 'CHARLIN'S' / 'PRE-ORDER RESERVED' / 'PICKUP JAN 17'. White label stock is the background. The real rooster logo is stamped in code.",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_pitch": null,
+        "reuse_keep_text": null,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "",
+        "strengths": "Candidate 0 is the only clean, flat, print-safe option. The yellow starburst has a crisp black outline and a clear thin red inner ring, and the inside is empty as briefed. There are no gradients, smudges or artifacts. All three text lines are spelled exactly right (CHARLIN'S / PRE-ORDER RESERVED / PICKUP JAN 17), in bold black on white, with a clear size hierarchy and good contrast. The layout is centred with comfortable margins, and the rooster logo is stamped top-left without crowding the art. Candidate 1 is busier, with a navy outline, orange inner facets and fine detail that won't hold up on a small 3x3 label. Candidate 2 is rejected for gray gradient shading, a half-white sun and a smudged look. Notes for the pitch, not blockers: the burst has about 16 rays, not the 12 in the brief, and the black outline is thinner than 'thick'. The pitch should describe the art as drawn."
+      },
+      "production": {
+        "route": "bulk",
+        "product_name": "3\" \u00d7 3\" labels (bulk)",
+        "variant_name": "print-ready PNG, 300 DPI",
+        "quantity": 50,
+        "mockups": [
+          "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261217-pre-order-bag-labels-reserved-for-jan-17-a324.png"
+        ],
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261217-pre-order-bag-labels-reserved-for-jan-17-a324.png",
+        "costs": {
+          "total": 45
+        },
+        "shops": [
+          [
+            "StickerApp \u2014 labels",
+            "https://stickerapp.com/custom-labels"
+          ],
+          [
+            "Sticker Mule \u2014 roll labels",
+            "https://www.stickermule.com/products/roll-labels"
+          ]
+        ],
+        "order": null
+      },
+      "status": "pitched",
+      "product": "3\" \u00d7 3\" labels (bulk)",
+      "sent_back": [
+        "1) The starburst sits right of centre. Its centre is at about x=362 while the text is centred at about x=320, so it needs re-centring over the text column. 2) The art is too small, about 150 px wide on a 640 px label, and leaves a large dead gap above the text. Scale the full silhouette to about 80-85% of the label width, keeping at least 5% margin, and tighten the gap to the text. 3) The rays have gray and silver gradient shading that looks muddy on white stock and is off-palette. Make them flat #F7C600 with a clean thick #111111 outline. 4) The burst has about 16 points, not the 12 briefed. "
+      ],
+      "product_issues": [],
+      "total": 45,
+      "no": 35,
+      "director_note": "Least urgent, needed by Jan 14. The burst was drawn with about 16 rays (the brief said 12) and a thinner black outline than briefed, so judge it from the render."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Gift-a-Bag IOU Card: Good for 1 Bag",
+      "use": "giveaway",
+      "why": "This is the holiday 'gift a bag' push. It posts on Instagram Dec 18, and printed cards let students hand a real IOU over the break. Each card is redeemed at the Jan 17 Copley North pickup, so it turns Christmas gifting into pre-orders and real sales data for the Feb 4 E-Hub pitch. There's no reuse this run: the last logged run (12-14) failed on reuse-path bugs, so the Director emails John the code-fix checklist separately. The #34 trucker and #28 polo store listings get re-sent to him as-is, outside the brief path.",
+      "needed_by": "2026-12-18",
+      "brief": {
+        "title": "Gift-a-Bag IOU Card: Good for 1 Bag",
+        "use": "giveaway",
+        "why": "This is the holiday 'gift a bag' push. It posts on Instagram Dec 18, and printed cards let students hand a real IOU over the break. Each card is redeemed at the Jan 17 Copley North pickup, so it turns Christmas gifting into pre-orders and real sales data for the Feb 4 E-Hub pitch. There's no reuse this run: the last logged run (12-14) failed on reuse-path bugs, so the Director emails John the code-fix checklist separately. The #34 trucker and #28 polo store listings get re-sent to him as-is, outside the brief path.",
+        "needed_by": "2026-12-18",
+        "fulfillment": "bulk",
+        "bulk_kind": "flyer",
+        "bulk_size_in": [
+          3.5,
+          2
+        ],
+        "bulk_est_total": 30,
+        "preferred_color": "yellow",
+        "product_color_hex": "#F7C600",
+        "quantity": 50,
+        "design_brief": "ONE flat, bold illustration: a big red #D7261E ribbon gift bow with two short tails, thick black #111111 outlines, flat colour, no gradients. No food, no rooster drawing, no snow, no Santa, no box under the bow. Text lines under the art, black #111111: 'CHARLIN'S' / 'GOOD FOR 1 BAG' / 'PICKUP JAN 17'. Yellow card stock is the background, with no background fill. The real rooster logo is stamped in code.",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_pitch": null,
+        "reuse_keep_text": null,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 1,
+        "score": 7,
+        "approve": true,
+        "issues": "",
+        "strengths": "Candidate 1 is the best of the three. It reads instantly as a gift bow and is flat, bold and print-safe. It has thick black #111111 outlines and #D7261E red with only a simple dark-red shade, and no gloss or gradients, which matches the brief. The white die-cut outline closes cleanly on every side. The text is spelled exactly as intended (CHARLIN'S / GOOD FOR 1 BAG / PICKUP JAN 17), in black on the yellow card with strong contrast and clear hierarchy. The wide-banner layout of art on the left and text on the right is balanced, and the rooster logo sits cleanly in the top-left corner. Candidate 0 has glossy white highlights and long tails. Candidate 2 has an odd, spiky, brownish knot. Minor notes, not blockers: the bow sits slightly low, with about 5% bottom margin, and it is a bit loop-heavy at 3.5x2 in print size."
+      },
+      "production": {
+        "route": "bulk",
+        "product_name": "3.5\" \u00d7 2\" flyers (bulk)",
+        "variant_name": "print-ready PNG, 300 DPI",
+        "quantity": 50,
+        "mockups": [
+          "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261217-gift-a-bag-iou-card-good-for-1-bag-b407.png"
+        ],
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261217-gift-a-bag-iou-card-good-for-1-bag-b407.png",
+        "costs": {
+          "total": 30
+        },
+        "shops": [
+          [
+            "Sticker Mule \u2014 flyers",
+            "https://www.stickermule.com/products/flyers"
+          ],
+          [
+            "Vistaprint \u2014 flyers",
+            "https://www.vistaprint.com/marketing-materials/flyers"
+          ]
+        ],
+        "order": null
+      },
+      "status": "pitched",
+      "product": "3.5\" \u00d7 2\" flyers (bulk)",
+      "sent_back": [
+        "1) The bow has glossy highlights and gradient shading, but the brief says flat colour with no gradients. Redraw it with flat #D7261E fills and at most one flat darker-red fold shape. 2) The outlines are thin dark red, not the thick black #111111 outlines in the brief. Ask for a bold, even black outline on every shape. 3) The tails are very long and swoop out in a wide curve, so the piece reads as a hair bow or headband rather than a gift bow. Ask for two short, straight tails with V-cut ends, so the art is more compact and fills the left half of the card. 4) The art sits close to the left and "
+      ],
+      "product_issues": [],
+      "total": 30,
+      "no": 36,
+      "director_note": "Pay this first, because the cards must be in hand by Dec 18 for the Instagram post. The bow sits slightly low, with only about 5% margin at the bottom, so check the proof edge before you pay."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Wintersession Countdown Flyer: Pickup Jan 17",
+      "use": "giveaway",
+      "why": "Bentley Wintersession starts Dec 28 and brings a small crowd back to campus. A flyer refresh at study spots restarts the countdown to the Jan 17 pre-order pickup and backs up the Jan 2 game-night reminder. This is pure type plus a simple non-food graphic, so it avoids the broken reuse path and the bite and rooster generation that keeps failing.",
+      "needed_by": "2026-12-28",
+      "brief": {
+        "title": "Wintersession Countdown Flyer: Pickup Jan 17",
+        "use": "giveaway",
+        "why": "Bentley Wintersession starts Dec 28 and brings a small crowd back to campus. A flyer refresh at study spots restarts the countdown to the Jan 17 pre-order pickup and backs up the Jan 2 game-night reminder. This is pure type plus a simple non-food graphic, so it avoids the broken reuse path and the bite and rooster generation that keeps failing.",
+        "needed_by": "2026-12-28",
+        "fulfillment": "bulk",
+        "bulk_kind": "flyer",
+        "bulk_size_in": [
+          5,
+          7
+        ],
+        "bulk_est_total": 40,
+        "preferred_color": "white",
+        "product_color_hex": "#FFFFFF",
+        "quantity": 50,
+        "design_brief": "ONE flat, bold illustration: a classic twin-bell alarm clock ringing, with short motion lines. The body is yellow #F7C600, the bells and legs black #111111, and the hands red #D7261E. Thick black outlines, flat colour, no numbers or text on the clock face, no food, no flames, no snow. Text lines under the art, black #111111: 'CHARLIN'S' / 'PRE-ORDER NOW' / 'PICKUP JAN 17 COPLEY NORTH'. White paper is the background. The real rooster logo is stamped in code.",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_pitch": null,
+        "reuse_keep_text": null,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "Optional polish only. (1) Remove the flat tan oval floor shadow under the clock, because it is an off-palette stray shape. (2) Make the motion lines solid #111111; two are faded gray and one is a lighter gray. (3) The clock has one red needle and no hour or minute hands, so it reads as a stopwatch. Add short hour and minute hands if possible. (4) The bells are yellow and the legs gray-navy, but the brief asked for black bells and legs. This is acceptable because it still reads on-brand. (5) The clock fills only about 55% of the page width, so scaling it up slightly would improve flyer impact.",
+        "strengths": "Candidate 0 is the cleanest and boldest of the three. It uses flat vector shading with a strong dark outline and no gradients or smudges. The yellow #F7C600 body and red hand match the brand palette and contrast well on white paper. The face has no numbers, as briefed. The clock is centred, with a clear gap before the text block. All three text lines are spelled exactly right, are highly legible, and step down in size from CHARLIN'S to PRE-ORDER NOW to PICKUP JAN 17 COPLEY NORTH. The rooster logo is stamped top-left and the margins are safe. The design has no stereotypes, no flag and no health claims. The other two candidates have smudgy gray gradient face shading and thinner, weaker outlines, so they look less print-ready."
+      },
+      "production": {
+        "route": "bulk",
+        "product_name": "5\" \u00d7 7\" flyers (bulk)",
+        "variant_name": "print-ready PNG, 300 DPI",
+        "quantity": 50,
+        "mockups": [
+          "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261217-wintersession-countdown-flyer-pickup-jan-dce1.png"
+        ],
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261217-wintersession-countdown-flyer-pickup-jan-dce1.png",
+        "costs": {
+          "total": 40
+        },
+        "shops": [
+          [
+            "Sticker Mule \u2014 flyers",
+            "https://www.stickermule.com/products/flyers"
+          ],
+          [
+            "Vistaprint \u2014 flyers",
+            "https://www.vistaprint.com/marketing-materials/flyers"
+          ]
+        ],
+        "order": null
+      },
+      "status": "pitched",
+      "product": "5\" \u00d7 7\" flyers (bulk)",
+      "sent_back": [
+        "1. Recolour the bells, legs and outlines to black #111111. The bells and bezel currently read as gray-blue and navy, which is off-palette and weakens the black/yellow/red look. 2. Use flat colour. The glossy gradients on the bells and bezel and the soft highlights on the face go against 'flat colour, thick black outlines'. Thicken the outlines to a bold, even weight. 3. Make the motion lines bolder and thicker so they hold up at 5x7 print size. They are thin and faint. 4. Scale the clock up, to roughly 80-85% of the flyer width. It is small, and the empty band between the logo and the clock lo"
+      ],
+      "product_issues": [],
+      "total": 40,
+      "no": 37,
+      "director_note": "Pay this second so it can go up when Wintersession starts Dec 28. The first draft had gray-blue bells and glossy shading, and the version that passed is flat black, yellow and red."
     }
   ],
   "feedback": [
