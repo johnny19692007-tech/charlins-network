@@ -1,0 +1,188 @@
+{
+  "week_of": "2026-12-21",
+  "headline": "Pickup is 27 days out. Sell what John loves (#34, #28), stick to type-led print pieces, and confirm Jan 17 turnout",
+  "season": "Boston is having a brown Christmas: mid-40s now, then a Christmas Eve storm with heavy rain, gusts and possible record 60s. Campus is empty until Wintersession starts Dec 28. Most students come back Jan 17-19, so pickup day falls on the last Wintersession day, during MLK weekend.",
+  "calendar": [
+    {
+      "date": "Dec 21",
+      "event": "Patriots at Chiefs, MNF 8:15pm",
+      "why": "Students are home. Post a 'stock the freezer for January' story with the pre-order link. No NFL marks"
+    },
+    {
+      "date": "Dec 24-25",
+      "event": "Christmas Eve storm: rain, wind, possible record warmth",
+      "why": "Everyone is stuck inside. Last call for the gift-a-bag IOU, good at the Jan 17 pickup"
+    },
+    {
+      "date": "Dec 28",
+      "event": "Bentley 3-week Wintersession starts",
+      "why": "A small crowd is back on campus. Restart the countdown posts and refresh the flyers"
+    },
+    {
+      "date": "Dec 31-Jan 1",
+      "event": "NYE at home + College Football Playoff quarterfinals",
+      "why": "Snack occasion: '1 lb bag for the watch party' reel, plus the pre-order link"
+    },
+    {
+      "date": "Jan 2 or 3",
+      "event": "Broncos at Patriots, home (listings differ)",
+      "why": "Game-night reminder two weeks before pickup. Last good day for John to order merch"
+    },
+    {
+      "date": "Jan 17-19",
+      "event": "Wintersession ends Jan 17, MLK Day Jan 18, classes start Jan 19",
+      "why": "Students may still be travelling on Jan 17. Confirm buyers can make it, or add a Jan 19 slot"
+    }
+  ],
+  "trends": [
+    {
+      "trend": "New Year content: NYE-at-home and tongue-in-cheek resolution carousels",
+      "implication": "Run a 'Charlin's 2027 resolutions' carousel that's playful and value-led ('cook less, char more'). No diet or health angle",
+      "source": "https://newengen.com/insights/new-years-tiktok-instagram-trends/"
+    },
+    {
+      "trend": "Carousels are back for 2027; plan save-worthy January posts",
+      "implication": "Make the Wrapped carousel and a 'how pickup works' carousel, each paired with a short Reel",
+      "source": "https://metricool.com/social-media-trends/"
+    },
+    {
+      "trend": "Food brands: authenticity beats polish; real founder, real kitchen",
+      "implication": "Film John and Charlie on their phones, unpolished, explaining pickup day. No glossy ads",
+      "source": "https://jusbmedia.com/blog/food-beverage-brands-2027-guide/"
+    },
+    {
+      "trend": "Shoppers are frustrated with the cost of eating out and want real food on a budget",
+      "implication": "Use the hook '$9.99 for a full pound vs one takeout plate'. Value framing, no health claims",
+      "source": "https://massmarketretailers.com/specialty-food-association-unveils-2027-trends-forecast-reflecting-growing-consumer-hunger-for-realness/"
+    },
+    {
+      "trend": "Foam trucker is the merch-drop hat; limited colours, dated runs",
+      "implication": "Run #34 as a small dated 'pickup day' drop for 15-25 hats, not as an open store item",
+      "source": "https://custombrandgear.com/blogs/news/trending-hat-styles-in-america-2026"
+    }
+  ],
+  "our_results": {
+    "worked": [
+      "#34 white trucker (mascot front, name and rooster back): 'perfect first design'. Still our flagship",
+      "#28 white polo with bites and bonnets: 'I like this a lot'. Our crew shirt",
+      "#12 yellow grill-marked heap trucker: John liked it; it's the planned smoke test",
+      "Type-led print pieces (#35-37) passed 3 for 3. John hasn't replied yet, so chase his feedback"
+    ],
+    "didnt": [
+      "#32/#33 tees: 'way too busy for shirts'",
+      "Reuse path still unproven: no smoke-test pass is logged since it failed 12-08, 12-10 and 12-14",
+      "Sets that felt boring, and anything without CHARLIN'S on it",
+      "#5 banner: the art was fine, but the item was impractical outdoors"
+    ]
+  },
+  "studio_direction": {
+    "themes": [
+      "Countdown to the Jan 17 Copley North pickup",
+      "Sell what John already loves: #34 trucker, #28 polo",
+      "Value and real people: $9.99 a pound, founder-shot video",
+      "Pipeline gate unchanged: no reuse briefs until the smoke test passes"
+    ],
+    "make": [
+      {
+        "product": "code-fix checklist (status email to John)",
+        "idea": "Tick each reuse bug with proof (text list, renders, 5% margin, full send-backs). Run #12 smoke test only if all pass",
+        "when": "Dec 22"
+      },
+      {
+        "product": "white foam trucker #34",
+        "idea": "No new art. Re-send the existing listing for a 15-25 hat 'pickup day' giveaway run; John orders",
+        "when": "Order by Jan 2"
+      },
+      {
+        "product": "white crew polo #28",
+        "idea": "No new art. Re-send the listing for 2-4 crew units after confirming CHARLIN'S shows in the render",
+        "when": "Order by Jan 2"
+      },
+      {
+        "product": "pickup-day table sign (5x7 flyer)",
+        "idea": "Rooster logo, CHARLIN'S, 'PICKUP HERE \u00b7 JAN 17' on yellow #F7C600, black type. Type plus one graphic only",
+        "when": "Pitch Dec 28"
+      },
+      {
+        "product": "Instagram carousel tiles (digital)",
+        "idea": "Five yellow tiles, CHARLIN'S on each: 2027 'resolutions' in black type plus the rooster logo. No food art",
+        "when": "Post Dec 30"
+      },
+      {
+        "product": "die-cut sticker #26 (StickerApp)",
+        "idea": "Still on hold until the sticker die-cut render step exists and #12 passes; then 50 pcs",
+        "when": "After smoke test"
+      }
+    ],
+    "do": [
+      "CHARLIN'S on every piece: one line under the art, or on the hat back",
+      "Print pieces: type plus ONE simple flat graphic, in flat brand colours, with a thick #111111 outline",
+      "Put the date and place on everything: 'JAN 17 \u00b7 COPLEY NORTH 1ST FLOOR'",
+      "Write pitch copy from the actual render and text list"
+    ],
+    "dont": [
+      "No reuse batch, and no freshly generated bites, roosters, peppers, props or flames",
+      "No diet or 'healthy resolution' angles; New Year jokes stay about flavour and value",
+      "No busy tees, no snow or Santa, no NFL marks, no black caps",
+      "Don't pitch new hats; #34 is the hat"
+    ],
+    "colors": "Yellow #F7C600 grounds with black type for print. White foam truckers and white polos. Green and red stay as accents only"
+  },
+  "marketing": [
+    {
+      "idea": "'Stock the freezer for January' game-night stories with the pre-order link",
+      "channel": "Instagram",
+      "when": "Dec 21, Dec 27, Jan 2",
+      "effort": "low"
+    },
+    {
+      "idea": "Storm-day last call for the gift-a-bag IOU: 'the gift you don't have to ship'",
+      "channel": "Instagram",
+      "when": "Dec 23-25",
+      "effort": "low"
+    },
+    {
+      "idea": "'Charlin's Wrapped 2026' carousel ending on the Jan 17 date",
+      "channel": "Instagram",
+      "when": "Dec 28-31",
+      "effort": "low"
+    },
+    {
+      "idea": "Unpolished founder reel: what pickup day looks like, and why $9.99 beats takeout",
+      "channel": "Instagram / TikTok",
+      "when": "Jan 4-8",
+      "effort": "medium"
+    },
+    {
+      "idea": "DM every pre-order buyer to confirm they'll be on campus Jan 17, or offer Jan 19",
+      "channel": "DM / email",
+      "when": "Jan 5-10",
+      "effort": "low"
+    }
+  ],
+  "experiments": [
+    "Separate links for the IOU and the normal pre-order. If the IOU gets 5+ by Dec 25, reuse it for Valentine's",
+    "Wrapped carousel vs founder reel: whichever gets more saves and shares in 48h sets January's format",
+    "Comment 'PICKUP' to get the link by DM vs link-in-bio: compare pre-orders from each by Jan 10"
+  ],
+  "sources": [
+    "https://www.bostonglobe.com/2026/12/20/metro/boston-new-england-monday-christmas-week-forecast/",
+    "https://www.boston.com/weather/local-news/2026/12/18/boston-ma-weather-christmas-eve-forecast-2026/",
+    "https://www.bostonglobe.com/2026/12/16/metro/new-england-christmas-week-travel-forecast/",
+    "https://thebostonreport.com/2026/12/19/boston-christmas-eve-storm-could-bring-heavy-rain-and-gusty-winds-after-warm-spell/",
+    "https://www.bentley.edu/offices/registrar/semesterdates",
+    "https://events.bentley.edu/academic_calendar",
+    "https://acadcalendar.com/bentley-academic-calendar/",
+    "https://www.sportsmediawatch.com/tv-schedules/nfl-tv-schedule/new-england-patriots/",
+    "https://teamcalendar.com/nfl/new-england-patriots/schedule",
+    "https://www.cbssports.com/nfl/teams/NE/new-england-patriots/schedule/",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_NCAA_football_bowl_games",
+    "https://newengen.com/insights/new-years-tiktok-instagram-trends/",
+    "https://metricool.com/social-media-trends/",
+    "https://www.ellacreativestudio.com/blog/instagram-trends-2027",
+    "https://jusbmedia.com/blog/food-beverage-brands-2027-guide/",
+    "https://massmarketretailers.com/specialty-food-association-unveils-2027-trends-forecast-reflecting-growing-consumer-hunger-for-realness/",
+    "https://custombrandgear.com/blogs/news/trending-hat-styles-in-america-2026"
+  ],
+  "generated": "2026-12-21"
+}
