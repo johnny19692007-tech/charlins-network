@@ -2414,6 +2414,144 @@
       "total": 40,
       "no": 37,
       "director_note": "Pay this second so it can go up when Wintersession starts Dec 28. The first draft had gray-blue bells and glossy shading, and the version that passed is flat black, yellow and red."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Pickup Thank-You Card: Tag @charlinsjerk",
+      "use": "giveaway",
+      "why": "Slip one card into every bag handed out on Jan 17 to turn pre-order buyers into Instagram followers and tagged posts. That gives us real customer proof for the Feb 4 E-Hub Round 3 judges, who want sales data and traction. Cards are cheap in bulk and take no new food art.",
+      "needed_by": "2027-01-14",
+      "brief": {
+        "title": "Pickup Thank-You Card: Tag @charlinsjerk",
+        "use": "giveaway",
+        "why": "Slip one card into every bag handed out on Jan 17 to turn pre-order buyers into Instagram followers and tagged posts. That gives us real customer proof for the Feb 4 E-Hub Round 3 judges, who want sales data and traction. Cards are cheap in bulk and take no new food art.",
+        "needed_by": "2027-01-14",
+        "fulfillment": "bulk",
+        "product_search": null,
+        "bulk_kind": "flyer",
+        "bulk_size_in": [
+          3.5,
+          2
+        ],
+        "bulk_est_total": 30,
+        "preferred_color": "yellow",
+        "product_color_hex": "#F7C600",
+        "quantity": 50,
+        "design_brief": "Type-led card on a yellow #F7C600 ground, with the text set beside the art for this wide format. ONE simple graphic: a chunky, flat camera icon, solid black #111111 body with a red #D7261E shutter button and a white lens ring. Flat solid fills in brand colours only. No gradients, no highlights, no gloss, no gray or blue shading. Thick, even #111111 outline. No food, no rooster drawing. Exact text lines in heavy black #111111 type: 'CHARLIN'S' / 'THANKS FOR PRE-ORDERING' / 'TAG @CHARLINSJERK'. The rooster logo is stamped on separately.",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_pitch": null,
+        "reuse_keep_text": null,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "",
+        "strengths": "Candidate 0 is the closest to the brief. The body is near-black with a red shutter button, and the flat outlined style reads clearly as a camera. The die-cut outline closes on every side. All three text lines are spelled exactly right and are bold, readable and correctly stacked beside the art. The #111111 text has strong contrast on the #F7C600 ground, and the rooster logo sits cleanly top-left. The art has no food and no stereotyped imagery. It works as a pickup thank-you card that prompts an Instagram tag. Minor notes for the pitch: the lens has a small gray-blue tint and a highlight, and the body is dark charcoal rather than pure black. A palette-snap step could clean both up if John wants a stricter brand match."
+      },
+      "production": {
+        "route": "bulk",
+        "product_name": "3.5\" \u00d7 2\" flyers (bulk)",
+        "variant_name": "print-ready PNG, 300 DPI",
+        "quantity": 50,
+        "mockups": [
+          "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261221-pickup-thank-you-card-tag-charlinsjerk-bb08.png"
+        ],
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261221-pickup-thank-you-card-tag-charlinsjerk-bb08.png",
+        "costs": {
+          "total": 30
+        },
+        "shops": [
+          [
+            "Sticker Mule \u2014 flyers",
+            "https://www.stickermule.com/products/flyers"
+          ],
+          [
+            "Vistaprint \u2014 flyers",
+            "https://www.vistaprint.com/marketing-materials/flyers"
+          ]
+        ],
+        "order": null
+      },
+      "status": "pitched",
+      "product": "3.5\" \u00d7 2\" flyers (bulk)",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 30,
+      "no": 38,
+      "director_note": "Pay this first: $30 for 50 cards, needed by Jan 14. On the proof, the camera lens has a small gray-blue tint and the body is charcoal rather than pure #111111, because our palette-snap step isn't built yet. Ask the printer for a pure-black fix if that bothers you."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Price Table Sign: $9.99 A Pound",
+      "use": "internal",
+      "why": "R&D's value theme: a clear, bold price on the table for the Jan 17 pickup, so walk-ups can buy extra bags. The same signs can be reused at the Jan 31 Fretto pop-up and at any Boston Public Market days. This is a type-led print piece with one flat graphic, which is the format that has passed 3 for 3.",
+      "needed_by": "2027-01-14",
+      "brief": {
+        "title": "Price Table Sign: $9.99 A Pound",
+        "use": "internal",
+        "why": "R&D's value theme: a clear, bold price on the table for the Jan 17 pickup, so walk-ups can buy extra bags. The same signs can be reused at the Jan 31 Fretto pop-up and at any Boston Public Market days. This is a type-led print piece with one flat graphic, which is the format that has passed 3 for 3.",
+        "needed_by": "2027-01-14",
+        "fulfillment": "bulk",
+        "product_search": null,
+        "bulk_kind": "flyer",
+        "bulk_size_in": [
+          5,
+          7
+        ],
+        "bulk_est_total": 25,
+        "preferred_color": "yellow",
+        "product_color_hex": "#F7C600",
+        "quantity": 15,
+        "design_brief": "Type-led sign on a yellow #F7C600 ground. ONE simple graphic: a big, chunky, flat price-tag shape tilted slightly, solid black #111111 with a white punched hole and a short green #0E8A3A string. Flat solid fills in brand colours only. No gradients, no highlights, no gloss, no gray or blue shading. Thick, even #111111 outline. No food, no rooster drawing, no props. Exact text lines in heavy black #111111 type, stacked under the tag: 'CHARLIN'S' / '$9.99 A POUND' / 'ORIGINAL OR MILD'. The rooster logo is stamped on separately.",
+        "include_logo": true,
+        "from_request": null,
+        "reuse_pitch": null,
+        "reuse_keep_text": null,
+        "back_print": null,
+        "reuse_design_of": null
+      },
+      "critic": {
+        "best": 0,
+        "score": 7,
+        "approve": true,
+        "issues": "Minor polish only: 1) Remove the faint blurry yellow-brown smudge below the tag, at about 60% across and 58% down. It is a stray shadow artifact, so strip it in code. 2) The tag hole is light gray. Make it punched through to the yellow ground or flat white, as briefed. 3) The tag is a little small for the space. Scale it up about 15-20% to close the dead gap above the text, keeping at least 5% margin. 4) The curved string ends in a small green square. Simplify it to a plain flat string end.",
+        "strengths": "All three text lines are spelled exactly right and set in heavy black type. The $9.99 A POUND line is the clear hero and is very readable at print size. Brand colors are right: yellow ground, black tag, green string. The layout is clean and type-led, with the rooster logo stamped in the corner. The tag is flat, with no stereotyping and no food. Candidate 1 is weaker because of a hard gray floor-shadow ellipse under the tag, which breaks the no-gray-shading rule."
+      },
+      "production": {
+        "route": "bulk",
+        "product_name": "5\" \u00d7 7\" flyers (bulk)",
+        "variant_name": "print-ready PNG, 300 DPI",
+        "quantity": 15,
+        "mockups": [
+          "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261221-price-table-sign-9-99-a-pound-d41b.png"
+        ],
+        "print_file": "https://raw.githubusercontent.com/johnny19692007-tech/charlins-network/HEAD/assets/designs/20261221-price-table-sign-9-99-a-pound-d41b.png",
+        "costs": {
+          "total": 25
+        },
+        "shops": [
+          [
+            "Sticker Mule \u2014 flyers",
+            "https://www.stickermule.com/products/flyers"
+          ],
+          [
+            "Vistaprint \u2014 flyers",
+            "https://www.vistaprint.com/marketing-materials/flyers"
+          ]
+        ],
+        "order": null
+      },
+      "status": "pitched",
+      "product": "5\" \u00d7 7\" flyers (bulk)",
+      "sent_back": [],
+      "product_issues": [],
+      "total": 25,
+      "no": 39,
+      "director_note": "Make sure you order candidate 0; candidate 1 has a gray floor shadow under the tag. The quantity of 15 is above our 1-4 rule for internal items, so drop it to 2-4 signs unless the printer has a 15-piece minimum ($25 total)."
     }
   ],
   "feedback": [

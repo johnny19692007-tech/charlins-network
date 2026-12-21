@@ -33,3 +33,5 @@
 {"id": "da4d098642", "ts": "2026-12-17T18:30:37+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 35, "title": "Pre-Order Bag Labels: Reserved for Jan 17", "total": 45}}
 {"id": "1b22b692b1", "ts": "2026-12-17T18:30:37+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 36, "title": "Gift-a-Bag IOU Card: Good for 1 Bag", "total": 30}}
 {"id": "a0c83f9779", "ts": "2026-12-17T18:30:37+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 37, "title": "Wintersession Countdown Flyer: Pickup Jan 17", "total": 40}}
+{"id": "8efe30ed93", "ts": "2026-12-21T21:43:20+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 38, "title": "Pickup Thank-You Card: Tag @charlinsjerk", "total": 30}}
+{"id": "cabb5517eb", "ts": "2026-12-21T21:43:20+00:00", "topic": "studio.pitch", "from": "studio", "payload": {"no": 39, "title": "Price Table Sign: $9.99 A Pound", "total": 25}}
